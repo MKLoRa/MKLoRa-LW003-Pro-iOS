@@ -9,6 +9,7 @@
 #import "MKAFIndicatorSettingModel.h"
 
 #import "MKMacroDefines.h"
+#import "NSObject+MKModel.h"
 
 #import "MKAFInterface.h"
 #import "MKAFInterface+MKAFConfig.h"
@@ -56,9 +57,7 @@
     __block BOOL success = NO;
     [MKAFInterface af_readIndicatorSettingsWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.lowPower = [returnData[@"result"][@"lowPower"] boolValue];
-        self.charged = [returnData[@"result"][@"charged"] boolValue];
-        self.broadcast = [returnData[@"result"][@"broadcast"] boolValue];
+        [self mk_modelSetWithJSON:returnData[@"result"]];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -69,7 +68,7 @@
 
 - (BOOL)configIndicatorSettings {
     __block BOOL success = NO;
-    [MKAFInterface af_configIndicatorSettings:self.lowPower charged:self.charged broadcast:self.broadcast sucBlock:^{
+    [MKAFInterface af_configIndicatorSettings:self sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

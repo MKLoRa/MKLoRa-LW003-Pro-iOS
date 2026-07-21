@@ -28,6 +28,7 @@
 #import "MKFilterByTofController.h"
 #import "MKFilterByUIDController.h"
 #import "MKFilterByURLController.h"
+#import "MKFilterByNanoController.h"
 
 #import "MKAFInterface+MKAFConfig.h"
 
@@ -42,6 +43,7 @@
 #import "MKAFFilterByTofModel.h"
 #import "MKAFFilterByUIDModel.h"
 #import "MKAFFilterByURLModel.h"
+#import "MKAFFilterByNanoBeaconModel.h"
 
 @interface MKAFFilterByRawDataController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -148,15 +150,6 @@ mk_textSwitchCellDelegate>
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 2) {
-        //MK-PIR
-        MKFilterByPirController *vc = [[MKFilterByPirController alloc] init];
-        MKAFFilterByPirModel *model = [[MKAFFilterByPirModel alloc] init];
-        model.pageTitle = @"MK-PIR Filter";
-        vc.protocol = model;
-        [self.navigationController pushViewController:vc animated:YES];
-        return;
-    }
-    if (indexPath.section == 2 && indexPath.row == 3) {
         //MK-TOF
         MKFilterByTofController *vc = [[MKFilterByTofController alloc] init];
         MKAFFilterByTofModel *model = [[MKAFFilterByTofModel alloc] init];
@@ -165,7 +158,25 @@ mk_textSwitchCellDelegate>
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
+    if (indexPath.section == 2 && indexPath.row == 3) {
+        //MK-PIR
+        MKFilterByPirController *vc = [[MKFilterByPirController alloc] init];
+        MKAFFilterByPirModel *model = [[MKAFFilterByPirModel alloc] init];
+        model.pageTitle = @"MK-PIR Filter";
+        vc.protocol = model;
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
     if (indexPath.section == 2 && indexPath.row == 4) {
+        //NanoBeacon Info
+        MKFilterByNanoController *vc = [[MKFilterByNanoController alloc] init];
+        MKAFFilterByNanoBeaconModel *model = [[MKAFFilterByNanoBeaconModel alloc] init];
+        model.pageTitle = @"NanoBeacon Info Filter";
+        vc.protocol = model;
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
+    if (indexPath.section == 2 && indexPath.row == 5) {
         //Other
         MKFilterByOtherController *vc = [[MKFilterByOtherController alloc] init];
         MKAFFilterByOtherModel *model = [[MKAFFilterByOtherModel alloc] init];
@@ -323,13 +334,16 @@ mk_textSwitchCellDelegate>
     cellModel10.rightMsg = (self.dataModel.bxpTag ? @"ON" : @"OFF");
     
     MKNormalTextCellModel *cellModel11 = self.section2List[2];
-    cellModel11.rightMsg = (self.dataModel.pir ? @"ON" : @"OFF");
+    cellModel11.rightMsg = (self.dataModel.tof ? @"ON" : @"OFF");
     
     MKNormalTextCellModel *cellModel12 = self.section2List[3];
-    cellModel12.rightMsg = (self.dataModel.tof ? @"ON" : @"OFF");
+    cellModel12.rightMsg = (self.dataModel.pir ? @"ON" : @"OFF");
     
     MKNormalTextCellModel *cellModel13 = self.section2List[4];
-    cellModel13.rightMsg = (self.dataModel.other ? @"ON" : @"OFF");
+    cellModel13.rightMsg = (self.dataModel.nanoBeacon ? @"ON" : @"OFF");
+    
+    MKNormalTextCellModel *cellModel14 = self.section2List[5];
+    cellModel14.rightMsg = (self.dataModel.other ? @"ON" : @"OFF");
     
     [self.tableView reloadData];
 }
@@ -399,18 +413,23 @@ mk_textSwitchCellDelegate>
     
     MKNormalTextCellModel *cellModel3 = [[MKNormalTextCellModel alloc] init];
     cellModel3.showRightIcon = YES;
-    cellModel3.leftMsg = @"MK - PIR";
+    cellModel3.leftMsg = @"BXP-TOF";
     [self.section2List addObject:cellModel3];
     
     MKNormalTextCellModel *cellModel4 = [[MKNormalTextCellModel alloc] init];
     cellModel4.showRightIcon = YES;
-    cellModel4.leftMsg = @"BXP-TOF";
+    cellModel4.leftMsg = @"MK - PIR";
     [self.section2List addObject:cellModel4];
     
     MKNormalTextCellModel *cellModel5 = [[MKNormalTextCellModel alloc] init];
     cellModel5.showRightIcon = YES;
-    cellModel5.leftMsg = @"Other";
+    cellModel5.leftMsg = @"NanoBeacon Info";
     [self.section2List addObject:cellModel5];
+    
+    MKNormalTextCellModel *cellModel6 = [[MKNormalTextCellModel alloc] init];
+    cellModel6.showRightIcon = YES;
+    cellModel6.leftMsg = @"Other";
+    [self.section2List addObject:cellModel6];
 }
 
 #pragma mark - UI

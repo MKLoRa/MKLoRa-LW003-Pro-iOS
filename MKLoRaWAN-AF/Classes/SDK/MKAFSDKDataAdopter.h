@@ -72,6 +72,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (NSString *)fetchBXPButtonContentString:(id <mk_af_bxpButtonContentProtocol>)protocol;
 
++ (NSString *)fetchNanoBeaconContentString:(id <mk_af_nanoBeaconProtocol>)protocol;
+
 + (NSString *)fetchBXPTagContentString:(id <mk_af_bxpTagContentProtocol>)protocol;
 
 + (NSString *)fetchBXPTofContentString:(id <mk_af_bxpTofContentProtocol>)protocol;
@@ -83,6 +85,10 @@ NS_ASSUME_NONNULL_BEGIN
 + (BOOL)isConfirmOtherBlockProtocol:(id <mk_af_otherTypeBlockDataProtocol>)protocol;
 
 + (NSArray *)parseOtherBlockOptionList:(NSString *)content;
+
++ (NSArray <NSDictionary *>*)parseTimingModeReportingTimePoint:(NSString *)content;
+
++ (NSString *)fetchTimingModeReportingTimePoint:(NSArray <mk_af_timingModeReportingTimePointProtocol>*)dataList;
 
 @end
 

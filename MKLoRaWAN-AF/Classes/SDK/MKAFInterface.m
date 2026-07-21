@@ -122,6 +122,22 @@
                  failedBlock:failedBlock];
 }
 
++ (void)af_readThreeAxisWakeupConditionsWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadThreeAxisWakeupConditionsOperation
+                     cmdFlag:@"0028"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readThreeAxisMotionParametersWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadThreeAxisMotionParametersOperation
+                     cmdFlag:@"0029"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)af_readContinuityTransferFunctionStatusWithSucBlock:(void (^)(id returnData))sucBlock
                                                 failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_af_taskReadContinuityTransferFunctionStatusOperation
@@ -236,26 +252,66 @@
                  failedBlock:failedBlock];
 }
 
-+ (void)af_readLowPowerNonChargeVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
-                                                 failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_af_taskReadLowPowerNonChargeVoltageThresholdOperation
++ (void)af_readLowPowerLoRaVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError *error))failedBlock{
+    [self readDataWithTaskID:mk_af_taskReadLowPowerLoRaVoltageThresholdOperation
                      cmdFlag:@"010a"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
 
-+ (void)af_readLowPowerNonChargeMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
-                                                  failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_af_taskReadLowPowerNonChargeMinSampleIntervalOperation
++ (void)af_readLowPowerLoRaMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                             failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadLowPowerLoRaMinSampleIntervalOperation
                      cmdFlag:@"010b"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
 
-+ (void)af_readLowPowerNonChargeSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
-                                            failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_af_taskReadLowPowerNonChargeSampleTimesOperation
++ (void)af_readLowPowerLoRaSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadLowPowerLoRaSampleTimesOperation
                      cmdFlag:@"010c"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readLowPowerGPSVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
+                                           failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadLowPowerGPSVoltageThresholdOperation
+                     cmdFlag:@"010d"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readLowPowerGPSMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadLowPowerGPSMinSampleIntervalOperation
+                     cmdFlag:@"010e"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readLowPowerGPSSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadLowPowerGPSSampleTimesOperation
+                     cmdFlag:@"010f"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMinBatteryLevelWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMinBatteryLevelOperation
+                     cmdFlag:@"0110"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readDCPortPowerTypeWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadDCPortPowerTypeOperation
+                     cmdFlag:@"0111"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
@@ -263,7 +319,7 @@
 + (void)af_readChargingPriorityWithSucBlock:(void (^)(id returnData))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_af_taskReadChargingPriorityOperation
-                     cmdFlag:@"010d"
+                     cmdFlag:@"0112"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
@@ -321,6 +377,135 @@
                           failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_af_taskReadDeviceNameOperation
                      cmdFlag:@"0206"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
+#pragma mark ****************************************模式相关参数************************************************
++ (void)af_readGpsFixStrategyWithSucBlock:(void (^)(id returnData))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadGpsFixStrategyOperation
+                     cmdFlag:@"0300"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readPeriodicModeReportIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadPeriodicModeReportIntervalOperation
+                     cmdFlag:@"0321"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readTimingModeReportingTimePointWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadTimingModeReportingTimePointOperation
+                     cmdFlag:@"0331"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeEventsNotifyEventOnStartWithSucBlock:(void (^)(id returnData))sucBlock
+                                                  failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeEventsNotifyEventOnStartOperation
+                     cmdFlag:@"0340"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeEventsFixOnStartWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeEventsFixOnStartOperation
+                     cmdFlag:@"0341"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeNumberOfFixOnStartWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeNumberOfFixOnStartOperation
+                     cmdFlag:@"0343"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeEventsNotifyEventInTripWithSucBlock:(void (^)(id returnData))sucBlock
+                                                 failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeEventsNotifyEventInTripOperation
+                     cmdFlag:@"0350"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeEventsFixInTripWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeEventsFixInTripOperation
+                     cmdFlag:@"0351"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeReportIntervalInTripWithSucBlock:(void (^)(id returnData))sucBlock
+                                              failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeReportIntervalInTripOperation
+                     cmdFlag:@"0353"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeEventsNotifyEventOnEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                                failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeEventsNotifyEventOnEndOperation
+                     cmdFlag:@"0360"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeEventsFixOnEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeEventsFixOnEndOperation
+                     cmdFlag:@"0361"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeReportIntervalOnEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                             failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeReportIntervalOnEndOperation
+                     cmdFlag:@"0363"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeNumberOfFixOnEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeNumberOfFixOnEndOperation
+                     cmdFlag:@"0364"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeTripEndTimeoutWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeTripEndTimeoutOperation
+                     cmdFlag:@"0365"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readMotionModeEventsFixOnStationaryStateWithSucBlock:(void (^)(id returnData))sucBlock
+                                                    failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadMotionModeEventsFixOnStationaryStateOperation
+                     cmdFlag:@"0370"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readReportIntervalOnStationaryWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadReportIntervalOnStationaryOperation
+                     cmdFlag:@"0372"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
@@ -688,6 +873,30 @@
                  failedBlock:failedBlock];
 }
 
++ (void)af_readFilterByNanoBeaconStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadFilterByNanoBeaconStatusOperation
+                     cmdFlag:@"0490"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readFilterByNanoBeaconAdvTypeWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadFilterByNanoBeaconAdvTypeOperation
+                     cmdFlag:@"0491"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readFilterByNanoBeaconTriggerStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                               failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadFilterByNanoBeaconTriggerStatusOperation
+                     cmdFlag:@"0492"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)af_readFilterByOtherStatusWithSucBlock:(void (^)(id returnData))sucBlock
                                    failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_af_taskReadFilterByOtherStatusOperation
@@ -918,6 +1127,22 @@
                                 failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_af_taskReadEventMessageTypeOperation
                      cmdFlag:@"0554"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readPositioningPayloadDataWithSucBlock:(void (^)(id returnData))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadPositioningPayloadDataOperation
+                     cmdFlag:@"0555"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readGPSLimitPayloadDataWithSucBlock:(void (^)(id returnData))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadGPSLimitPayloadDataOperation
+                     cmdFlag:@"055b"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
@@ -1212,6 +1437,14 @@
                  failedBlock:failedBlock];
 }
 
++ (void)af_readNanoBeaconContentWithSucBlock:(void (^)(id returnData))sucBlock
+                                 failedBlock:(void (^)(NSError * error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadNanoBeaconContentOperation
+                     cmdFlag:@"075d"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)af_readOtherTypeContentWithSucBlock:(void (^)(id returnData))sucBlock
                                 failedBlock:(void (^)(NSError * error))failedBlock {
     [self readDataWithTaskID:mk_af_taskReadOtherTypeContentOperation
@@ -1224,6 +1457,32 @@
                                  failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_af_taskReadOtherBlockOptionsOperation
                      cmdFlag:@"0771"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
+#pragma mark ****************************************蓝牙定位参数************************************************
+
++ (void)af_readGpsExtremeModeWithSucBlock:(void (^)(id returnData))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadGpsExtremeModeOperation
+                     cmdFlag:@"0801"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readGPSFixPositioningTimeoutWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadGPSFixPositioningTimeoutOperation
+                     cmdFlag:@"0830"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)af_readGPSFixPDOPWithSucBlock:(void (^)(id returnData))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_af_taskReadGPSFixPDOPOperation
+                     cmdFlag:@"0831"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }

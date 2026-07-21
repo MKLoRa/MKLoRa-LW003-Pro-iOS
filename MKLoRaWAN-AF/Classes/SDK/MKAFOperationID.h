@@ -21,6 +21,8 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskReadIndicatorSettingsOperation,   //读取指示灯开关
     mk_af_taskReadTurnOffDeviceByButtonStatusOperation,         //读取按键关机功能
     mk_af_taskReadShutDownPayloadStatusOperation,               //读取关机信息包开关
+    mk_af_taskReadThreeAxisWakeupConditionsOperation,       //读取三轴唤醒条件
+    mk_af_taskReadThreeAxisMotionParametersOperation,       //读取运动检测判断条件
     mk_af_taskReadContinuityTransferFunctionStatusOperation,        //定期断电续传功能开关
     mk_af_taskReadBatteryVoltageOperation,              //读取电池电压
     mk_af_taskReadPCBAStatusOperation,              //读取产测状态
@@ -37,9 +39,14 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskReadLowPowerPayloadStatusOperation,   //读取低电触发心跳开关状态
     mk_af_taskReadLowPowerPayloadIntervalOperation,     //读取低电状态下低电信息包上报间隔
     mk_af_taskReadAutoPowerOnAfterChargingOperation,    //读取充电自动开机功能
-    mk_af_taskReadLowPowerNonChargeVoltageThresholdOperation,   //读取不可充电电池:低电电压值
-    mk_af_taskReadLowPowerNonChargeMinSampleIntervalOperation,  //读取不可充电电池:最小采样间隔
-    mk_af_taskReadLowPowerNonChargeSampleTimesOperation,        //读取不可充电电池:低电检测采样次数
+    mk_af_taskReadLowPowerLoRaVoltageThresholdOperation,   //读取LORA低电判定条件-电压值
+    mk_af_taskReadLowPowerLoRaMinSampleIntervalOperation,  //读取LORA低电判定条件-最小采样间隔
+    mk_af_taskReadLowPowerLoRaSampleTimesOperation,        //读取LORA低电判定条件-连续采样次数
+    mk_af_taskReadLowPowerGPSVoltageThresholdOperation,   //读取GPS低电判定条件-电压值
+    mk_af_taskReadLowPowerGPSMinSampleIntervalOperation,  //读取GPS低电判定条件-最小采样间隔
+    mk_af_taskReadLowPowerGPSSampleTimesOperation,        //读取GPS低电判定条件-连续采样次数
+    mk_af_taskReadMinBatteryLevelOperation,             //读取太阳能充电自动开机时设备最低电量
+    mk_af_taskReadDCPortPowerTypeOperation,             //读取DC口充电时外部电源类型
     mk_af_taskReadChargingPriorityOperation,            //读取充电优先级
     
 #pragma mark - 蓝牙参数
@@ -50,6 +57,24 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskReadAdvIntervalOperation,         //读取广播间隔
     mk_af_taskReadTxPowerOperation,             //读取Tx Power
     mk_af_taskReadDeviceNameOperation,          //读取广播名称
+    
+#pragma mark - 模式相关参数读取
+    mk_af_taskReadGpsFixStrategyOperation,            //读取数据GPS上报策略
+    mk_af_taskReadPeriodicModeReportIntervalOperation,              //读取定期模式上报间隔
+    mk_af_taskReadTimingModeReportingTimePointOperation,            //读取定时模式时间点
+    mk_af_taskReadMotionModeEventsNotifyEventOnStartOperation,      //读取运动模式-运动开始事件信息开关
+    mk_af_taskReadMotionModeEventsFixOnStartOperation,              //读取运动模式-运动开始定位开关
+    mk_af_taskReadMotionModeNumberOfFixOnStartOperation,            //读取运动开始定位上报次数
+    mk_af_taskReadMotionModeEventsNotifyEventInTripOperation,       //读取运动模式-运动中事件信息开关
+    mk_af_taskReadMotionModeEventsFixInTripOperation,               //读取运动模式-运动中定位开关
+    mk_af_taskReadMotionModeReportIntervalInTripOperation,          //读取运动中定位间隔
+    mk_af_taskReadMotionModeEventsNotifyEventOnEndOperation,      //读取运动模式-运动结束事件信息开关
+    mk_af_taskReadMotionModeEventsFixOnEndOperation,              //读取运动模式-运动结束定位开关
+    mk_af_taskReadMotionModeReportIntervalOnEndOperation,           //读取运动结束定位间隔
+    mk_af_taskReadMotionModeNumberOfFixOnEndOperation,              //读取运动结束定位次数
+    mk_af_taskReadMotionModeTripEndTimeoutOperation,                //读取运动结束判断时间
+    mk_af_taskReadMotionModeEventsFixOnStationaryStateOperation,    //读取运动模式-静止定位开关
+    mk_af_taskReadReportIntervalOnStationaryOperation,              //读取运动禁止状态上报间隔
     
 #pragma mark - 扫描过滤参数
     mk_af_taskReadScanningPHYTypeOperation,             //读取扫描PHY过滤
@@ -95,6 +120,9 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskReadFilterByPirDelayResponseStatusOperation,  //读取PIR设备过滤delay_response_status
     mk_af_taskReadFilterByPirMajorRangeOperation,           //读取PIR设备Major过滤范围
     mk_af_taskReadFilterByPirMinorRangeOperation,           //读取PIR设备Minor过滤范围
+    mk_af_taskReadFilterByNanoBeaconStatusOperation,        //读取NanoBeaconInfo类型过滤开关
+    mk_af_taskReadFilterByNanoBeaconAdvTypeOperation,       //读取NanoBeaconInfo类型过滤ADV TYPE
+    mk_af_taskReadFilterByNanoBeaconTriggerStatusOperation, //读取NanoBeaconInfo类型过滤Trigger Status
     mk_af_taskReadFilterByOtherStatusOperation,         //读取Other过滤条件开关
     mk_af_taskReadFilterByOtherRelationshipOperation,   //读取Other过滤条件的逻辑关系
     mk_af_taskReadFilterByOtherConditionsOperation,     //读取Other的过滤条件列表
@@ -126,6 +154,8 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskReadHeartbeatMessageTypeOperation,        //读取心跳包上行配置
     mk_af_taskReadLowPowerMessageTypeOperation,         //读取低电信息包上行配置
     mk_af_taskReadEventMessageTypeOperation,            //读取事件信息包上行配置
+    mk_af_taskReadPositioningPayloadDataOperation,      //读取定位数据包上行配置
+    mk_af_taskReadGPSLimitPayloadDataOperation,         //读取极限定位数据包上行配置
     mk_af_taskReadBeaconMessageTypeOperation,           //读取网关信息包上行配置
     mk_af_taskReadAlarmMessageTypeOperation,            //读取报警信息包上行配置
     mk_af_taskReadGatewayMessageTypeOperation,          //读取网关信息包上行配置
@@ -166,8 +196,14 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskReadBXPPirContentOperation,               //读取BXP-Pir上报内容
     mk_af_taskReadBXPBeaconContentOperation,            //读取BXP-iBeacon上报内容
     mk_af_taskReadBXPButtonContentOperation,            //读取BXP-Button上报内容
+    mk_af_taskReadNanoBeaconContentOperation,            //读取NanoBeacon上报内容
     mk_af_taskReadOtherTypeContentOperation,            //读取Other Type Content
     mk_af_taskReadOtherBlockOptionsOperation,           //读取Ohter Type Block Options
+    
+#pragma mark - 定位参数读取
+    mk_af_taskReadGpsExtremeModeOperation,              //读取GPS极限上传开关
+    mk_af_taskReadGPSFixPositioningTimeoutOperation,    //读取GPS定位超时时间
+    mk_af_taskReadGPSFixPDOPOperation,                  //读取GPS定位PDOP
     
 #pragma mark - 系统参数配置
     mk_af_taskPowerOffOperation,                //设备关机
@@ -179,6 +215,8 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskConfigIndicatorSettingsOperation,             //配置指示灯开关
     mk_af_taskConfigTurnOffDeviceByButtonStatusOperation,           //配置按键关机功能开关
     mk_af_taskConfigShutDownPayloadStatusOperation,                 //配置关机信息包开关
+    mk_af_taskConfigThreeAxisWakeupConditionsOperation,         //配置三轴唤醒条件
+    mk_af_taskConfigThreeAxisMotionParametersOperation,         //配置运动检测判断
     mk_af_taskConfigContinuityTransferFunctionStatusOperation,      //配置断电续传功能
     
 #pragma mark - 电池管理
@@ -187,9 +225,14 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskConfigLowPowerPayloadStatusOperation,     //配置低电触发心跳开关状态
     mk_af_taskConfigLowPowerPayloadIntervalOperation,   //配置低电状态下低电信息包上报间隔
     mk_af_taskConfigAutoPowerOnAfterChargingOperation,  //配置充电自动开机功能
-    mk_af_taskConfigLowPowerNonChargeVoltageThresholdOperation, //配置不可充电电池:低电电压值
-    mk_af_taskConfigLowPowerNonChargeMinSampleIntervalOperation,    //配置不可充电电池:最小采样间隔
-    mk_af_taskConfigLowPowerNonChargeSampleTimesOperation,          //配置不可充电电池:低电检测采样次数
+    mk_af_taskConfigLowPowerLoRaVoltageThresholdOperation,          //配置LoRa低电判断条件:低电电压值
+    mk_af_taskConfigLowPowerLoRaMinSampleIntervalOperation,         //配置LoRa低电判断条件:最小采样间隔
+    mk_af_taskConfigLowPowerLoRaSampleTimesOperation,               //配置LoRa低电判断条件:连续采样次数
+    mk_af_taskConfigLowPowerGPSVoltageThresholdOperation,          //配置GPS低电判断条件:低电电压值
+    mk_af_taskConfigLowPowerGPSMinSampleIntervalOperation,         //配置GPS低电判断条件:最小采样间隔
+    mk_af_taskConfigLowPowerGPSSampleTimesOperation,               //配置GPS低电判断条件:连续采样次数
+    mk_af_taskConfigMinBatteryLevelOperation,           //配置太阳能充电自动开机时设备最低电量
+    mk_af_taskConfigDCPortPowerTypeOperation,           //配置DC口充电时外部电源类型
     mk_af_taskConfigChargingPriorityOperation,          //配置充电优先级
     
 #pragma mark - 蓝牙参数
@@ -199,7 +242,25 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskConfigBeaconStatusOperation,              //配置Beacon模式开关
     mk_af_taskConfigAdvIntervalOperation,               //读取广播间隔
     mk_af_taskConfigTxPowerOperation,                   //读取Tx Power
-    mk_af_taskConfigDeviceNameOperation,                //读取广播名称
+    mk_af_taskConfigDeviceNameOperation,
+    
+#pragma mark - 配置模式相关参数
+    mk_af_taskConfigGpsFixStrategyOperation,                  //GPS上报策略
+    mk_af_taskConfigPeriodicModeReportIntervalOperation,            //配置定期模式上报间隔
+    mk_af_taskConfigTimingModeReportingTimePointOperation,          //配置定时模式时间点
+    mk_af_taskConfigMotionModeEventsNotifyEventOnStartOperation,    //配置运动模式-运动开始事件信息开关
+    mk_af_taskConfigMotionModeEventsFixOnStartOperation,            //配置运动模式-运动开始定位开关
+    mk_af_taskConfigMotionModeNumberOfFixOnStartOperation,          //配置运动开始定位上报次数
+    mk_af_taskConfigMotionModeEventsNotifyEventInTripOperation,     //配置运动模式-运动中事件信息开关
+    mk_af_taskConfigMotionModeEventsFixInTripOperation,             //配置运动模式-运动中定位开关
+    mk_af_taskConfigMotionModeReportIntervalInTripOperation,        //配置运动中定位间隔
+    mk_af_taskConfigMotionModeEventsNotifyEventOnEndOperation,      //配置运动模式-运动结束事件信息开关
+    mk_af_taskConfigMotionModeEventsFixOnEndOperation,              //配置运动模式-运动结束定位开关
+    mk_af_taskConfigMotionModeReportIntervalOnEndOperation,         //配置运动结束定位间隔
+    mk_af_taskConfigMotionModeNumberOfFixOnEndOperation,            //配置运动结束定位次数
+    mk_af_taskConfigMotionModeTripEndTimeoutOperation,              //配置运动结束判断时间
+    mk_af_taskConfigMotionModeEventsFixOnStationaryStateOperation,  //配置运动模式-静止定位开关
+    mk_af_taskConfigReportIntervalOnStationaryOperation,            //配置运动禁止状态上报间隔//读取广播名称
     
 #pragma mark - 扫描过滤参数
     mk_af_taskConfigScanningPHYTypeOperation,                   //配置扫描PHY过滤
@@ -244,6 +305,9 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskConfigFilterByPirDelayResponseStatusOperation,    //配置PIR设备过滤delay_response_status
     mk_af_taskConfigFilterByPirMajorOperation,                  //配置PIR设备Major过滤范围
     mk_af_taskConfigFilterByPirMinorOperation,                  //配置PIR设备Minor过滤范围
+    mk_af_taskConfigFilterByNanoBeaconStatusOperation,          //配置NanoBeaconInfo类型过滤开关
+    mk_af_taskConfigFilterByNanoBeaconAdvTypeOperation,         //配置NanoBeaconInfo类型过滤ADV TYPE
+    mk_af_taskConfigFilterByNanoBeaconTriggerStatusOperation,   //配置NanoBeaconInfo类型过滤Trigger Status
     mk_af_taskConfigFilterByOtherStatusOperation,           //配置Other过滤关系开关
     mk_af_taskConfigFilterByOtherRelationshipOperation,     //配置Other过滤条件逻辑关系
     mk_af_taskConfigFilterByOtherConditionsOperation,       //配置Other过滤条件列表
@@ -274,6 +338,8 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskConfigHeartbeatPayloadTypeOperation,      //配置心跳包上行参数
     mk_af_taskConfigLowPowerPayloadTypeOperation,       //配置低电信息包上行配置
     mk_af_taskConfigEventPayloadTypeOperation,          //配置事件信息包上行参数
+    mk_af_taskConfigPositioningPayloadTypeOperation,    //配置定位数据包上行配置
+    mk_af_taskConfigGPSLimitPayloadTypeOperation,       //配置极限定位数据包上行配置
     mk_af_taskConfigBeaconPayloadTypeOperation,         //配置Beacon信息包上行参数
     mk_af_taskConfigAlarmPayloadTypeOperation,          //配置报警信息包上行配置
     mk_af_taskConfigGatewayPayloadTypeOperation,        //配置网关信息包上行配置
@@ -314,8 +380,14 @@ typedef NS_ENUM(NSInteger, mk_af_taskOperationID) {
     mk_af_taskConfigBXPPirContentOperation,             //配置BXP-Pir
     mk_af_taskConfigBXPBeaconContentOperation,          //配置BXP-iBeacon
     mk_af_taskConfigBXPButtonContentOperation,          //配置BXP-Button
+    mk_af_taskConfigNanoBeaconContentOperation,         //配置NanoBeacon
     mk_af_taskConfigOtherTypeContentOperation,          //配置Other Type Content
     mk_af_taskConfigOtherBlockOptionsOperation,         //配置Other Block Data
+    
+#pragma mark - 定位参数配置
+    mk_af_taskConfigGPSExtremeModeOperation,                //配置GPS极限上传开关
+    mk_af_taskConfigGPSFixPositioningTimeoutOperation,      //配置GPS定位超时时间
+    mk_af_taskConfigGPSFixPDOPOperation,                    //配置GPS定位PDOP
     
 #pragma mark - 存储数据协议
     mk_af_taskReadNumberOfDaysStoredDataOperation,      //读取多少天本地存储的数据

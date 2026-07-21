@@ -545,6 +545,17 @@
     return [NSString stringWithFormat:@"%@%@%@",hexHigh,hexCenter,hexLow];
 }
 
++ (NSString *)fetchNanoBeaconContentString:(id <mk_af_nanoBeaconProtocol>)protocol {
+    if (![protocol conformsToProtocol:@protocol(mk_af_nanoBeaconProtocol)]) {
+        return @"";
+    }
+    NSString *lowString = [NSString stringWithFormat:@"%@%@%@%@%@%@%@%@",(protocol.secCnt ? @"1" : @"0"),(protocol.temperature ? @"1" : @"0"),(protocol.voltage ? @"1" : @"0"),(protocol.advType ? @"1" : @"0"),(protocol.mfgID ? @"1" : @"0"),(protocol.timestamp ? @"1" : @"0"),(protocol.rssi ? @"1" : @"0"),(protocol.macAddress ? @"1" : @"0")];
+    NSString *highString = [NSString stringWithFormat:@"%@%@%@",@"000000",(protocol.advertising ? @"1" : @"0"),(protocol.triggerStatus ? @"1" : @"0")];
+    NSString *hexLow = [MKBLEBaseSDKAdopter getHexByBinary:lowString];
+    NSString *hexHigh = [MKBLEBaseSDKAdopter getHexByBinary:highString];
+    return [NSString stringWithFormat:@"%@%@",hexHigh,hexLow];
+}
+
 + (NSString *)fetchBXPTagContentString:(id <mk_af_bxpTagContentProtocol>)protocol {
     if (![protocol conformsToProtocol:@protocol(mk_af_bxpTagContentProtocol)]) {
         return @"";
@@ -634,6 +645,60 @@
         [dataList addObject:dataDic];
     }
     return dataList;
+}
+
++ (NSArray <NSDictionary *>*)parseTimingModeReportingTimePoint:(NSString *)content {
+    if (!MKValidStr(content) || content.length < 4) {
+        return @[];
+    }
+    if ([content isEqualToString:@"00"]) {
+        return @[];
+    }
+    NSInteger totalByte = content.length / 4;
+    NSMutableArray *tempList = [NSMutableArray array];
+    
+    for (NSInteger i = 0; i < totalByte; i ++) {
+        NSString *tempString = [content substringWithRange:NSMakeRange(i * 4, 4)];
+        NSInteger tempValue = [MKBLEBaseSDKAdopter getDecimalWithHex:tempString range:NSMakeRange(0, tempString.length)];
+        NSInteger hour = 0;
+        NSInteger minuteGear = 0;
+        if (tempValue < 1440) {
+            hour = tempValue / 60;
+            minuteGear = tempValue % 60;
+        }
+        [tempList addObject:@{
+            @"hour":@(hour),
+            @"minuteGear":@(minuteGear),
+        }];
+    }
+    
+    return tempList;
+}
+
++ (NSString *)fetchTimingModeReportingTimePoint:(NSArray <mk_af_timingModeReportingTimePointProtocol>*)dataList {
+    if (dataList.count > 10) {
+        return @"";
+    }
+    if (!MKValidArray(dataList)) {
+        return @"00";
+    }
+    NSString *len = [MKBLEBaseSDKAdopter fetchHexValue:(2 * dataList.count) byteLen:1];
+    NSString *resultString = len;
+    for (NSInteger i = 0; i < dataList.count; i ++) {
+        id <mk_af_scanTimePointProtocol>data = dataList[i];
+        if (data.hour < 0 || data.hour > 23 || data.minuteGear < 0 || data.minuteGear > 59) {
+            return @"";
+        }
+        NSInteger timeValue = 0;
+        if (data.hour == 0 && data.minuteGear == 0) {
+            timeValue = 1440;
+        }else {
+            timeValue = 60 * data.hour + data.minuteGear;
+        }
+        NSString *timeString = [MKBLEBaseSDKAdopter fetchHexValue:timeValue byteLen:2];
+        resultString = [resultString stringByAppendingString:timeString];
+    }
+    return resultString;
 }
 
 @end

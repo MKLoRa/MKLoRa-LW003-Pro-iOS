@@ -31,6 +31,7 @@
 #import "MKAFOtherTypeContentController.h"
 #import "MKAFTofContentController.h"
 #import "MKAFPirContentController.h"
+#import "MKAFNanoBeaconContentController.h"
 
 @interface MKAFPayloadContentController ()<UITableViewDelegate,
 UITableViewDataSource>
@@ -144,6 +145,12 @@ UITableViewDataSource>
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 12) {
+        //NanoBeacon
+        MKAFNanoBeaconContentController *vc = [[MKAFNanoBeaconContentController alloc] init];
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
+    if (indexPath.section == 0 && indexPath.row == 13) {
         //Other Type Content
         MKAFOtherTypeContentController *vc = [[MKAFOtherTypeContentController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
@@ -218,8 +225,12 @@ UITableViewDataSource>
     [self.dataList addObject:cellModel12];
     
     MKSettingTextCellModel *cellModel13 = [[MKSettingTextCellModel alloc] init];
-    cellModel13.leftMsg = @"Other Type Content";
+    cellModel13.leftMsg = @"NanoBeacon Info";
     [self.dataList addObject:cellModel13];
+    
+    MKSettingTextCellModel *cellModel14 = [[MKSettingTextCellModel alloc] init];
+    cellModel14.leftMsg = @"Other Type Content";
+    [self.dataList addObject:cellModel14];
     
     for (NSInteger i = 0; i < 1; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];

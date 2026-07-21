@@ -15,6 +15,14 @@ typedef NS_ENUM(NSInteger, mk_af_centralManagerStatus) {
     mk_af_centralManagerStatusEnable,                           //可用状态
 };
 
+typedef NS_ENUM(NSInteger, mk_af_gpsFixStrategy) {
+    mk_af_gpsFixStrategy_noReport,         //No Report
+    mk_af_gpsFixStrategy_periodic,        //Periodic Report
+    mk_af_gpsFixStrategy_timing,          //Timing Report
+    mk_af_gpsFixStrategy_motion,          //Motion Report
+    mk_af_gpsFixStrategy_reportWithBlePayload,   //Report With Ble Payload
+};
+
 typedef NS_ENUM(NSInteger, mk_af_repoweredDefaultMode) {
     mk_af_repoweredDefaultMode_offMode,             //Off mode
     mk_af_repoweredDefaultMode_onMode,              //On mode
@@ -161,9 +169,35 @@ typedef NS_ENUM(NSInteger, mk_af_filterByTLMVersion) {
     mk_af_filterByTLMVersion_1,                //Encrypted TLM data.
 };
 
+typedef NS_ENUM(NSInteger, mk_af_nanoBeaconAdvType) {
+    mk_af_nanoBeaconAdvType_all,
+    mk_af_nanoBeaconAdvType_norma,
+    mk_af_nanoBeaconAdvType_trigger,
+};
+
+typedef NS_ENUM(NSInteger, mk_af_nanoBeaconTriggerStatus) {
+    mk_af_nanoBeaconTriggerStatus_all,
+    mk_af_nanoBeaconTriggerStatus_no,
+    mk_af_nanoBeaconTriggerStatus_cutOff,
+    mk_af_nanoBeaconTriggerStatus_button,
+    mk_af_nanoBeaconTriggerStatus_btnAndCutOff
+};
+
 typedef NS_ENUM(NSInteger, mk_af_charingPriority) {
     mk_af_charingPriority_DC,
     mk_af_charingPriority_solar,
+};
+
+typedef NS_ENUM(NSInteger, mk_af_minBatteryLevel) {
+    mk_af_minBatteryLevel_5,
+    mk_af_minBatteryLevel_10,
+    mk_af_minBatteryLevel_20,
+    mk_af_minBatteryLevel_30,
+};
+
+typedef NS_ENUM(NSInteger, mk_af_dcPortPowerType) {
+    mk_af_dcPortPowerType_cable,          //DC Cable
+    mk_af_charingPriority_external,       //External Solar Panel with DC Connector
 };
 
 @protocol mk_af_scanTimePointProtocol <NSObject>
@@ -172,6 +206,16 @@ typedef NS_ENUM(NSInteger, mk_af_charingPriority) {
 @property (nonatomic, assign)NSInteger hour;
 
 /// 0:00   1:10   2:20   3:30    4:40   5:50
+@property (nonatomic, assign)NSInteger minuteGear;
+
+@end
+
+@protocol mk_af_timingModeReportingTimePointProtocol <NSObject>
+
+/// 0~23
+@property (nonatomic, assign)NSInteger hour;
+
+/// 0-59
 @property (nonatomic, assign)NSInteger minuteGear;
 
 @end
@@ -377,7 +421,21 @@ typedef NS_ENUM(NSInteger, mk_af_charingPriority) {
 
 @end
 
+@protocol mk_af_nanoBeaconProtocol <mk_af_baseContentProtocol>
 
+@property (nonatomic, assign)BOOL mfgID;
+
+@property (nonatomic, assign)BOOL advType;
+
+@property (nonatomic, assign)BOOL voltage;
+
+@property (nonatomic, assign)BOOL temperature;
+
+@property (nonatomic, assign)BOOL secCnt;
+
+@property (nonatomic, assign)BOOL triggerStatus;
+
+@end
 
 @protocol mk_af_bxpTagContentProtocol <mk_af_baseContentProtocol>
 
@@ -452,6 +510,23 @@ typedef NS_ENUM(NSInteger, mk_af_charingPriority) {
 
 /// Data location to end filtering.minIndex~29.
 @property (nonatomic, assign)NSInteger maxIndex;
+
+@end
+
+
+@protocol mk_af_indicatorSettingsProtocol <NSObject>
+
+@property (nonatomic, assign)BOOL lowPower;
+
+@property (nonatomic, assign)BOOL charging;
+
+@property (nonatomic, assign)BOOL broadcast;
+
+@property (nonatomic, assign)BOOL inFix;
+
+@property (nonatomic, assign)BOOL fixSuccess;
+
+@property (nonatomic, assign)BOOL fixFailed;
 
 @end
 

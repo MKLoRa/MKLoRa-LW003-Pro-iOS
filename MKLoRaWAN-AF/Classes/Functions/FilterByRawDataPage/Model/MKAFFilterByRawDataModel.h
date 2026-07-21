@@ -36,6 +36,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)BOOL tof;
 
+@property (nonatomic, assign)BOOL nanoBeacon;
+
 @property (nonatomic, assign)BOOL other;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;

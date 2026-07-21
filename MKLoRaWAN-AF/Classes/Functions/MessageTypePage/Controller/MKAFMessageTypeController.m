@@ -1,3 +1,5 @@
+// MKAFMessageTypeController.m
+
 //
 //  MKAFMessageTypeController.m
 //  MKLoRaWAN-AF_Example
@@ -28,18 +30,13 @@ MKTextButtonCellDelegate>
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
 @property (nonatomic, strong)NSMutableArray *section0List;
-
 @property (nonatomic, strong)NSMutableArray *section1List;
-
 @property (nonatomic, strong)NSMutableArray *section2List;
-
 @property (nonatomic, strong)NSMutableArray *section3List;
-
 @property (nonatomic, strong)NSMutableArray *section4List;
-
 @property (nonatomic, strong)NSMutableArray *section5List;
-
 @property (nonatomic, strong)NSMutableArray *section6List;
+@property (nonatomic, strong)NSMutableArray *section7List;
 
 @property (nonatomic, strong)NSMutableArray *headerList;
 
@@ -86,25 +83,28 @@ MKTextButtonCellDelegate>
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     if (section == 0) {
-        return (self.dataModel.deviceInfoPayload == 1 ? self.section0List.count : 1);
+        return self.section0List.count;
     }
     if (section == 1) {
-        return (self.dataModel.heartbeatPayload == 1 ? self.section1List.count : 1);
+        return self.section1List.count;
     }
     if (section == 2) {
-        return (self.dataModel.lowPowerPayload == 1 ? self.section2List.count : 1);
+        return self.section2List.count;
     }
     if (section == 3) {
-        return (self.dataModel.eventPayload == 1 ? self.section3List.count : 1);
+        return self.section3List.count;
     }
     if (section == 4) {
-        return (self.dataModel.beaconPayload == 1 ? self.section4List.count : 1);
+        return self.section4List.count;
     }
     if (section == 5) {
-        return (self.dataModel.alarmPayload == 1 ? self.section5List.count : 1);
+        return self.section5List.count;
     }
     if (section == 6) {
-        return (self.dataModel.gatewayPayload == 1 ? self.section6List.count : 1);
+        return self.section6List.count;
+    }
+    if (section == 7) {
+        return self.section7List.count;
     }
     return 0;
 }
@@ -146,8 +146,14 @@ MKTextButtonCellDelegate>
         cell.delegate = self;
         return cell;
     }
+    if (indexPath.section == 6) {
+        MKTextButtonCell *cell = [MKTextButtonCell initCellWithTableView:tableView];
+        cell.dataModel = self.section6List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
     MKTextButtonCell *cell = [MKTextButtonCell initCellWithTableView:tableView];
-    cell.dataModel = self.section6List[indexPath.row];
+    cell.dataModel = self.section7List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -165,7 +171,6 @@ MKTextButtonCellDelegate>
         self.dataModel.deviceInfoPayload = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section0List[0];
         cellModel.dataListIndex = dataListIndex;
-        [self.tableView mk_reloadSection:0 withRowAnimation:UITableViewRowAnimationNone];
         return;
     }
     if (index == 1) {
@@ -180,7 +185,6 @@ MKTextButtonCellDelegate>
         self.dataModel.heartbeatPayload = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section1List[0];
         cellModel.dataListIndex = dataListIndex;
-        [self.tableView mk_reloadSection:1 withRowAnimation:UITableViewRowAnimationNone];
         return;
     }
     if (index == 3) {
@@ -195,7 +199,6 @@ MKTextButtonCellDelegate>
         self.dataModel.lowPowerPayload = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section2List[0];
         cellModel.dataListIndex = dataListIndex;
-        [self.tableView mk_reloadSection:2 withRowAnimation:UITableViewRowAnimationNone];
         return;
     }
     if (index == 5) {
@@ -210,58 +213,68 @@ MKTextButtonCellDelegate>
         self.dataModel.eventPayload = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section3List[0];
         cellModel.dataListIndex = dataListIndex;
-        [self.tableView mk_reloadSection:3 withRowAnimation:UITableViewRowAnimationNone];
         return;
     }
     if (index == 7) {
-        //event/Max Retransmission Times
+        //Event/Max Retransmission Times
         self.dataModel.eventMaxRetransmission = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section3List[1];
         cellModel.dataListIndex = dataListIndex;
         return;
     }
     if (index == 8) {
-        //Beacon Payload Type
-        self.dataModel.beaconPayload = dataListIndex;
+        //Positioning Payload Type
+        self.dataModel.positionType = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section4List[0];
         cellModel.dataListIndex = dataListIndex;
-        [self.tableView mk_reloadSection:4 withRowAnimation:UITableViewRowAnimationNone];
         return;
     }
     if (index == 9) {
-        //beacon/Max Retransmission Times
-        self.dataModel.beaconMaxRetransmission = dataListIndex;
+        //Positioning/Max Retransmission Times
+        self.dataModel.positionMaxTimes = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section4List[1];
         cellModel.dataListIndex = dataListIndex;
         return;
     }
     if (index == 10) {
-        //Alarm Payload Type
-        self.dataModel.alarmPayload = dataListIndex;
+        //GPS Limit Payload Type
+        self.dataModel.gpsLimitType = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section5List[0];
         cellModel.dataListIndex = dataListIndex;
-        [self.tableView mk_reloadSection:5 withRowAnimation:UITableViewRowAnimationNone];
         return;
     }
     if (index == 11) {
-        //Alarm/Max Retransmission Times
-        self.dataModel.alarmMaxRetransmission = dataListIndex;
+        //GPS Limit/Max Retransmission Times
+        self.dataModel.gpsLimitMaxTimes = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section5List[1];
         cellModel.dataListIndex = dataListIndex;
         return;
     }
     if (index == 12) {
-        //Gateway Connect Payload Type
-        self.dataModel.gatewayPayload = dataListIndex;
+        //Beacon Payload Type
+        self.dataModel.beaconPayload = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section6List[0];
         cellModel.dataListIndex = dataListIndex;
-        [self.tableView mk_reloadSection:6 withRowAnimation:UITableViewRowAnimationNone];
         return;
     }
     if (index == 13) {
-        //Gateway Connect/Max Retransmission Times
-        self.dataModel.gatewayMaxRetransmission = dataListIndex;
+        //Beacon/Max Retransmission Times
+        self.dataModel.beaconMaxRetransmission = dataListIndex;
         MKTextButtonCellModel *cellModel = self.section6List[1];
+        cellModel.dataListIndex = dataListIndex;
+        return;
+    }
+    if (index == 14) {
+        //Alarm Payload Type
+        self.dataModel.alarmPayload = dataListIndex;
+        MKTextButtonCellModel *cellModel = self.section7List[0];
+        cellModel.dataListIndex = dataListIndex;
+        return;
+    }
+    if (index == 15) {
+        //Alarm/Max Retransmission Times
+        self.dataModel.alarmMaxRetransmission = dataListIndex;
+        MKTextButtonCellModel *cellModel = self.section7List[1];
         cellModel.dataListIndex = dataListIndex;
         return;
     }
@@ -305,8 +318,9 @@ MKTextButtonCellDelegate>
     [self loadSection4Datas];
     [self loadSection5Datas];
     [self loadSection6Datas];
+    [self loadSection7Datas];
     
-    for (NSInteger i = 0; i < 7; i ++) {
+    for (NSInteger i = 0; i < 8; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -315,115 +329,139 @@ MKTextButtonCellDelegate>
 }
 
 - (void)loadSection0Datas {
+    // Device Information
     MKTextButtonCellModel *cellModel1 = [[MKTextButtonCellModel alloc] init];
     cellModel1.index = 0;
     cellModel1.msg = @"Device Information Payload Type";
-    cellModel1.dataList = @[@"Unconfirmed",@"Confirmed"];
+    cellModel1.dataList = @[@"Unconfirmed", @"Confirmed"];
     cellModel1.dataListIndex = self.dataModel.deviceInfoPayload;
     [self.section0List addObject:cellModel1];
     
     MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
     cellModel2.index = 1;
     cellModel2.msg = @"Max Retransmission Times";
-    cellModel2.dataList = @[@"0",@"1",@"2",@"3"];
+    cellModel2.dataList = @[@"0", @"1", @"2", @"3"];
     cellModel2.dataListIndex = self.dataModel.deviceInfoMaxRetransmission;
     [self.section0List addObject:cellModel2];
 }
 
 - (void)loadSection1Datas {
+    // Heartbeat
     MKTextButtonCellModel *cellModel1 = [[MKTextButtonCellModel alloc] init];
     cellModel1.index = 2;
     cellModel1.msg = @"Heartbeat Payload Type";
-    cellModel1.dataList = @[@"Unconfirmed",@"Confirmed"];
+    cellModel1.dataList = @[@"Unconfirmed", @"Confirmed"];
     cellModel1.dataListIndex = self.dataModel.heartbeatPayload;
     [self.section1List addObject:cellModel1];
     
     MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
     cellModel2.index = 3;
     cellModel2.msg = @"Max Retransmission Times";
-    cellModel2.dataList = @[@"0",@"1",@"2",@"3"];
+    cellModel2.dataList = @[@"0", @"1", @"2", @"3"];
     cellModel2.dataListIndex = self.dataModel.heartbeatMaxRetransmission;
     [self.section1List addObject:cellModel2];
 }
 
 - (void)loadSection2Datas {
+    // Low-Power
     MKTextButtonCellModel *cellModel1 = [[MKTextButtonCellModel alloc] init];
     cellModel1.index = 4;
     cellModel1.msg = @"Low-Power Payload Type";
-    cellModel1.dataList = @[@"Unconfirmed",@"Confirmed"];
+    cellModel1.dataList = @[@"Unconfirmed", @"Confirmed"];
     cellModel1.dataListIndex = self.dataModel.lowPowerPayload;
     [self.section2List addObject:cellModel1];
     
     MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
     cellModel2.index = 5;
     cellModel2.msg = @"Max Retransmission Times";
-    cellModel2.dataList = @[@"0",@"1",@"2",@"3"];
+    cellModel2.dataList = @[@"0", @"1", @"2", @"3"];
     cellModel2.dataListIndex = self.dataModel.lowPowerMaxRetransmission;
     [self.section2List addObject:cellModel2];
 }
 
 - (void)loadSection3Datas {
+    // Event
     MKTextButtonCellModel *cellModel1 = [[MKTextButtonCellModel alloc] init];
     cellModel1.index = 6;
     cellModel1.msg = @"Event Payload Type";
-    cellModel1.dataList = @[@"Unconfirmed",@"Confirmed"];
+    cellModel1.dataList = @[@"Unconfirmed", @"Confirmed"];
     cellModel1.dataListIndex = self.dataModel.eventPayload;
     [self.section3List addObject:cellModel1];
     
     MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
     cellModel2.index = 7;
     cellModel2.msg = @"Max Retransmission Times";
-    cellModel2.dataList = @[@"0",@"1",@"2",@"3"];
+    cellModel2.dataList = @[@"0", @"1", @"2", @"3"];
     cellModel2.dataListIndex = self.dataModel.eventMaxRetransmission;
     [self.section3List addObject:cellModel2];
 }
 
 - (void)loadSection4Datas {
+    // Positioning
     MKTextButtonCellModel *cellModel1 = [[MKTextButtonCellModel alloc] init];
     cellModel1.index = 8;
-    cellModel1.msg = @"Beacon Payload Type";
-    cellModel1.dataList = @[@"Unconfirmed",@"Confirmed"];
-    cellModel1.dataListIndex = self.dataModel.beaconPayload;
+    cellModel1.msg = @"Positioning Payload Type";
+    cellModel1.dataList = @[@"Unconfirmed", @"Confirmed"];
+    cellModel1.dataListIndex = self.dataModel.positionType;
     [self.section4List addObject:cellModel1];
     
     MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
     cellModel2.index = 9;
     cellModel2.msg = @"Max Retransmission Times";
-    cellModel2.dataList = @[@"0",@"1",@"2",@"3"];
-    cellModel2.dataListIndex = self.dataModel.beaconMaxRetransmission;
+    cellModel2.dataList = @[@"0", @"1", @"2", @"3"];
+    cellModel2.dataListIndex = self.dataModel.positionMaxTimes;
     [self.section4List addObject:cellModel2];
 }
 
 - (void)loadSection5Datas {
+    // GPS Limit
     MKTextButtonCellModel *cellModel1 = [[MKTextButtonCellModel alloc] init];
     cellModel1.index = 10;
-    cellModel1.msg = @"Alarm Payload Type";
-    cellModel1.dataList = @[@"Unconfirmed",@"Confirmed"];
-    cellModel1.dataListIndex = self.dataModel.alarmPayload;
+    cellModel1.msg = @"GPS Limit Payload Type";
+    cellModel1.dataList = @[@"Unconfirmed", @"Confirmed"];
+    cellModel1.dataListIndex = self.dataModel.gpsLimitType;
     [self.section5List addObject:cellModel1];
     
     MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
     cellModel2.index = 11;
     cellModel2.msg = @"Max Retransmission Times";
-    cellModel2.dataList = @[@"0",@"1",@"2",@"3"];
-    cellModel2.dataListIndex = self.dataModel.alarmMaxRetransmission;
+    cellModel2.dataList = @[@"0", @"1", @"2", @"3"];
+    cellModel2.dataListIndex = self.dataModel.gpsLimitMaxTimes;
     [self.section5List addObject:cellModel2];
 }
 
 - (void)loadSection6Datas {
+    // Beacon
     MKTextButtonCellModel *cellModel1 = [[MKTextButtonCellModel alloc] init];
     cellModel1.index = 12;
-    cellModel1.msg = @"Gateway Connect Payload Type";
-    cellModel1.dataList = @[@"Unconfirmed",@"Confirmed"];
-    cellModel1.dataListIndex = self.dataModel.gatewayPayload;
+    cellModel1.msg = @"Beacon Payload Type";
+    cellModel1.dataList = @[@"Unconfirmed", @"Confirmed"];
+    cellModel1.dataListIndex = self.dataModel.beaconPayload;
     [self.section6List addObject:cellModel1];
     
     MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
     cellModel2.index = 13;
     cellModel2.msg = @"Max Retransmission Times";
-    cellModel2.dataList = @[@"0",@"1",@"2",@"3"];
-    cellModel2.dataListIndex = self.dataModel.gatewayMaxRetransmission;
+    cellModel2.dataList = @[@"0", @"1", @"2", @"3"];
+    cellModel2.dataListIndex = self.dataModel.beaconMaxRetransmission;
     [self.section6List addObject:cellModel2];
+}
+
+- (void)loadSection7Datas {
+    // Alarm
+    MKTextButtonCellModel *cellModel1 = [[MKTextButtonCellModel alloc] init];
+    cellModel1.index = 14;
+    cellModel1.msg = @"Alarm Payload Type";
+    cellModel1.dataList = @[@"Unconfirmed", @"Confirmed"];
+    cellModel1.dataListIndex = self.dataModel.alarmPayload;
+    [self.section7List addObject:cellModel1];
+    
+    MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
+    cellModel2.index = 15;
+    cellModel2.msg = @"Max Retransmission Times";
+    cellModel2.dataList = @[@"0", @"1", @"2", @"3"];
+    cellModel2.dataListIndex = self.dataModel.alarmMaxRetransmission;
+    [self.section7List addObject:cellModel2];
 }
 
 #pragma mark - UI
@@ -497,6 +535,13 @@ MKTextButtonCellDelegate>
         _section6List = [NSMutableArray array];
     }
     return _section6List;
+}
+
+- (NSMutableArray *)section7List {
+    if (!_section7List) {
+        _section7List = [NSMutableArray array];
+    }
+    return _section7List;
 }
 
 - (NSMutableArray *)headerList {

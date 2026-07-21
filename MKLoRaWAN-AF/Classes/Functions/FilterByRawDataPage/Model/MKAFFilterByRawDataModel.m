@@ -54,6 +54,7 @@
         self.bxpTag = [returnData[@"result"][@"bxp_ts"] boolValue];
         self.pir = [returnData[@"result"][@"bxp_pir"] boolValue];
         self.tof = [returnData[@"result"][@"bxp_tof"] boolValue];
+        self.nanoBeacon = [returnData[@"result"][@"nano_beacon"] boolValue];
         self.other = [returnData[@"result"][@"other"] boolValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

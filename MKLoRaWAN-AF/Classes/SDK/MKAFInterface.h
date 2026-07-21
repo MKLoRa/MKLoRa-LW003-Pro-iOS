@@ -94,9 +94,12 @@ NS_ASSUME_NONNULL_BEGIN
 /// Indicator Settings.
 /*
  @{
-    @"lowPower":@(YES),
-    @"charged":@(YES),
-    @"broadcast":@(NO)
+     @"lowPower":@(YES),
+     @"charging":@(YES),
+     @"broadcast":@(YES),
+     @"inFix":@(YES),
+     @"fixSuccess":@(YES),
+     @"fixFailed":@(YES)
  }
  */
 /// @param sucBlock Success callback
@@ -125,6 +128,30 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param failedBlock Failure callback
 + (void)af_readShutDownPayloadStatusWithSucBlock:(void (^)(id returnData))sucBlock
                                      failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Read three-axis sensor wake-up conditions.
+/*
+ @{
+     @"threshold":threshold,        //x 16mg
+     @"duration":duration,          //x 10ms
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readThreeAxisWakeupConditionsWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Read three-axis data motion detection judgment parameters.
+/*
+ @{
+     @"threshold":threshold,        //x 2mg
+     @"duration":duration,          //x 5ms
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readThreeAxisMotionParametersWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock;
 
 /// Continuity Transfer Function.(*When the device encounters network disconnection or power failure, whether continue to transfer the data that hadn't been uploaded before when it is connected to the network or powered up again.)
 /*
@@ -305,7 +332,7 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)af_readAutoPowerOnAfterChargingWithSucBlock:(void (^)(id returnData))sucBlock
                                         failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Low Power Non-charge Voltage Threshold.
+/// Low Power LoRa Voltage Threshold.
 /*
  @{
     @"threshold":@"58",  //Unit:0.05v   58=2.9v
@@ -313,10 +340,10 @@ NS_ASSUME_NONNULL_BEGIN
  */
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
-+ (void)af_readLowPowerNonChargeVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
-                                                 failedBlock:(void (^)(NSError *error))failedBlock;
++ (void)af_readLowPowerLoRaVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Low Power Non-charge Min. Sample Interval.
+/// Low Power LoRa Min. Sample Interval.
 /*
  @{
     @"interval":@"60",  //Unit:mins
@@ -324,10 +351,10 @@ NS_ASSUME_NONNULL_BEGIN
  */
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
-+ (void)af_readLowPowerNonChargeMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
-                                                  failedBlock:(void (^)(NSError *error))failedBlock;
++ (void)af_readLowPowerLoRaMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                             failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Low Power Non-charge Sample Times.
+/// Low Power LoRa Sample Times.
 /*
  @{
     @"times":@"10",  //Unit:times
@@ -335,14 +362,68 @@ NS_ASSUME_NONNULL_BEGIN
  */
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
-+ (void)af_readLowPowerNonChargeSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
++ (void)af_readLowPowerLoRaSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power GPS Voltage Threshold.
+/*
+ @{
+    @"threshold":@"58",  //Unit:0.05v   58=2.9v
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readLowPowerGPSVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
+                                           failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power GPS Min. Sample Interval.
+/*
+ @{
+    @"interval":@"60",  //Unit:mins
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readLowPowerGPSMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
                                             failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Low Power GPS Sample Times.
+/*
+ @{
+    @"times":@"10",  //Unit:times
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readLowPowerGPSSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Min. Battery Level OF Auto Power On Function When Solar Charging.
+/*
+ @{
+ @"level":@"0",  //@"0":5%  @"1":10% @"2":20% @"3":30%
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMinBatteryLevelWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// DC Port Power Type.
+/*
+ @{
+ @"type":@"0",  //@"0": DC Cable @"1":External Solar Panel with DC Connector
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readDCPortPowerTypeWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
 
 /// Charging Priority.(Only for LW003-B-PRO-C)
 /*
  @{
- @"priority":@"0",  //@"0":DC Priority  @"1":Solar Priority
+ @"priority":@"0",  //0: DC Priority 1: Self-Powered Solar Priority
  }
  */
 /// @param sucBlock Success callback
@@ -428,6 +509,193 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)af_readDeviceNameWithSucBlock:(void (^)(id returnData))sucBlock
                           failedBlock:(void (^)(NSError *error))failedBlock;
 
+#pragma mark ****************************************模式相关参数************************************************
+/// Read the working mode of the device.
+/*
+ @{
+ @"mode":@"0"
+ }
+ 
+ 0：No Report
+ 1：Periodic Report
+ 2：Timing Report
+ 3：Motion Report
+ 4:Report With Ble Payload
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readGpsFixStrategyWithSucBlock:(void (^)(id returnData))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Read Periodic Mode reporting interval.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readPeriodicModeReportIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Read Timing Mode Reporting Time Point.
+/*
+ @[@{
+ @"hour":@(0),
+ @"minuteGear":@(0)
+ },
+ @{
+ @"hour":@(0),
+ @"minuteGear":@(1)
+ }]
+ 
+ hour:0~23,
+ minuteGear: 0-59
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readTimingModeReportingTimePointWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Notify Event On Start.
+/*
+ @{
+     @"isOn":@(YES),
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeEventsNotifyEventOnStartWithSucBlock:(void (^)(id returnData))sucBlock
+                                                  failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Fix On Start.
+/*
+ @{
+     @"isOn":@(YES),
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeEventsFixOnStartWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Read Motion Mode Number Of Fix On Start.
+/*
+ @{
+    @"number":@"1"
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeNumberOfFixOnStartWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Notify Event In Trip.
+/*
+ @{
+     @"isOn":@(YES),
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeEventsNotifyEventInTripWithSucBlock:(void (^)(id returnData))sucBlock
+                                                 failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Fix In Trip.
+/*
+ @{
+     @"isOn":@(YES),
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeEventsFixInTripWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Read Motion Mode Report Interval In Trip.
+/*
+ @{
+    @"interval":@"5"
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeReportIntervalInTripWithSucBlock:(void (^)(id returnData))sucBlock
+                                              failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Notify Event On End.
+/*
+ @{
+     @"isOn":@(YES),
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeEventsNotifyEventOnEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                                failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Fix On End.
+/*
+ @{
+     @"isOn":@(YES),
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeEventsFixOnEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Read Motion Mode Report Interval On End.
+/*
+ @{
+ @"interval":@"120"
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeReportIntervalOnEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                             failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Read Motion Mode Number Of Fix On End.
+/*
+ @{
+ @"number":@"1"
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeNumberOfFixOnEndWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Read Motion Mode Trip End Timeout.(Unit:10s)
+/*
+ @{
+    @"time":@"5"
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeTripEndTimeoutWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Fix On Stationary State.
+/*
+ @{
+     @"isOn":@(YES),
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readMotionModeEventsFixOnStationaryStateWithSucBlock:(void (^)(id returnData))sucBlock
+                                                    failedBlock:(void (^)(NSError * error))failedBlock;
+
+/// Read Report Interval On Stationary.
+/*
+ @{
+ @"interval":@"120"
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readReportIntervalOnStationaryWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError * error))failedBlock;
+
+
 #pragma mark *************************Scan Fliter***********************
 /// Read the Scanning Type/PHY.
 /*
@@ -482,6 +750,7 @@ NS_ASSUME_NONNULL_BEGIN
      @"bxp_th":@(YES),
      @"bxp_button":@(YES),
      @"bxp_tag":@(YES),
+     @"nano_beacon":@(YES),
      @"other":@(YES)
  }
  */
@@ -911,6 +1180,39 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)af_readFilterByPirMinorRangeWithSucBlock:(void (^)(id returnData))sucBlock
                                      failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Switch status of filter by Nano Beacon Info.
+/*
+ @{
+ @"isOn":@(YES)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readFilterByNanoBeaconStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Adv type of filter by Nano Beacon.
+/*
+ @{
+ @"type":@"0",  //@"0":All  @"1":Normal Adv Type  @"2":Trigger Adv Type
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readFilterByNanoBeaconAdvTypeWithSucBlock:(void (^)(id returnData))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Trigger status of filter by Nano Beacon.
+/*
+ @{
+ @"status":@"0",    //@"0":All @"1":No Alarm @"2":Cut-off Alarm @"3":Button Alarm @"4":Button Alarm and Cut-off Alarm
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readFilterByNanoBeaconTriggerStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                               failedBlock:(void (^)(NSError *error))failedBlock;
+
 /// Switch status of filter by Other.
 /*
  @{
@@ -1218,6 +1520,30 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param failedBlock Failure callback
 + (void)af_readEventMessageTypeWithSucBlock:(void (^)(id returnData))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Positioning Payload Type.
+/*
+    @{
+    @"type":@"0",                   //@"0":Unconfirmed @"1":Confirmed
+    @"retransmissionTimes":@"1",
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readPositioningPayloadDataWithSucBlock:(void (^)(id returnData))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// GPS Limit Payload Type.
+/*
+    @{
+    @"type":@"0",                   //@"0":Unconfirmed @"1":Confirmed
+    @"retransmissionTimes":@"1",
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readGPSLimitPayloadDataWithSucBlock:(void (^)(id returnData))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock;
 
 /// Read Beacon Payload Message Type Settings.
 /*
@@ -1815,6 +2141,26 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)af_readBXPButtonContentWithSucBlock:(void (^)(id returnData))sucBlock
                                 failedBlock:(void (^)(NSError * error))failedBlock;
 
+/// Content reported by NanoBeacon data.
+/*
+ @{
+ @"macAddress":@(YES),          //Report
+ @"rssi":@(NO),                 //No Report
+ @"timestamp":@(YES),
+ @"mfgID":@(YES),
+ @"advType":@(YES),
+ @"voltage":@(YES),
+ @"temperature":@(YES),
+ @"secCnt":@(firmwareType),
+ @"triggerStatus":@(YES),
+ @"advertising":@(YES),
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readNanoBeaconContentWithSucBlock:(void (^)(id returnData))sucBlock
+                                 failedBlock:(void (^)(NSError * error))failedBlock;
+
 /// Content reported by Other Type data.
 /*
  @{
@@ -1853,6 +2199,39 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)af_readOtherBlockOptionsWithSucBlock:(void (^)(id returnData))sucBlock
                                  failedBlock:(void (^)(NSError *error))failedBlock;
 
+#pragma mark ****************************************定位参数************************************************
+/// GPS Extreme Mode.
+/*
+ @{
+    @"isOn":@(YES)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readGpsExtremeModeWithSucBlock:(void (^)(id returnData))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// L76K GPS Fix Positioning Timeout.
+/*
+ @{
+ @"timeout":@"3",   //Unit:s
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readGPSFixPositioningTimeoutWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// L76K GPS Fix PDOP.
+/*
+ @{
+ @"pdop":@"3",   //Unit:0.1
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)af_readGPSFixPDOPWithSucBlock:(void (^)(id returnData))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 

@@ -18,8 +18,8 @@
 
 #import "MKHudManager.h"
 #import "MKTextSwitchCell.h"
-
-#import "MKAFConnectModel.h"
+#import "MKTextButtonCell.h"
+#import "MKTableSectionLineHeader.h"
 
 #import "MKAFInterface+MKAFConfig.h"
 
@@ -27,11 +27,20 @@
 
 @interface MKAFOnOffSettingsController ()<UITableViewDelegate,
 UITableViewDataSource,
-mk_textSwitchCellDelegate>
+mk_textSwitchCellDelegate,
+MKTextButtonCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
-@property (nonatomic, strong)NSMutableArray *dataList;
+@property (nonatomic, strong)NSMutableArray *section0List;
+
+@property (nonatomic, strong)NSMutableArray *section1List;
+
+@property (nonatomic, strong)NSMutableArray *section2List;
+
+@property (nonatomic, strong)NSMutableArray *section3List;
+
+@property (nonatomic, strong)NSMutableArray *headerList;
 
 @property (nonatomic, strong)MKAFOnOffSettingsModel *dataModel;
 
@@ -49,21 +58,87 @@ mk_textSwitchCellDelegate>
     [self readDataFromDevice];
 }
 
+#pragma mark - super method
+- (void)rightButtonMethod {
+    [self saveDataToDevice];
+}
+
 #pragma mark - UITableViewDelegate
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    MKTextSwitchCellModel *cellModel = self.dataList[indexPath.row];
-    return [cellModel cellHeightWithContentWidth:kViewWidth];
+    if (indexPath.section == 0) {
+        MKTextSwitchCellModel *cellModel = self.section0List[indexPath.row];
+        return [cellModel cellHeightWithContentWidth:kViewWidth];
+    }
+    if (indexPath.section == 1) {
+        MKTextButtonCellModel *cellModel = self.section1List[indexPath.row];
+        return [cellModel cellHeightWithContentWidth:kViewWidth];
+    }
+    if (indexPath.section == 2) {
+        MKTextSwitchCellModel *cellModel = self.section2List[indexPath.row];
+        return [cellModel cellHeightWithContentWidth:kViewWidth];
+    }
+    if (indexPath.section == 3) {
+        MKTextButtonCellModel *cellModel = self.section3List[indexPath.row];
+        return [cellModel cellHeightWithContentWidth:kViewWidth];
+    }
+    return 44.f;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    if (section == 0 || section == 1) {
+        return 10.f;
+    }
+    return 0.f;
+}
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    MKTableSectionLineHeader *headerView = [MKTableSectionLineHeader initHeaderViewWithTableView:tableView];
+    headerView.headerModel = self.headerList[section];
+    return headerView;
 }
 
 #pragma mark - UITableViewDataSource
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    return self.headerList.count;
+}
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return self.dataList.count;
+    if (section == 0) {
+        return self.section0List.count;
+    }
+    if (section == 1) {
+        return self.section1List.count;
+    }
+    if (section == 2) {
+        return self.section2List.count;
+    }
+    if (section == 3) {
+        return self.section3List.count;
+    }
+    return 0;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
-    cell.dataModel = self.dataList[indexPath.row];
+    if (indexPath.section == 0) {
+        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
+        cell.dataModel = self.section0List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
+    if (indexPath.section == 1) {
+        MKTextButtonCell *cell = [MKTextButtonCell initCellWithTableView:tableView];
+        cell.dataModel = self.section1List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
+    if (indexPath.section == 2) {
+        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
+        cell.dataModel = self.section2List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
+    MKTextButtonCell *cell = [MKTextButtonCell initCellWithTableView:tableView];
+    cell.dataModel = self.section3List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -75,12 +150,16 @@ mk_textSwitchCellDelegate>
 - (void)mk_textSwitchCellStatusChanged:(BOOL)isOn index:(NSInteger)index {
     if (index == 0) {
         //OFF by Button
-        [self configOffByButton:isOn];
+        self.dataModel.offByButton = isOn;
+        MKTextSwitchCellModel *cellModel = self.section0List[0];
+        cellModel.isOn = isOn;
         return;
     }
     if (index == 1) {
         //Shut-Down Payload
-        [self configShutDownPayload:isOn];
+        self.dataModel.shutDown = isOn;
+        MKTextSwitchCellModel *cellModel = self.section0List[1];
+        cellModel.isOn = isOn;
         return;
     }
     if (index == 2) {
@@ -90,7 +169,40 @@ mk_textSwitchCellDelegate>
     }
     if (index == 3) {
         //Auto Power On
-        [self configAutoPowerOn:isOn];
+        self.dataModel.autoPowerOn = isOn;
+        MKTextSwitchCellModel *cellModel = self.section2List[0];
+        cellModel.isOn = isOn;
+        return;
+    }
+}
+
+#pragma mark - MKTextButtonCellDelegate
+/// 右侧按钮点击触发的回调事件
+/// @param index 当前cell所在的index
+/// @param dataListIndex 点击按钮选中的dataList里面的index
+/// @param value dataList[dataListIndex]
+- (void)mk_loraTextButtonCellSelected:(NSInteger)index
+                        dataListIndex:(NSInteger)dataListIndex
+                                value:(NSString *)value {
+    if (index == 0) {
+        //DC Port Power Type
+        self.dataModel.powerType = dataListIndex;
+        MKTextButtonCellModel *cellModel = self.section1List[0];
+        cellModel.dataListIndex = dataListIndex;
+        return;
+    }
+    if (index == 1) {
+        //Charge Priority
+        self.dataModel.chargePriority = dataListIndex;
+        MKTextButtonCellModel *cellModel = self.section1List[1];
+        cellModel.dataListIndex = dataListIndex;
+        return;
+    }
+    if (index == 2) {
+        //Min. Battery Level OF Auto Power On Function When Solar Charging
+        self.dataModel.minBatteryLevel = dataListIndex;
+        MKTextButtonCellModel *cellModel = self.section3List[0];
+        cellModel.dataListIndex = dataListIndex;
         return;
     }
 }
@@ -110,45 +222,17 @@ mk_textSwitchCellDelegate>
     }];
 }
 
-- (void)configOffByButton:(BOOL)isOn {
+- (void)saveDataToDevice {
     [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
-    [MKAFInterface af_configTurnOffDeviceByButtonStatus:isOn sucBlock:^{
+    @weakify(self);
+    [self.dataModel configDataWithSucBlock:^{
+        @strongify(self);
         [[MKHudManager share] hide];
-        MKTextSwitchCellModel *cellModel = self.dataList[0];
-        cellModel.isOn = isOn;
-        self.dataModel.offByButton = isOn;
+        [self.view showCentralToast:@"Success"];
     } failedBlock:^(NSError * _Nonnull error) {
+        @strongify(self);
         [[MKHudManager share] hide];
         [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        [self.tableView mk_reloadRow:0 inSection:0 withRowAnimation:UITableViewRowAnimationNone];
-    }];
-}
-
-- (void)configShutDownPayload:(BOOL)isOn {
-    [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
-    [MKAFInterface af_configShutDownPayloadStatus:isOn sucBlock:^{
-        [[MKHudManager share] hide];
-        MKTextSwitchCellModel *cellModel = self.dataList[1];
-        cellModel.isOn = isOn;
-        self.dataModel.shutDown = isOn;
-    } failedBlock:^(NSError * _Nonnull error) {
-        [[MKHudManager share] hide];
-        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        [self.tableView mk_reloadRow:1 inSection:0 withRowAnimation:UITableViewRowAnimationNone];
-    }];
-}
-
-- (void)configAutoPowerOn:(BOOL)isOn {
-    [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
-    [MKAFInterface af_configAutoPowerOnAfterCharging:isOn sucBlock:^{
-        [[MKHudManager share] hide];
-        MKTextSwitchCellModel *cellModel = self.dataList[3];
-        cellModel.isOn = isOn;
-        self.dataModel.autoPowerOn = isOn;
-    } failedBlock:^(NSError * _Nonnull error) {
-        [[MKHudManager share] hide];
-        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-        [self.tableView mk_reloadRow:3 inSection:0 withRowAnimation:UITableViewRowAnimationNone];
     }];
 }
 
@@ -188,39 +272,84 @@ mk_textSwitchCellDelegate>
 #pragma mark - loadSections
 - (void)loadSectionDatas {
     [self loadSection0Datas];
+    [self loadSection1Datas];
+    [self loadSection2Datas];
+    [self loadSection3Datas];
+    
+    for (NSInteger i = 0; i < 4; i ++) {
+        MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
+        [self.headerList addObject:headerModel];
+    }
     
     [self.tableView reloadData];
 }
 
 - (void)loadSection0Datas {
+    // OFF by Button
     MKTextSwitchCellModel *cellModel1 = [[MKTextSwitchCellModel alloc] init];
     cellModel1.index = 0;
-    cellModel1.msg = @"OFF By Button";
+    cellModel1.msg = @"OFF by Button";
     cellModel1.isOn = self.dataModel.offByButton;
-    [self.dataList addObject:cellModel1];
+    [self.section0List addObject:cellModel1];
     
+    // Shut-Down Payload
     MKTextSwitchCellModel *cellModel2 = [[MKTextSwitchCellModel alloc] init];
     cellModel2.index = 1;
     cellModel2.msg = @"Shut-Down Payload";
     cellModel2.isOn = self.dataModel.shutDown;
-    [self.dataList addObject:cellModel2];
+    [self.section0List addObject:cellModel2];
     
     MKTextSwitchCellModel *cellModel3 = [[MKTextSwitchCellModel alloc] init];
     cellModel3.index = 2;
     cellModel3.msg = @"Power Off";
-    [self.dataList addObject:cellModel3];
+    [self.section0List addObject:cellModel3];
+}
+
+- (void)loadSection1Datas {
+    // DC Port Power Type
+    NSArray *powerTypeList = @[@"DC Cable", @"External Solar Panel with DC Connector"];
+    MKTextButtonCellModel *cellModel1 = [[MKTextButtonCellModel alloc] init];
+    cellModel1.index = 0;
+    cellModel1.msg = @"DC Port Power Type";
+    cellModel1.dataList = powerTypeList;
+    cellModel1.dataListIndex = self.dataModel.powerType;
+    [self.section1List addObject:cellModel1];
     
-    MKTextSwitchCellModel *cellModel4 = [[MKTextSwitchCellModel alloc] init];
-    cellModel4.index = 3;
-    cellModel4.msg = @"Auto Power On";
-    cellModel4.isOn = self.dataModel.autoPowerOn;
-    cellModel4.noteMsg = @"*When the battery run out, the device will be turned on when the device is in charged.";
-    [self.dataList addObject:cellModel4];
+    // Charging Priority
+    NSArray *priorityList = @[@"DC Priority", @"Self-Powered Solar Priority"];
+    MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
+    cellModel2.index = 1;
+    cellModel2.msg = @"Charging Priority";
+    cellModel2.dataList = priorityList;
+    cellModel2.dataListIndex = self.dataModel.chargePriority;
+    [self.section1List addObject:cellModel2];
+}
+
+- (void)loadSection2Datas {
+    // Auto Power On
+    MKTextSwitchCellModel *cellModel = [[MKTextSwitchCellModel alloc] init];
+    cellModel.index = 3;
+    cellModel.msg = @"Auto Power On";
+    cellModel.isOn = self.dataModel.autoPowerOn;
+    cellModel.noteMsg = @"*When the battery run out, the device will be turned on when the device is in charged.";
+    [self.section2List addObject:cellModel];
+}
+
+- (void)loadSection3Datas {
+    // Min. Battery Level OF Auto Power On Function When Solar Charging
+    NSArray *levelList = @[@"5%", @"10%", @"20%", @"30%"];
+    MKTextButtonCellModel *cellModel = [[MKTextButtonCellModel alloc] init];
+    cellModel.index = 2;
+    cellModel.msg = @"Min. Battery Level OF Auto Power On Function When Solar Charging";
+    cellModel.dataList = levelList;
+    cellModel.dataListIndex = self.dataModel.minBatteryLevel;
+    [self.section3List addObject:cellModel];
 }
 
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"ON/OFF Settings";
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AF", @"MKAFOnOffSettingsController", @"af_slotSaveIcon.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
@@ -240,11 +369,39 @@ mk_textSwitchCellDelegate>
     return _tableView;
 }
 
-- (NSMutableArray *)dataList {
-    if (!_dataList) {
-        _dataList = [NSMutableArray array];
+- (NSMutableArray *)section0List {
+    if (!_section0List) {
+        _section0List = [NSMutableArray array];
     }
-    return _dataList;
+    return _section0List;
+}
+
+- (NSMutableArray *)section1List {
+    if (!_section1List) {
+        _section1List = [NSMutableArray array];
+    }
+    return _section1List;
+}
+
+- (NSMutableArray *)section2List {
+    if (!_section2List) {
+        _section2List = [NSMutableArray array];
+    }
+    return _section2List;
+}
+
+- (NSMutableArray *)section3List {
+    if (!_section3List) {
+        _section3List = [NSMutableArray array];
+    }
+    return _section3List;
+}
+
+- (NSMutableArray *)headerList {
+    if (!_headerList) {
+        _headerList = [NSMutableArray array];
+    }
+    return _headerList;
 }
 
 - (MKAFOnOffSettingsModel *)dataModel {

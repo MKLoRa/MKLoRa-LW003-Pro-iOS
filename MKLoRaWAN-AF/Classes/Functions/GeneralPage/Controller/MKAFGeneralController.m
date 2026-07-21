@@ -27,6 +27,8 @@
 #import "MKAFBleSettingsController.h"
 #import "MKAFTHSettingsController.h"
 #import "MKAFOnOffSettingsController.h"
+#import "MKAFAxisSettingController.h"
+#import "MKAFGpsFixSettingsController.h"
 
 @interface MKAFGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -42,6 +44,10 @@ mk_textSwitchCellDelegate>
 @property (nonatomic, strong)NSMutableArray *section2List;
 
 @property (nonatomic, strong)NSMutableArray *section3List;
+
+@property (nonatomic, strong)NSMutableArray *section4List;
+
+@property (nonatomic, strong)NSMutableArray *section5List;
 
 @property (nonatomic, strong)NSMutableArray *headerList;
 
@@ -79,8 +85,8 @@ mk_textSwitchCellDelegate>
 
 #pragma mark - UITableViewDelegate
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 3) {
-        MKTextSwitchCellModel *cellModel = self.section3List[indexPath.row];
+    if (indexPath.section == 5) {
+        MKTextSwitchCellModel *cellModel = self.section5List[indexPath.row];
         return [cellModel cellHeightWithContentWidth:kViewWidth];
     }
     return 44.f;
@@ -98,14 +104,26 @@ mk_textSwitchCellDelegate>
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
+        //GPS Fix Function Settings
+        MKAFGpsFixSettingsController *vc = [[MKAFGpsFixSettingsController alloc] init];
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
+    if (indexPath.section == 1 && indexPath.row == 0) {
         //Bluetooth Broadcast Settings
         MKAFBleSettingsController *vc = [[MKAFBleSettingsController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    if (indexPath.section == 1 && indexPath.row == 0) {
+    if (indexPath.section == 2 && indexPath.row == 0) {
         //T&H Settings
         MKAFTHSettingsController *vc = [[MKAFTHSettingsController alloc] init];
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
+    if (indexPath.section == 3 && indexPath.row == 0) {
+        //3-Axis Setting
+        MKAFAxisSettingController *vc = [[MKAFAxisSettingController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -129,6 +147,12 @@ mk_textSwitchCellDelegate>
     if (section == 3) {
         return self.section3List.count;
     }
+    if (section == 4) {
+        return self.section4List.count;
+    }
+    if (section == 5) {
+        return self.section5List.count;
+    }
     return 0;
 }
 
@@ -144,13 +168,23 @@ mk_textSwitchCellDelegate>
         return cell;
     }
     if (indexPath.section == 2) {
-        MKTextFieldCell *cell = [MKTextFieldCell initCellWithTableView:tableView];
+        MKSettingTextCell *cell = [MKSettingTextCell initCellWithTableView:tableView];
         cell.dataModel = self.section2List[indexPath.row];
+        return cell;
+    }
+    if (indexPath.section == 3) {
+        MKSettingTextCell *cell = [MKSettingTextCell initCellWithTableView:tableView];
+        cell.dataModel = self.section3List[indexPath.row];
+        return cell;
+    }
+    if (indexPath.section == 4) {
+        MKTextFieldCell *cell = [MKTextFieldCell initCellWithTableView:tableView];
+        cell.dataModel = self.section4List[indexPath.row];
         cell.delegate = self;
         return cell;
     }
     MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
-    cell.dataModel = self.section3List[indexPath.row];
+    cell.dataModel = self.section5List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -163,7 +197,7 @@ mk_textSwitchCellDelegate>
     if (index == 0) {
         //Heartbeat Interval
         self.dataModel.interval = value;
-        MKTextFieldCellModel *cellModel = self.section2List[0];
+        MKTextFieldCellModel *cellModel = self.section4List[0];
         cellModel.textFieldValue = value;
         return;
     }
@@ -177,7 +211,7 @@ mk_textSwitchCellDelegate>
     if (index == 0) {
         //Continuity Transfer Function
         self.dataModel.transfer = isOn;
-        MKTextSwitchCellModel *cellModel = self.section3List[0];
+        MKTextSwitchCellModel *cellModel = self.section5List[0];
         cellModel.isOn = isOn;
         return;
     }
@@ -190,10 +224,10 @@ mk_textSwitchCellDelegate>
     [self.dataModel readDataWithSucBlock:^{
         @strongify(self);
         [[MKHudManager share] hide];
-        MKTextFieldCellModel *cellModel1 = self.section2List[0];
+        MKTextFieldCellModel *cellModel1 = self.section4List[0];
         cellModel1.textFieldValue = self.dataModel.interval;
         
-        MKTextSwitchCellModel *cellModel2 = self.section3List[0];
+        MKTextSwitchCellModel *cellModel2 = self.section5List[0];
         cellModel2.isOn = self.dataModel.transfer;
         
         [self.tableView reloadData];
@@ -213,7 +247,7 @@ mk_textSwitchCellDelegate>
         [self.view showCentralToast:@"Success"];
     } failedBlock:^(NSError * _Nonnull error) {
         @strongify(self);
-        MKTextSwitchCellModel *cellModel = self.section3List[0];
+        MKTextSwitchCellModel *cellModel = self.section5List[0];
         cellModel.isOn = !self.dataModel.transfer;
         self.dataModel.transfer = !self.dataModel.transfer;
         [self.tableView reloadData];
@@ -228,8 +262,10 @@ mk_textSwitchCellDelegate>
     [self loadSection1Datas];
     [self loadSection2Datas];
     [self loadSection3Datas];
+    [self loadSection4Datas];
+    [self loadSection5Datas];
     
-    for (NSInteger i = 0; i < 4; i ++) {
+    for (NSInteger i = 0; i < 6; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -239,17 +275,29 @@ mk_textSwitchCellDelegate>
 
 - (void)loadSection0Datas {
     MKSettingTextCellModel *cellModel = [[MKSettingTextCellModel alloc] init];
-    cellModel.leftMsg = @"Bluetooth Broadcast Settings";
+    cellModel.leftMsg = @"GPS Fix Function Settings";
     [self.section0List addObject:cellModel];
 }
 
 - (void)loadSection1Datas {
     MKSettingTextCellModel *cellModel = [[MKSettingTextCellModel alloc] init];
-    cellModel.leftMsg = @"T&H Settings";
+    cellModel.leftMsg = @"Bluetooth Broadcast Settings";
     [self.section1List addObject:cellModel];
 }
 
 - (void)loadSection2Datas {
+    MKSettingTextCellModel *cellModel = [[MKSettingTextCellModel alloc] init];
+    cellModel.leftMsg = @"T&H Settings";
+    [self.section2List addObject:cellModel];
+}
+
+- (void)loadSection3Datas {
+    MKSettingTextCellModel *cellModel = [[MKSettingTextCellModel alloc] init];
+    cellModel.leftMsg = @"3-Axis Setting";
+    [self.section3List addObject:cellModel];
+}
+
+- (void)loadSection4Datas {
     MKTextFieldCellModel *cellModel = [[MKTextFieldCellModel alloc] init];
     cellModel.index = 0;
     cellModel.msg = @"Heartbeat Interval";
@@ -258,17 +306,17 @@ mk_textSwitchCellDelegate>
     cellModel.textFieldType = mk_realNumberOnly;
     cellModel.maxLength = 5;
     cellModel.unit = @"Mins";
-    [self.section2List addObject:cellModel];
+    [self.section4List addObject:cellModel];
 }
 
-- (void)loadSection3Datas {
+- (void)loadSection5Datas {
     MKTextSwitchCellModel *cellModel = [[MKTextSwitchCellModel alloc] init];
     cellModel.index = 0;
     cellModel.msg = @"Continuity Transfer Function";
     cellModel.msgFont = MKFont(13.f);
     cellModel.noteMsg = @"*When the device encounters network disconnection or power failure, whether continue to transfer the data that hadn't been uploaded before when it is connected to the network or powered up again";
     cellModel.noteMsgColor = RGBCOLOR(102, 102, 102);
-    [self.section3List addObject:cellModel];
+    [self.section5List addObject:cellModel];
 }
 
 #pragma mark - UI
@@ -321,6 +369,20 @@ mk_textSwitchCellDelegate>
         _section3List = [NSMutableArray array];
     }
     return _section3List;
+}
+
+- (NSMutableArray *)section4List {
+    if (!_section4List) {
+        _section4List = [NSMutableArray array];
+    }
+    return _section4List;
+}
+
+- (NSMutableArray *)section5List {
+    if (!_section5List) {
+        _section5List = [NSMutableArray array];
+    }
+    return _section5List;
 }
 
 - (NSMutableArray *)headerList {

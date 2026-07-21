@@ -93,12 +93,10 @@ static NSInteger const maxDataLen = 100;
                    failedBlock:failedBlock];
 }
 
-+ (void)af_configIndicatorSettings:(BOOL)lowPower
-                           charged:(BOOL)charged
-                         broadcast:(BOOL)broadcast
++ (void)af_configIndicatorSettings:(id <mk_af_indicatorSettingsProtocol>)protocol
                           sucBlock:(void (^)(void))sucBlock
                        failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ed01002303",(lowPower ? @"01" : @"00"),(charged ? @"01" : @"00"),(broadcast ? @"01" : @"00")];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@%@%@%@",@"ed01002306",(protocol.lowPower ? @"01" : @"00"),(protocol.charging ? @"01" : @"00"),(protocol.broadcast ? @"01" : @"00"),(protocol.inFix ? @"01" : @"00"),(protocol.fixSuccess ? @"01" : @"00"),(protocol.fixFailed ? @"01" : @"00")];
     [self configDataWithTaskID:mk_af_taskConfigIndicatorSettingsOperation
                           data:commandString
                       sucBlock:sucBlock
@@ -120,6 +118,40 @@ static NSInteger const maxDataLen = 100;
                            failedBlock:(void (^)(NSError *error))failedBlock {
     NSString *commandString = (isOn ? @"ed0100260101" : @"ed0100260100");
     [self configDataWithTaskID:mk_af_taskConfigShutDownPayloadStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configThreeAxisWakeupConditions:(NSInteger)threshold
+                                  duration:(NSInteger)duration
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    if (threshold < 1 || threshold > 20 || duration < 1 || duration > 10) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *thresholdString = [MKBLEBaseSDKAdopter fetchHexValue:threshold byteLen:1];
+    NSString *durationString = [MKBLEBaseSDKAdopter fetchHexValue:duration byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ed01002802",thresholdString,durationString];
+    [self configDataWithTaskID:mk_af_taskConfigThreeAxisWakeupConditionsOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configThreeAxisMotionParameters:(NSInteger)threshold
+                                  duration:(NSInteger)duration
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    if (threshold < 10 || threshold > 250 || duration < 1 || duration > 50) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *thresholdString = [MKBLEBaseSDKAdopter fetchHexValue:threshold byteLen:1];
+    NSString *durationString = [MKBLEBaseSDKAdopter fetchHexValue:duration byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ed01002902",thresholdString,durationString];
+    [self configDataWithTaskID:mk_af_taskConfigThreeAxisMotionParametersOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
@@ -191,46 +223,113 @@ static NSInteger const maxDataLen = 100;
                    failedBlock:failedBlock];
 }
 
-+ (void)af_configLowPowerNonChargeVoltageThreshold:(NSInteger)threshold
-                                          sucBlock:(void (^)(void))sucBlock
-                                       failedBlock:(void (^)(NSError *error))failedBlock {
++ (void)af_configLowPowerLoRaVoltageThreshold:(NSInteger)threshold
+                                     sucBlock:(void (^)(void))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock {
     if (threshold < 44 || threshold > 64) {
         [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
         return;
     }
     NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:threshold byteLen:1];
     NSString *commandString = [@"ed01010a01" stringByAppendingString:value];
-    [self configDataWithTaskID:mk_af_taskConfigLowPowerNonChargeVoltageThresholdOperation
+    [self configDataWithTaskID:mk_af_taskConfigLowPowerLoRaVoltageThresholdOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
 
-+ (void)af_configLowPowerNonChargeMinSampleInterval:(NSInteger)interval
-                                           sucBlock:(void (^)(void))sucBlock
-                                        failedBlock:(void (^)(NSError *error))failedBlock {
++ (void)af_configLowPowerLoRaMinSampleInterval:(NSInteger)interval
+                                      sucBlock:(void (^)(void))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock {
     if (interval < 1 || interval > 1440) {
         [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
         return;
     }
     NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
     NSString *commandString = [@"ed01010b02" stringByAppendingString:value];
-    [self configDataWithTaskID:mk_af_taskConfigLowPowerNonChargeMinSampleIntervalOperation
+    [self configDataWithTaskID:mk_af_taskConfigLowPowerLoRaMinSampleIntervalOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
 
-+ (void)af_configLowPowerNonChargeSampleTimes:(NSInteger)times
-                                     sucBlock:(void (^)(void))sucBlock
-                                  failedBlock:(void (^)(NSError *error))failedBlock {
++ (void)af_configLowPowerLoRaSampleTimes:(NSInteger)times
+                                sucBlock:(void (^)(void))sucBlock
+                             failedBlock:(void (^)(NSError *error))failedBlock {
     if (times < 1 || times > 100) {
         [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
         return;
     }
     NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:times byteLen:1];
     NSString *commandString = [@"ed01010c01" stringByAppendingString:value];
-    [self configDataWithTaskID:mk_af_taskConfigLowPowerNonChargeSampleTimesOperation
+    [self configDataWithTaskID:mk_af_taskConfigLowPowerLoRaSampleTimesOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configLowPowerGPSVoltageThreshold:(NSInteger)threshold
+                                    sucBlock:(void (^)(void))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock {
+    if (threshold < 44 || threshold > 64) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:threshold byteLen:1];
+    NSString *commandString = [@"ed01010d01" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigLowPowerGPSVoltageThresholdOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configLowPowerGPSMinSampleInterval:(NSInteger)interval
+                                     sucBlock:(void (^)(void))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock {
+    if (interval < 1 || interval > 1440) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
+    NSString *commandString = [@"ed01010e02" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigLowPowerGPSMinSampleIntervalOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configLowPowerGPSSampleTimes:(NSInteger)times
+                               sucBlock:(void (^)(void))sucBlock
+                            failedBlock:(void (^)(NSError *error))failedBlock {
+    if (times < 1 || times > 100) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:times byteLen:1];
+    NSString *commandString = [@"ed01010f01" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigLowPowerGPSSampleTimesOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMinBatteryLevel:(mk_af_minBatteryLevel)level
+                        sucBlock:(void (^)(void))sucBlock
+                     failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:level byteLen:1];
+    NSString *commandString = [@"ed01011001" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigMinBatteryLevelOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configDCPortPowerType:(mk_af_dcPortPowerType)type
+                        sucBlock:(void (^)(void))sucBlock
+                     failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:type byteLen:1];
+    NSString *commandString = [@"ed01011101" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigDCPortPowerTypeOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
@@ -240,7 +339,7 @@ static NSInteger const maxDataLen = 100;
                          sucBlock:(void (^)(void))sucBlock
                       failedBlock:(void (^)(NSError *error))failedBlock {
     NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:priority byteLen:1];
-    NSString *commandString = [@"ed01010d01" stringByAppendingString:value];
+    NSString *commandString = [@"ed01011201" stringByAppendingString:value];
     [self configDataWithTaskID:mk_af_taskConfigChargingPriorityOperation
                           data:commandString
                       sucBlock:sucBlock
@@ -345,6 +444,212 @@ static NSInteger const maxDataLen = 100;
     }
     NSString *commandString = [NSString stringWithFormat:@"ed010206%@%@",lenString,tempString];
     [self configDataWithTaskID:mk_af_taskConfigDeviceNameOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark ****************************************模式相关参数************************************************
++ (void)af_configGpsFixStrategy:(mk_af_gpsFixStrategy)strategy
+                       sucBlock:(void (^)(void))sucBlock
+                    failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:strategy byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@",@"ed01030001",value];
+    [self configDataWithTaskID:mk_af_taskConfigGpsFixStrategyOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configPeriodicModeReportInterval:(long long)interval
+                                   sucBlock:(void (^)(void))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    if (interval < 30 || interval > 86400) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:4];
+    NSString *commandString = [@"ed01032104" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigPeriodicModeReportIntervalOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configTimingModeReportingTimePoint:(NSArray <mk_af_timingModeReportingTimePointProtocol>*)dataList
+                                     sucBlock:(void (^)(void))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock {
+    if (!dataList || ![dataList isKindOfClass:NSArray.class] || dataList.count > 10) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *dataString = [MKAFSDKDataAdopter fetchTimingModeReportingTimePoint:dataList];
+    if (!MKValidStr(dataString)) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *commandString = [@"ed010331" stringByAppendingString:dataString];
+    [self configDataWithTaskID:mk_af_taskConfigTimingModeReportingTimePointOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeEventsNotifyEventOnStart:(BOOL)isOn
+                                           sucBlock:(void (^)(void))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0103400101" : @"ed0103400100");
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeEventsNotifyEventOnStartOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeEventsFixOnStart:(BOOL)isOn
+                                   sucBlock:(void (^)(void))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0103410101" : @"ed0103410100");
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeEventsFixOnStartOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeNumberOfFixOnStart:(NSInteger)number
+                                     sucBlock:(void (^)(void))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock {
+    if (number < 1 || number > 10) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:number byteLen:1];
+    NSString *commandString = [@"ed01034301" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeNumberOfFixOnStartOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeEventsNotifyEventInTrip:(BOOL)isOn
+                                          sucBlock:(void (^)(void))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0103500101" : @"ed0103500100");
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeEventsNotifyEventInTripOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeEventsFixInTrip:(BOOL)isOn
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0103510101" : @"ed0103510100");
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeEventsFixInTripOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeReportIntervalInTrip:(long long)interval
+                                       sucBlock:(void (^)(void))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock {
+    if (interval < 10 || interval > 86400) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:4];
+    NSString *commandString = [@"ed01035304" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeReportIntervalInTripOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeEventsNotifyEventOnEnd:(BOOL)isOn
+                                         sucBlock:(void (^)(void))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0103600101" : @"ed0103600100");
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeEventsNotifyEventOnEndOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeEventsFixOnEnd:(BOOL)isOn
+                                 sucBlock:(void (^)(void))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0103610101" : @"ed0103610100");
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeEventsFixOnEndOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeReportIntervalOnEnd:(NSInteger)interval
+                                      sucBlock:(void (^)(void))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock {
+    if (interval < 10 || interval > 300) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
+    NSString *commandString = [@"ed01036302" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeReportIntervalOnEndOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeNumberOfFixOnEnd:(NSInteger)number
+                                   sucBlock:(void (^)(void))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    if (number < 1 || number > 10) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:number byteLen:1];
+    NSString *commandString = [@"ed01036401" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeNumberOfFixOnEndOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeTripEndTimeout:(NSInteger)time
+                                 sucBlock:(void (^)(void))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock {
+    if (time < 1 || time > 180) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:time byteLen:1];
+    NSString *commandString = [@"ed01036501" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeTripEndTimeoutOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configMotionModeEventsFixOnStationaryState:(BOOL)isOn
+                                             sucBlock:(void (^)(void))sucBlock
+                                          failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0103700101" : @"ed0103700100");
+    [self configDataWithTaskID:mk_af_taskConfigMotionModeEventsFixOnStationaryStateOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configReportIntervalOnStationary:(NSInteger)interval
+                                   sucBlock:(void (^)(void))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    if (interval < 1 || interval > 14400) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
+    NSString *commandString = [@"ed01037202" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigReportIntervalOnStationaryOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
@@ -1034,6 +1339,38 @@ static NSInteger const maxDataLen = 100;
                    failedBlock:failedBlock];
 }
 
++ (void)af_configFilterByNanoBeaconStatus:(BOOL)isOn
+                                 sucBlock:(void (^)(void))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0104900101" : @"ed0104900100");
+    [self configDataWithTaskID:mk_af_taskConfigFilterByNanoBeaconStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configFilterByNanoBeaconAdvType:(mk_af_nanoBeaconAdvType)type
+                                  sucBlock:(void (^)(void))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *valueString = [MKBLEBaseSDKAdopter fetchHexValue:type byteLen:1];
+    NSString *commandString = [@"ed01049101" stringByAppendingString:valueString];
+    [self configDataWithTaskID:mk_af_taskConfigFilterByNanoBeaconAdvTypeOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configFilterByNanoBeaconTriggerStatus:(mk_af_nanoBeaconTriggerStatus)status
+                                        sucBlock:(void (^)(void))sucBlock
+                                     failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *valueString = [MKBLEBaseSDKAdopter fetchHexValue:status byteLen:1];
+    NSString *commandString = [@"ed01049201" stringByAppendingString:valueString];
+    [self configDataWithTaskID:mk_af_taskConfigFilterByNanoBeaconTriggerStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
 + (void)af_configFilterByOtherStatus:(BOOL)isOn
                             sucBlock:(void (^)(void))sucBlock
                          failedBlock:(void (^)(NSError *error))failedBlock {
@@ -1436,6 +1773,40 @@ static NSInteger const maxDataLen = 100;
     NSString *timeValue = [MKBLEBaseSDKAdopter fetchHexValue:times byteLen:1];
     NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ed01055402",messageValue,timeValue];
     [self configDataWithTaskID:mk_af_taskConfigEventPayloadTypeOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configPositioningPayloadType:(mk_af_messageType)messageType
+                 maxRetransmissionTimes:(NSInteger)times
+                               sucBlock:(void (^)(void))sucBlock
+                            failedBlock:(void (^)(NSError *error))failedBlock {
+    if (times < 1 || times > 4) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *messageValue = [MKAFSDKDataAdopter fetchMessageTypeString:messageType];
+    NSString *timeValue = [MKBLEBaseSDKAdopter fetchHexValue:times byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ed01055502",messageValue,timeValue];
+    [self configDataWithTaskID:mk_af_taskConfigPositioningPayloadTypeOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configGPSLimitPayloadType:(mk_af_messageType)messageType
+              maxRetransmissionTimes:(NSInteger)times
+                            sucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock {
+    if (times < 1 || times > 4) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *messageValue = [MKAFSDKDataAdopter fetchMessageTypeString:messageType];
+    NSString *timeValue = [MKBLEBaseSDKAdopter fetchHexValue:times byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ed01055b02",messageValue,timeValue];
+    [self configDataWithTaskID:mk_af_taskConfigGPSLimitPayloadTypeOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
@@ -1988,6 +2359,21 @@ static NSInteger const maxDataLen = 100;
                    failedBlock:failedBlock];
 }
 
++ (void)af_configNanoBeaconContent:(id <mk_af_nanoBeaconProtocol>)protocol
+                          sucBlock:(void (^)(void))sucBlock
+                       failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *value = [MKAFSDKDataAdopter fetchNanoBeaconContentString:protocol];
+    if (!MKValidStr(value)) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *commandString = [@"ed01075d02" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_af_taskConfigNanoBeaconContentOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
 + (void)af_configOtherTypeContent:(id <mk_af_baseContentProtocol>)protocol
                          sucBlock:(void (^)(void))sucBlock
                       failedBlock:(void (^)(NSError *error))failedBlock {
@@ -2025,6 +2411,48 @@ static NSInteger const maxDataLen = 100;
     NSString *dataLen = [MKBLEBaseSDKAdopter fetchHexValue:(string.length / 2) byteLen:1];
     NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ed010771",dataLen,string];
     [self configDataWithTaskID:mk_af_taskConfigOtherBlockOptionsOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark ****************************************蓝牙定位参数************************************************
+
++ (void)af_configGPSExtremeMode:(BOOL)isOn
+                       sucBlock:(void (^)(void))sucBlock
+                    failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed0108010101" : @"ed0108010100");
+    [self configDataWithTaskID:mk_af_taskConfigGPSExtremeModeOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configGPSFixPositioningTimeout:(NSInteger)timeout
+                                 sucBlock:(void (^)(void))sucBlock
+                              failedBlock:(void (^)(NSError *error))failedBlock {
+    if (timeout < 30 || timeout > 600) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:timeout byteLen:2];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@",@"ed01083002",value];
+    [self configDataWithTaskID:mk_af_taskConfigGPSFixPositioningTimeoutOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)af_configGPSFixPDOP:(NSInteger)pdop
+                   sucBlock:(void (^)(void))sucBlock
+                failedBlock:(void (^)(NSError *error))failedBlock {
+    if (pdop < 5 || pdop > 100) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:pdop byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@",@"ed01083101",value];
+    [self configDataWithTaskID:mk_af_taskConfigGPSFixPDOPOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];

@@ -8,19 +8,28 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKAFSDKNormalDefines.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFIndicatorSettingModel : NSObject
+@interface MKAFIndicatorSettingModel : NSObject<mk_af_indicatorSettingsProtocol>
 
 @property (nonatomic, assign)BOOL lowPower;
 
-@property (nonatomic, assign)BOOL charged;
+@property (nonatomic, assign)BOOL charging;
 
 @property (nonatomic, assign)BOOL broadcast;
+
+@property (nonatomic, assign)BOOL inFix;
+
+@property (nonatomic, assign)BOOL fixSuccess;
+
+@property (nonatomic, assign)BOOL fixFailed;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 - (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
+
 
 @end
 

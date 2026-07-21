@@ -169,12 +169,18 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
     }else if ([cmd isEqualToString:@"0023"]) {
         //读取指示灯开关
         BOOL lowPower = [[content substringWithRange:NSMakeRange(0, 2)] isEqualToString:@"01"];
-        BOOL charged = [[content substringWithRange:NSMakeRange(2, 2)] isEqualToString:@"01"];
+        BOOL charging = [[content substringWithRange:NSMakeRange(2, 2)] isEqualToString:@"01"];
         BOOL broadcast = [[content substringWithRange:NSMakeRange(4, 2)] isEqualToString:@"01"];
+        BOOL inFix = [[content substringWithRange:NSMakeRange(6, 2)] isEqualToString:@"01"];
+        BOOL fixSuccess = [[content substringWithRange:NSMakeRange(8, 2)] isEqualToString:@"01"];
+        BOOL fixFailed = [[content substringWithRange:NSMakeRange(10, 2)] isEqualToString:@"01"];
         resultDic = @{
             @"lowPower":@(lowPower),
-            @"charged":@(charged),
+            @"charging":@(charging),
             @"broadcast":@(broadcast),
+            @"inFix":@(inFix),
+            @"fixSuccess":@(fixSuccess),
+            @"fixFailed":@(fixFailed)
         };
         operationID = mk_af_taskReadIndicatorSettingsOperation;
     }else if ([cmd isEqualToString:@"0025"]) {
@@ -191,6 +197,24 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
             @"isOn":@(isOn)
         };
         operationID = mk_af_taskReadShutDownPayloadStatusOperation;
+    }else if ([cmd isEqualToString:@"0028"]) {
+        //读取三轴唤醒条件
+        NSString *threshold = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, 2)];
+        NSString *duration = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(2, 2)];
+        resultDic = @{
+            @"threshold":threshold,
+            @"duration":duration,
+        };
+        operationID = mk_af_taskReadThreeAxisWakeupConditionsOperation;
+    }else if ([cmd isEqualToString:@"0029"]) {
+        //读取运动检测判断
+        NSString *threshold = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, 2)];
+        NSString *duration = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(2, 2)];
+        resultDic = @{
+            @"threshold":threshold,
+            @"duration":duration,
+        };
+        operationID = mk_af_taskReadThreeAxisMotionParametersOperation;
     }else if ([cmd isEqualToString:@"002a"]) {
         //读取断电续传功能
         BOOL isOn = ([content isEqualToString:@"01"]);
@@ -425,24 +449,54 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
         };
         operationID = mk_af_taskReadAutoPowerOnAfterChargingOperation;
     }else if ([cmd isEqualToString:@"010a"]) {
-        //读取不可充电电池:低电电压值
+        //读取LORA低电判定条件-电压值
         resultDic = @{
             @"threshold":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
         };
-        operationID = mk_af_taskReadLowPowerNonChargeVoltageThresholdOperation;
+        operationID = mk_af_taskReadLowPowerLoRaVoltageThresholdOperation;
     }else if ([cmd isEqualToString:@"010b"]) {
-        //读取不可充电电池:最小采样间隔
+        //读取LORA低电判定条件-最小采样间隔
         resultDic = @{
             @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
         };
-        operationID = mk_af_taskReadLowPowerNonChargeMinSampleIntervalOperation;
+        operationID = mk_af_taskReadLowPowerLoRaMinSampleIntervalOperation;
     }else if ([cmd isEqualToString:@"010c"]) {
-        //读取不可充电电池:低电检测采样次数
+        //读取LORA低电判定条件-连续采样次数
         resultDic = @{
             @"times":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
         };
-        operationID = mk_af_taskReadLowPowerNonChargeSampleTimesOperation;
+        operationID = mk_af_taskReadLowPowerLoRaSampleTimesOperation;
     }else if ([cmd isEqualToString:@"010d"]) {
+        //读取GPS低电判定条件-电压值
+        resultDic = @{
+            @"threshold":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_af_taskReadLowPowerGPSVoltageThresholdOperation;
+    }else if ([cmd isEqualToString:@"010e"]) {
+        //读取GPS低电判定条件-最小采样间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_af_taskReadLowPowerGPSMinSampleIntervalOperation;
+    }else if ([cmd isEqualToString:@"010f"]) {
+        //读取GPS低电判定条件-连续采样次数
+        resultDic = @{
+            @"times":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_af_taskReadLowPowerGPSSampleTimesOperation;
+    }else if ([cmd isEqualToString:@"0110"]) {
+        //太阳能充电自动开机时设备最低电量
+        resultDic = @{
+            @"level":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_af_taskReadMinBatteryLevelOperation;
+    }else if ([cmd isEqualToString:@"0111"]) {
+        //读取太阳能充电自动开机时设备最低电量
+        resultDic = @{
+            @"type":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_af_taskReadDCPortPowerTypeOperation;
+    }else if ([cmd isEqualToString:@"0112"]) {
         //读取充电优先级
         resultDic = @{
             @"priority":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
@@ -495,6 +549,117 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
             @"deviceName":(MKValidStr(deviceName) ? deviceName : @""),
         };
         operationID = mk_af_taskReadDeviceNameOperation;
+    }else if ([cmd isEqualToString:@"0300"]) {
+        //读取数据GPS上报策略
+        NSString *mode = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"mode":mode,
+        };
+        operationID = mk_af_taskReadGpsFixStrategyOperation;
+    }else if ([cmd isEqualToString:@"0321"]) {
+        //读取定期模式上报间隔
+        NSString *interval = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"interval":interval,
+        };
+        operationID = mk_af_taskReadPeriodicModeReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0331"]) {
+        //读取定时模式时间点
+        NSArray *list = [MKAFSDKDataAdopter parseTimingModeReportingTimePoint:content];
+        
+        resultDic = @{
+            @"pointList":list,
+        };
+        operationID = mk_af_taskReadTimingModeReportingTimePointOperation;
+    }else if ([cmd isEqualToString:@"0340"]) {
+        //读取运动模式-运动开始事件信息开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_af_taskReadMotionModeEventsNotifyEventOnStartOperation;
+    }else if ([cmd isEqualToString:@"0341"]) {
+        //读取运动模式-运动开始定位开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_af_taskReadMotionModeEventsFixOnStartOperation;
+    }else if ([cmd isEqualToString:@"0343"]) {
+        //读取运动开始定位上报次数
+        NSString *number = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"number":number,
+        };
+        operationID = mk_af_taskReadMotionModeNumberOfFixOnStartOperation;
+    }else if ([cmd isEqualToString:@"0350"]) {
+        //读取运动模式-运动中事件信息开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_af_taskReadMotionModeEventsNotifyEventInTripOperation;
+    }else if ([cmd isEqualToString:@"0351"]) {
+        //读取运动模式-运动中定位开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_af_taskReadMotionModeEventsFixInTripOperation;
+    }else if ([cmd isEqualToString:@"0353"]) {
+        //读取运动中定位间隔
+        NSString *interval = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"interval":interval,
+        };
+        operationID = mk_af_taskReadMotionModeReportIntervalInTripOperation;
+    }else if ([cmd isEqualToString:@"0360"]) {
+        //读取运动模式-运动结束事件信息开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_af_taskReadMotionModeEventsNotifyEventOnEndOperation;
+    }else if ([cmd isEqualToString:@"0361"]) {
+        //读取运动模式-运动结束定位开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_af_taskReadMotionModeEventsFixOnEndOperation;
+    }else if ([cmd isEqualToString:@"0363"]) {
+        //读取运动结束定位间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_af_taskReadMotionModeReportIntervalOnEndOperation;
+    }else if ([cmd isEqualToString:@"0364"]) {
+        //读取运动结束定位次数
+        NSString *number = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"number":number,
+        };
+        operationID = mk_af_taskReadMotionModeNumberOfFixOnEndOperation;
+    }else if ([cmd isEqualToString:@"0365"]) {
+        //读取运动结束判断时间
+        NSString *time = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"time":time,
+        };
+        operationID = mk_af_taskReadMotionModeTripEndTimeoutOperation;
+    }else if ([cmd isEqualToString:@"0370"]) {
+        //读取运动模式-静止定位开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_af_taskReadMotionModeEventsFixOnStationaryStateOperation;
+    }else if ([cmd isEqualToString:@"0372"]) {
+        //读取运动禁止状态上报间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_af_taskReadReportIntervalOnStationaryOperation;
     }else if ([cmd isEqualToString:@"0400"]) {
         //读取蓝牙扫描phy选择
         resultDic = @{
@@ -528,6 +693,7 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
         BOOL bxp_pir = ([[content substringWithRange:NSMakeRange(20, 2)] isEqualToString:@"01"]);
         BOOL bxp_tof = ([[content substringWithRange:NSMakeRange(22, 2)] isEqualToString:@"01"]);
         BOOL bxp_beacon = ([[content substringWithRange:NSMakeRange(24, 2)] isEqualToString:@"01"]);
+        BOOL nano_beacon = ([[content substringWithRange:NSMakeRange(26, 2)] isEqualToString:@"01"]);
         
         resultDic = @{
             @"other":@(other),
@@ -543,6 +709,7 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
             @"bxp_pir":@(bxp_pir),
             @"bxp_tof":@(bxp_tof),
             @"bxp_beacon":@(bxp_beacon),
+            @"nano_beacon":@(nano_beacon),
         };
         operationID = mk_af_taskReadFilterTypeStatusOperation;
     }else if ([cmd isEqualToString:@"0410"]) {
@@ -829,6 +996,27 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
             @"minValue":minValue,
         };
         operationID = mk_af_taskReadFilterByPirMinorRangeOperation;
+    }else if ([cmd isEqualToString:@"0490"]) {
+        //读取NanoBeaconInfo类型过滤开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_af_taskReadFilterByNanoBeaconStatusOperation;
+    }else if ([cmd isEqualToString:@"0491"]) {
+        //读取NanoBeaconInfo类型过滤ADV TYPE
+        NSString *type = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"type":type,
+        };
+        operationID = mk_af_taskReadFilterByNanoBeaconAdvTypeOperation;
+    }else if ([cmd isEqualToString:@"0492"]) {
+        //读取NanoBeaconInfo类型过滤Trigger Status
+        NSString *status = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"status":status,
+        };
+        operationID = mk_af_taskReadFilterByNanoBeaconTriggerStatusOperation;
     }else if ([cmd isEqualToString:@"04f8"]) {
         //读取Other过滤条件开关
         BOOL isOn = ([content isEqualToString:@"01"]);
@@ -1028,6 +1216,24 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
             @"number":number,
         };
         operationID = mk_af_taskReadEventMessageTypeOperation;
+    }else if ([cmd isEqualToString:@"0555"]) {
+        //读取定位数据包上行配置
+        NSString *payloadType = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, 2)];
+        NSString *number = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(2, 2)];
+        resultDic = @{
+            @"payloadType":payloadType,
+            @"number":number,
+        };
+        operationID = mk_af_taskReadPositioningPayloadDataOperation;
+    }else if ([cmd isEqualToString:@"055b"]) {
+        //读取极限定位数据包上行配置
+        NSString *payloadType = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, 2)];
+        NSString *number = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(2, 2)];
+        resultDic = @{
+            @"payloadType":payloadType,
+            @"number":number,
+        };
+        operationID = mk_af_taskReadGPSLimitPayloadDataOperation;
     }else if ([cmd isEqualToString:@"055c"]) {
         //读读取beacon信息包上行配置
         NSString *payloadType = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, 2)];
@@ -1628,6 +1834,37 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
             @"content":@(contentValue),
         };
         operationID = mk_af_taskReadBXPButtonContentOperation;
+    }else if ([cmd isEqualToString:@"075d"]) {
+        //读取NanoBeacon上报内容
+        NSString *binaryHigh = [MKBLEBaseSDKAdopter binaryByhex:[content substringWithRange:NSMakeRange(0, 2)]];
+        NSString *binaryLow = [MKBLEBaseSDKAdopter binaryByhex:[content substringWithRange:NSMakeRange(2, 2)]];
+        
+        BOOL macAddress = [[binaryLow substringWithRange:NSMakeRange(7, 1)] isEqualToString:@"1"];
+        BOOL rssi = [[binaryLow substringWithRange:NSMakeRange(6, 1)] isEqualToString:@"1"];
+        BOOL timestamp = [[binaryLow substringWithRange:NSMakeRange(5, 1)] isEqualToString:@"1"];
+        BOOL mfgID = [[binaryLow substringWithRange:NSMakeRange(4, 1)] isEqualToString:@"1"];
+        BOOL advType = [[binaryLow substringWithRange:NSMakeRange(3, 1)] isEqualToString:@"1"];
+        BOOL voltage = [[binaryLow substringWithRange:NSMakeRange(2, 1)] isEqualToString:@"1"];
+        BOOL temperature = [[binaryLow substringWithRange:NSMakeRange(1, 1)] isEqualToString:@"1"];
+        BOOL secCnt = [[binaryLow substringWithRange:NSMakeRange(0, 1)] isEqualToString:@"1"];
+        
+        BOOL triggerStatus = [[binaryHigh substringWithRange:NSMakeRange(7, 1)] isEqualToString:@"1"];
+        BOOL advertising = [[binaryHigh substringWithRange:NSMakeRange(6, 1)] isEqualToString:@"1"];
+        
+        NSInteger contentValue = [MKBLEBaseSDKAdopter getDecimalWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"macAddress":@(macAddress),
+            @"rssi":@(rssi),
+            @"timestamp":@(timestamp),
+            @"mfgID":@(mfgID),
+            @"advType":@(advType),
+            @"voltage":@(voltage),
+            @"temperature":@(temperature),
+            @"secCnt":@(secCnt),
+            @"triggerStatus":@(triggerStatus),
+            @"advertising":@(advertising),
+        };
+        operationID = mk_af_taskReadNanoBeaconContentOperation;
     }else if ([cmd isEqualToString:@"0770"]) {
         //读取Other Type Content上报内容
         NSString *binary = [MKBLEBaseSDKAdopter binaryByhex:[content substringWithRange:NSMakeRange(0, 2)]];
@@ -1656,6 +1893,25 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
             @"optionList":list,
         };
         operationID = mk_af_taskReadOtherBlockOptionsOperation;
+    }else if ([cmd isEqualToString:@"0801"]) {
+        //读取GPS极限上传开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_af_taskReadGpsExtremeModeOperation;
+    }else if ([cmd isEqualToString:@"0830"]) {
+        //读取GPS定位超时时间
+        resultDic = @{
+            @"timeout":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_af_taskReadGPSFixPositioningTimeoutOperation;
+    }else if ([cmd isEqualToString:@"0831"]) {
+        //读取GPS定位PDOP
+        resultDic = @{
+            @"pdop":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_af_taskReadGPSFixPDOPOperation;
     }
     
     
@@ -1693,6 +1949,12 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
     }else if ([cmd isEqualToString:@"0026"]) {
         //配置关机信息包开关
         operationID = mk_af_taskConfigShutDownPayloadStatusOperation;
+    }else if ([cmd isEqualToString:@"0028"]) {
+        //配置三轴唤醒条件
+        operationID = mk_af_taskConfigThreeAxisWakeupConditionsOperation;
+    }else if ([cmd isEqualToString:@"0029"]) {
+        //配置运动检测判断
+        operationID = mk_af_taskConfigThreeAxisMotionParametersOperation;
     }else if ([cmd isEqualToString:@"002a"]) {
         //配置断电续传功能
         operationID = mk_af_taskConfigContinuityTransferFunctionStatusOperation;
@@ -1712,15 +1974,30 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
         //配置充电自动开机功能
         operationID = mk_af_taskConfigAutoPowerOnAfterChargingOperation;
     }else if ([cmd isEqualToString:@"010a"]) {
-        //配置不可充电电池:低电电压值
-        operationID = mk_af_taskConfigLowPowerNonChargeVoltageThresholdOperation;
+        //配置LoRa低电判断条件:低电电压值
+        operationID = mk_af_taskConfigLowPowerLoRaVoltageThresholdOperation;
     }else if ([cmd isEqualToString:@"010b"]) {
-        //配置不可充电电池:最小采样间隔
-        operationID = mk_af_taskConfigLowPowerNonChargeMinSampleIntervalOperation;
+        //配置LoRa低电判断条件:最小采样间隔
+        operationID = mk_af_taskConfigLowPowerLoRaMinSampleIntervalOperation;
     }else if ([cmd isEqualToString:@"010c"]) {
-        //配置不可充电电池:低电检测采样次数
-        operationID = mk_af_taskConfigLowPowerNonChargeSampleTimesOperation;
+        //配置LoRa低电判断条件:连续采样次数
+        operationID = mk_af_taskConfigLowPowerLoRaSampleTimesOperation;
     }else if ([cmd isEqualToString:@"010d"]) {
+        //配置GPS低电判断条件:低电电压值
+        operationID = mk_af_taskConfigLowPowerGPSVoltageThresholdOperation;
+    }else if ([cmd isEqualToString:@"010e"]) {
+        //配置GPS低电判断条件:最小采样间隔
+        operationID = mk_af_taskConfigLowPowerGPSMinSampleIntervalOperation;
+    }else if ([cmd isEqualToString:@"010f"]) {
+        //配置GPS低电判断条件:连续采样次数
+        operationID = mk_af_taskConfigLowPowerGPSSampleTimesOperation;
+    }else if ([cmd isEqualToString:@"0110"]) {
+        //配置太阳能充电自动开机时设备最低电量
+        operationID = mk_af_taskConfigMinBatteryLevelOperation;
+    }else if ([cmd isEqualToString:@"0111"]) {
+        //配置DC口充电时外部电源类型
+        operationID = mk_af_taskConfigDCPortPowerTypeOperation;
+    }else if ([cmd isEqualToString:@"0112"]) {
         //配置充电优先级
         operationID = mk_af_taskConfigChargingPriorityOperation;
     }else if ([cmd isEqualToString:@"0200"]) {
@@ -1744,6 +2021,54 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
     }else if ([cmd isEqualToString:@"0206"]) {
         //配置广播名称
         operationID = mk_af_taskConfigDeviceNameOperation;
+    }else if ([cmd isEqualToString:@"0300"]) {
+        //GPS上报策略
+        operationID = mk_af_taskConfigGpsFixStrategyOperation;
+    }else if ([cmd isEqualToString:@"0321"]) {
+        //设置定期模式上报间隔
+        operationID = mk_af_taskConfigPeriodicModeReportIntervalOperation;
+    }else if ([cmd isEqualToString:@"0331"]) {
+        //设置定时模式时间点
+        operationID = mk_af_taskConfigTimingModeReportingTimePointOperation;
+    }else if ([cmd isEqualToString:@"0340"]) {
+        //配置运动模式-运动开始事件信息开关
+        operationID = mk_af_taskConfigMotionModeEventsNotifyEventOnStartOperation;
+    }else if ([cmd isEqualToString:@"0341"]) {
+        //配置运动模式-运动开始定位开关
+        operationID = mk_af_taskConfigMotionModeEventsFixOnStartOperation;
+    }else if ([cmd isEqualToString:@"0343"]) {
+        //设置运动开始定位上报次数
+        operationID = mk_af_taskConfigMotionModeNumberOfFixOnStartOperation;
+    }else if ([cmd isEqualToString:@"0350"]) {
+        //配置运动模式-运动中事件信息开关
+        operationID = mk_af_taskConfigMotionModeEventsNotifyEventInTripOperation;
+    }else if ([cmd isEqualToString:@"0351"]) {
+        //配置运动模式-运动中定位开关
+        operationID = mk_af_taskConfigMotionModeEventsFixInTripOperation;
+    }else if ([cmd isEqualToString:@"0353"]) {
+        //设置运动中定位间隔
+        operationID = mk_af_taskConfigMotionModeReportIntervalInTripOperation;
+    }else if ([cmd isEqualToString:@"0360"]) {
+        //配置运动模式-运动结束事件信息开关
+        operationID = mk_af_taskConfigMotionModeEventsNotifyEventOnEndOperation;
+    }else if ([cmd isEqualToString:@"0361"]) {
+        //配置运动模式-运动结束定位开关
+        operationID = mk_af_taskConfigMotionModeEventsFixOnEndOperation;
+    }else if ([cmd isEqualToString:@"0363"]) {
+        //设置运动结束定位间隔
+        operationID = mk_af_taskConfigMotionModeReportIntervalOnEndOperation;
+    }else if ([cmd isEqualToString:@"0364"]) {
+        //设置运动结束定位次数
+        operationID = mk_af_taskConfigMotionModeNumberOfFixOnEndOperation;
+    }else if ([cmd isEqualToString:@"0365"]) {
+        //设置运动结束判断时间
+        operationID = mk_af_taskConfigMotionModeTripEndTimeoutOperation;
+    }else if ([cmd isEqualToString:@"0370"]) {
+        //配置运动模式-静止定位开关
+        operationID = mk_af_taskConfigMotionModeEventsFixOnStationaryStateOperation;
+    }else if ([cmd isEqualToString:@"0372"]) {
+        //配置运动禁止状态上报间隔
+        operationID = mk_af_taskConfigReportIntervalOnStationaryOperation;
     }else if ([cmd isEqualToString:@"0400"]) {
         //配置扫描PHY过滤
         operationID = mk_af_taskConfigScanningPHYTypeOperation;
@@ -1867,6 +2192,15 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
     }else if ([cmd isEqualToString:@"0486"]) {
         //配置PIR设备Minor过滤范围
         operationID = mk_af_taskConfigFilterByPirMinorOperation;
+    }else if ([cmd isEqualToString:@"0490"]) {
+        //配置NanoBeaconInfo类型过滤开关
+        operationID = mk_af_taskConfigFilterByNanoBeaconStatusOperation;
+    }else if ([cmd isEqualToString:@"0491"]) {
+        //配置NanoBeaconInfo类型过滤ADV TYPE
+        operationID = mk_af_taskConfigFilterByNanoBeaconAdvTypeOperation;
+    }else if ([cmd isEqualToString:@"0492"]) {
+        //配置NanoBeaconInfo类型过滤Trigger Status
+        operationID = mk_af_taskConfigFilterByNanoBeaconTriggerStatusOperation;
     }else if ([cmd isEqualToString:@"04f8"]) {
         //配置Other过滤关系开关
         operationID = mk_af_taskConfigFilterByOtherStatusOperation;
@@ -1951,6 +2285,12 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
     }else if ([cmd isEqualToString:@"0554"]) {
         //配置事件信息包上行参数
         operationID = mk_af_taskConfigEventPayloadTypeOperation;
+    }else if ([cmd isEqualToString:@"0555"]) {
+        //配置定位数据包上行配置
+        operationID = mk_af_taskConfigPositioningPayloadTypeOperation;
+    }else if ([cmd isEqualToString:@"055b"]) {
+        //配置极限定位数据包上行配置
+        operationID = mk_af_taskConfigGPSLimitPayloadTypeOperation;
     }else if ([cmd isEqualToString:@"055c"]) {
         //配置beacon信息包上行参数
         operationID = mk_af_taskConfigBeaconPayloadTypeOperation;
@@ -2059,12 +2399,24 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
     }else if ([cmd isEqualToString:@"075c"]) {
         //配置BXP-Button上报内容
         operationID = mk_af_taskConfigBXPButtonContentOperation;
+    }else if ([cmd isEqualToString:@"075d"]) {
+        //配置NanoBeacon
+        operationID = mk_af_taskConfigNanoBeaconContentOperation;
     }else if ([cmd isEqualToString:@"0770"]) {
         //配置Other Type Content
         operationID = mk_af_taskConfigOtherTypeContentOperation;
     }else if ([cmd isEqualToString:@"0771"]) {
         //配置Other Block Data
         operationID = mk_af_taskConfigOtherBlockOptionsOperation;
+    }else if ([cmd isEqualToString:@"0801"]) {
+        //配置GPS极限上传开关
+        operationID = mk_af_taskConfigGPSExtremeModeOperation;
+    }else if ([cmd isEqualToString:@"0830"]) {
+        //配置GPS定位超时时间
+        operationID = mk_af_taskConfigGPSFixPositioningTimeoutOperation;
+    }else if ([cmd isEqualToString:@"0831"]) {
+        //配置GPS定位PDOP
+        operationID = mk_af_taskConfigGPSFixPDOPOperation;
     }else if ([cmd isEqualToString:@"0900"]) {
         //读取多少天本地存储的数据
         operationID = mk_af_taskReadNumberOfDaysStoredDataOperation;
