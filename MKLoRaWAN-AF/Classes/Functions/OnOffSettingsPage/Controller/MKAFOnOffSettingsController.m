@@ -21,6 +21,8 @@
 #import "MKTextButtonCell.h"
 #import "MKTableSectionLineHeader.h"
 
+#import "MKAFConnectModel.h"
+
 #import "MKAFInterface+MKAFConfig.h"
 
 #import "MKAFOnOffSettingsModel.h"
@@ -39,6 +41,8 @@ MKTextButtonCellDelegate>
 @property (nonatomic, strong)NSMutableArray *section2List;
 
 @property (nonatomic, strong)NSMutableArray *section3List;
+
+@property (nonatomic, strong)NSMutableArray *section4List;
 
 @property (nonatomic, strong)NSMutableArray *headerList;
 
@@ -74,11 +78,15 @@ MKTextButtonCellDelegate>
         return [cellModel cellHeightWithContentWidth:kViewWidth];
     }
     if (indexPath.section == 2) {
-        MKTextSwitchCellModel *cellModel = self.section2List[indexPath.row];
+        MKTextButtonCellModel *cellModel = self.section2List[indexPath.row];
         return [cellModel cellHeightWithContentWidth:kViewWidth];
     }
     if (indexPath.section == 3) {
-        MKTextButtonCellModel *cellModel = self.section3List[indexPath.row];
+        MKTextSwitchCellModel *cellModel = self.section3List[indexPath.row];
+        return [cellModel cellHeightWithContentWidth:kViewWidth];
+    }
+    if (indexPath.section == 4) {
+        MKTextButtonCellModel *cellModel = self.section4List[indexPath.row];
         return [cellModel cellHeightWithContentWidth:kViewWidth];
     }
     return 44.f;
@@ -110,10 +118,13 @@ MKTextButtonCellDelegate>
         return self.section1List.count;
     }
     if (section == 2) {
-        return self.section2List.count;
+        return ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"] ? self.section2List.count : 0);
     }
     if (section == 3) {
         return self.section3List.count;
+    }
+    if (section == 4) {
+        return ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"] ? self.section4List.count : 0);
     }
     return 0;
 }
@@ -132,13 +143,19 @@ MKTextButtonCellDelegate>
         return cell;
     }
     if (indexPath.section == 2) {
-        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
+        MKTextButtonCell *cell = [MKTextButtonCell initCellWithTableView:tableView];
         cell.dataModel = self.section2List[indexPath.row];
         cell.delegate = self;
         return cell;
     }
+    if (indexPath.section == 3) {
+        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
+        cell.dataModel = self.section3List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
     MKTextButtonCell *cell = [MKTextButtonCell initCellWithTableView:tableView];
-    cell.dataModel = self.section3List[indexPath.row];
+    cell.dataModel = self.section4List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -170,7 +187,7 @@ MKTextButtonCellDelegate>
     if (index == 3) {
         //Auto Power On
         self.dataModel.autoPowerOn = isOn;
-        MKTextSwitchCellModel *cellModel = self.section2List[0];
+        MKTextSwitchCellModel *cellModel = self.section3List[0];
         cellModel.isOn = isOn;
         return;
     }
@@ -194,14 +211,14 @@ MKTextButtonCellDelegate>
     if (index == 1) {
         //Charge Priority
         self.dataModel.chargePriority = dataListIndex;
-        MKTextButtonCellModel *cellModel = self.section1List[1];
+        MKTextButtonCellModel *cellModel = self.section2List[0];
         cellModel.dataListIndex = dataListIndex;
         return;
     }
     if (index == 2) {
         //Min. Battery Level OF Auto Power On Function When Solar Charging
         self.dataModel.minBatteryLevel = dataListIndex;
-        MKTextButtonCellModel *cellModel = self.section3List[0];
+        MKTextButtonCellModel *cellModel = self.section4List[0];
         cellModel.dataListIndex = dataListIndex;
         return;
     }
@@ -275,8 +292,9 @@ MKTextButtonCellDelegate>
     [self loadSection1Datas];
     [self loadSection2Datas];
     [self loadSection3Datas];
+    [self loadSection4Datas];
     
-    for (NSInteger i = 0; i < 4; i ++) {
+    for (NSInteger i = 0; i < 5; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -314,7 +332,9 @@ MKTextButtonCellDelegate>
     cellModel1.dataList = powerTypeList;
     cellModel1.dataListIndex = self.dataModel.powerType;
     [self.section1List addObject:cellModel1];
-    
+}
+
+- (void)loadSection2Datas {
     // Charging Priority
     NSArray *priorityList = @[@"DC Priority", @"Self-Powered Solar Priority"];
     MKTextButtonCellModel *cellModel2 = [[MKTextButtonCellModel alloc] init];
@@ -322,20 +342,20 @@ MKTextButtonCellDelegate>
     cellModel2.msg = @"Charging Priority";
     cellModel2.dataList = priorityList;
     cellModel2.dataListIndex = self.dataModel.chargePriority;
-    [self.section1List addObject:cellModel2];
+    [self.section2List addObject:cellModel2];
 }
 
-- (void)loadSection2Datas {
+- (void)loadSection3Datas {
     // Auto Power On
     MKTextSwitchCellModel *cellModel = [[MKTextSwitchCellModel alloc] init];
     cellModel.index = 3;
     cellModel.msg = @"Auto Power On";
     cellModel.isOn = self.dataModel.autoPowerOn;
     cellModel.noteMsg = @"*When the battery run out, the device will be turned on when the device is in charged.";
-    [self.section2List addObject:cellModel];
+    [self.section3List addObject:cellModel];
 }
 
-- (void)loadSection3Datas {
+- (void)loadSection4Datas {
     // Min. Battery Level OF Auto Power On Function When Solar Charging
     NSArray *levelList = @[@"5%", @"10%", @"20%", @"30%"];
     MKTextButtonCellModel *cellModel = [[MKTextButtonCellModel alloc] init];
@@ -343,7 +363,7 @@ MKTextButtonCellDelegate>
     cellModel.msg = @"Min. Battery Level OF Auto Power On Function When Solar Charging";
     cellModel.dataList = levelList;
     cellModel.dataListIndex = self.dataModel.minBatteryLevel;
-    [self.section3List addObject:cellModel];
+    [self.section4List addObject:cellModel];
 }
 
 #pragma mark - UI
@@ -395,6 +415,13 @@ MKTextButtonCellDelegate>
         _section3List = [NSMutableArray array];
     }
     return _section3List;
+}
+
+- (NSMutableArray *)section4List {
+    if (!_section4List) {
+        _section4List = [NSMutableArray array];
+    }
+    return _section4List;
 }
 
 - (NSMutableArray *)headerList {

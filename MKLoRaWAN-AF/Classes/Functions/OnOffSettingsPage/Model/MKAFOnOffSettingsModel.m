@@ -10,6 +10,8 @@
 
 #import "MKMacroDefines.h"
 
+#import "MKAFConnectModel.h"
+
 #import "MKAFInterface.h"
 #import "MKAFInterface+MKAFConfig.h"
 
@@ -41,14 +43,18 @@
             [self operationFailedBlockWithMsg:@"Read Power Type Error" block:failedBlock];
             return;
         }
-        if (![self readChargePriority]) {
-            [self operationFailedBlockWithMsg:@"Read Charge Priority Error" block:failedBlock];
-            return;
+        if ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"]) {
+            //LW003-B PRO-C
+            if (![self readChargePriority]) {
+                [self operationFailedBlockWithMsg:@"Read Charge Priority Error" block:failedBlock];
+                return;
+            }
+            if (![self readMinBatteryLevel]) {
+                [self operationFailedBlockWithMsg:@"Read Min Battery Level Error" block:failedBlock];
+                return;
+            }
         }
-        if (![self readMinBatteryLevel]) {
-            [self operationFailedBlockWithMsg:@"Read Min Battery Level Error" block:failedBlock];
-            return;
-        }
+        
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -75,14 +81,18 @@
             [self operationFailedBlockWithMsg:@"Config Power Type Error" block:failedBlock];
             return;
         }
-        if (![self configChargePriority]) {
-            [self operationFailedBlockWithMsg:@"Config Charge Priority Error" block:failedBlock];
-            return;
+        if ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"]) {
+            //LW003-B PRO-C
+            if (![self configChargePriority]) {
+                [self operationFailedBlockWithMsg:@"Config Charge Priority Error" block:failedBlock];
+                return;
+            }
+            if (![self configMinBatteryLevel]) {
+                [self operationFailedBlockWithMsg:@"Config Min Battery Level Error" block:failedBlock];
+                return;
+            }
         }
-        if (![self configMinBatteryLevel]) {
-            [self operationFailedBlockWithMsg:@"Config Min Battery Level Error" block:failedBlock];
-            return;
-        }
+        
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();

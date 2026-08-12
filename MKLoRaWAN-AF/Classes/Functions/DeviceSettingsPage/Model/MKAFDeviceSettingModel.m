@@ -45,13 +45,13 @@
                 return;
             }
         }
-        if ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"]) {
-            //LW003-B PRO-C
-            if (![self readChargingPriority]) {
-                [self operationFailedBlockWithMsg:@"Read Charging Priority Error" block:failedBlock];
-                return;
-            }
-        }
+//        if ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"]) {
+//            //LW003-B PRO-C
+//            if (![self readChargingPriority]) {
+//                [self operationFailedBlockWithMsg:@"Read Charging Priority Error" block:failedBlock];
+//                return;
+//            }
+//        }
         
         moko_dispatch_main_safe(^{
             if (sucBlock) {
@@ -85,13 +85,13 @@
                 return;
             }
         }
-        if ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"]) {
-            //LW003-B PRO-C
-            if (![self configChargingPriority]) {
-                [self operationFailedBlockWithMsg:@"Config Charging Priority Error" block:failedBlock];
-                return;
-            }
-        }
+//        if ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"]) {
+//            //LW003-B PRO-C
+//            if (![self configChargingPriority]) {
+//                [self operationFailedBlockWithMsg:@"Config Charging Priority Error" block:failedBlock];
+//                return;
+//            }
+//        }
         
         moko_dispatch_main_safe(^{
             if (sucBlock) {

@@ -255,7 +255,7 @@ MKAFSelftestVoltageThresholdCellDelegate>
 
 - (void)loadSection0Datas {
     MKAFSelftestCellModel *cellModel = [[MKAFSelftestCellModel alloc] init];
-    if ([self.dataModel.thData integerValue] == 0 && [self.dataModel.flash integerValue] == 0) {
+    if ([self.dataModel.thData integerValue] == 0 && [self.dataModel.flash integerValue] == 0 && [self.dataModel.axis integerValue] == 0 && [self.dataModel.gps integerValue] == 0) {
         cellModel.value0 = @"0";
     }
     cellModel.value1 = ([self.dataModel.flash integerValue] == 1 ? @"1" : @"");

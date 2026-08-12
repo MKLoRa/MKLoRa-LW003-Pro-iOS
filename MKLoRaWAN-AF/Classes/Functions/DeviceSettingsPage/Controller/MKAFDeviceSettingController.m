@@ -183,7 +183,8 @@ MKTextFieldCellDelegate>
         return ([[MKAFConnectModel shared].deviceType isEqualToString:@"00"] ? 0 : self.section5List.count);
     }
     if (section == 6) {
-        return ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"] ? self.section6List.count : 0);
+        return 0;
+//        return ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"] ? self.section6List.count : 0);
     }
     if (section == 7) {
         return self.section7List.count;
