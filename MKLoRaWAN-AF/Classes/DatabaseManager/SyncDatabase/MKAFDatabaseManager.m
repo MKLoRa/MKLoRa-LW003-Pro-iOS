@@ -15,11 +15,11 @@
 @implementation MKAFDatabaseManager
 
 + (BOOL)initDataBase {
-    FMDatabase* db = [FMDatabase databaseWithPath:kFilePath(@"LoRaWANBVDB")];
+    FMDatabase* db = [FMDatabase databaseWithPath:kFilePath(@"LoRaWANAFDB")];
     if (![db open]) {
         return NO;
     }
-    NSString *sqlCreateTable = [NSString stringWithFormat:@"create table if not exists LoRaWANBVTable (timestamp text,timezone text,deviceType text,macAddress text,rssi text,rawData text)"];
+    NSString *sqlCreateTable = [NSString stringWithFormat:@"create table if not exists LoRaWANAFTable (timestamp text,timezone text,deviceType text,macAddress text,rssi text,rawData text)"];
     BOOL resCreate = [db executeUpdate:sqlCreateTable];
     if (!resCreate) {
         [db close];
@@ -35,21 +35,21 @@
         [self operationInsertFailedBlock:failedBlock];
         return ;
     }
-    FMDatabase* db = [FMDatabase databaseWithPath:kFilePath(@"LoRaWANBVDB")];
+    FMDatabase* db = [FMDatabase databaseWithPath:kFilePath(@"LoRaWANAFDB")];
     if (![db open]) {
         [self operationInsertFailedBlock:failedBlock];
         return;
     }
-    NSString *sqlCreateTable = [NSString stringWithFormat:@"create table if not exists LoRaWANBVTable (timestamp text,timezone text,deviceType text,macAddress text,rssi text,rawData text)"];
+    NSString *sqlCreateTable = [NSString stringWithFormat:@"create table if not exists LoRaWANAFTable (timestamp text,timezone text,deviceType text,macAddress text,rssi text,rawData text)"];
     BOOL resCreate = [db executeUpdate:sqlCreateTable];
     if (!resCreate) {
         [db close];
         [self operationInsertFailedBlock:failedBlock];
         return;
     }
-    [[FMDatabaseQueue databaseQueueWithPath:kFilePath(@"LoRaWANBVDB")] inDatabase:^(FMDatabase *db) {
+    [[FMDatabaseQueue databaseQueueWithPath:kFilePath(@"LoRaWANAFDB")] inDatabase:^(FMDatabase *db) {
         for (NSDictionary *dic in dataList) {
-            [db executeUpdate:@"INSERT INTO LoRaWANBVTable (timestamp, timezone, deviceType, macAddress, rssi,rawData) VALUES (?,?,?,?,?,?)",SafeStr(dic[@"timestamp"]),SafeStr(dic[@"timezone"]),SafeStr(dic[@"deviceType"]),SafeStr(dic[@"macAddress"]),SafeStr(dic[@"rssi"]),SafeStr(dic[@"rawData"])];
+            [db executeUpdate:@"INSERT INTO LoRaWANAFTable (timestamp, timezone, deviceType, macAddress, rssi,rawData) VALUES (?,?,?,?,?,?)",SafeStr(dic[@"timestamp"]),SafeStr(dic[@"timezone"]),SafeStr(dic[@"deviceType"]),SafeStr(dic[@"macAddress"]),SafeStr(dic[@"rssi"]),SafeStr(dic[@"rawData"])];
         }
         if (sucBlock) {
             moko_dispatch_main_safe(^{
@@ -62,14 +62,14 @@
 
 + (void)readDataListWithSucBlock:(void (^)(NSArray <NSDictionary *>*dataList))sucBlock
                      failedBlock:(void (^)(NSError *error))failedBlock {
-    FMDatabase* db = [FMDatabase databaseWithPath:kFilePath(@"LoRaWANBVDB")];
+    FMDatabase* db = [FMDatabase databaseWithPath:kFilePath(@"LoRaWANAFDB")];
     if (![db open]) {
         [self operationGetDataFailedBlock:failedBlock];
         return;
     }
-    [[FMDatabaseQueue databaseQueueWithPath:kFilePath(@"LoRaWANBVDB")] inDatabase:^(FMDatabase *db) {
+    [[FMDatabaseQueue databaseQueueWithPath:kFilePath(@"LoRaWANAFDB")] inDatabase:^(FMDatabase *db) {
         NSMutableArray *tempDataList = [NSMutableArray array];
-        FMResultSet * result = [db executeQuery:@"SELECT * FROM LoRaWANBVTable"];
+        FMResultSet * result = [db executeQuery:@"SELECT * FROM LoRaWANAFTable"];
         while ([result next]) {
             NSDictionary *resultDic = @{
                 @"timestamp":[result stringForColumn:@"timestamp"],
@@ -91,9 +91,9 @@
 }
 
 + (BOOL)clearDataTable {
-    FMDatabase* db = [FMDatabase databaseWithPath:kFilePath(@"LoRaWANBVDB")];
+    FMDatabase* db = [FMDatabase databaseWithPath:kFilePath(@"LoRaWANAFDB")];
     if ([db open]) {
-        BOOL success = [db executeUpdate:@"DELETE FROM LoRaWANBVTable"];
+        BOOL success = [db executeUpdate:@"DELETE FROM LoRaWANAFTable"];
         [db close];
         return success;
     }

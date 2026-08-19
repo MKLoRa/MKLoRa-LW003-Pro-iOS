@@ -220,8 +220,6 @@ internal enum DFURemoteError : Int {
     /// Error raised when the CRC reported by the remote device does not match.
     /// Service has done 3 attempts to send the data.
     case crcError                             = 309
-    /// The requested advertising name is too long for the current ATT MTU.
-    case invalidAdvertisementName             = 310
     /// The service went into an invalid state. The service will try to close
     /// without crashing. Recovery to a know state is not possible.
     case invalidInternalState                 = 500
@@ -246,8 +244,6 @@ internal enum DFURemoteError : Int {
 @objc public enum DFUState : Int {
     /// Service is connecting to the DFU target.
     case connecting
-    /// Service is connected to the DFU target.
-    case connected
     /// DFU Service is initializing DFU operation.
     case starting
     /// DFU Service is switching the device to DFU mode.
@@ -258,8 +254,6 @@ internal enum DFURemoteError : Int {
     case validating
     /// The iDevice is disconnecting or waiting for disconnection.
     case disconnecting
-    /// The iDevice is disconnected.
-    case disconnected
     /// DFU operation is completed and successful.
     case completed
     /// DFU operation was aborted.
@@ -271,13 +265,11 @@ extension DFUState : CustomStringConvertible {
     public var description: String {
         switch self {
         case .connecting:      return "Connecting"
-        case .connected:       return "Connected"
         case .starting:        return "Starting"
         case .enablingDfuMode: return "Enabling DFU Mode"
         case .uploading:       return "Uploading"
         case .validating:      return "Validating"  // This state occurs only in Legacy DFU.
         case .disconnecting:   return "Disconnecting"
-        case .disconnected:    return "Disconnected"
         case .completed:       return "Completed"
         case .aborted:         return "Aborted"
         }

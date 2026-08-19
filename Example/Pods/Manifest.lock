@@ -701,17 +701,17 @@ PODS:
     - MKLoRaWAN-AF/Expand
     - MKLoRaWAN-AF/SDK
     - MLInputDodger
-    - NordicDFU
+    - NordicDFU (= 4.16.0)
   - MKLoRaWAN-AF/SDK (0.1.0):
     - MKBaseBleModule
   - MKLoRaWAN-AF/Target (0.1.0):
     - MKLoRaWAN-AF/Functions
   - MLInputDodger (1.5.2)
-  - NordicDFU (4.17.0):
-    - ZIPFoundation (= 0.9.20)
+  - NordicDFU (4.16.0):
+    - ZIPFoundation (= 0.9.19)
   - SSZipArchive (2.4.3)
   - Toast (4.1.1)
-  - ZIPFoundation (0.9.20)
+  - ZIPFoundation (0.9.19)
 
 DEPENDENCIES:
   - MKLoRaWAN-AF (from `../`)
@@ -751,12 +751,12 @@ SPEC CHECKSUMS:
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
   MKFilterPagesModule: ae233db0335512b5bd95aeed8fae1a1469d55347
-  MKLoRaWAN-AF: abcf1bb2cd50eea623fcd9be0ba940f826dbb6cf
+  MKLoRaWAN-AF: 251597f853f27629877d8fd8077543f14ed2a9d1
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
-  NordicDFU: a9b14cc3f36c85f9056182d9e8f5ec2ada0d2156
+  NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
-  ZIPFoundation: dfd3d681c4053ff7e2f7350bc4e53b5dba3f5351
+  ZIPFoundation: b8c29ea7ae353b309bc810586181fd073cb3312c
 
 PODFILE CHECKSUM: 636ad39875acf17f0caafc3155b79f38098ddac4
 

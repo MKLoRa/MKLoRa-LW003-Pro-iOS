@@ -2,7 +2,7 @@
 //  Data+Serialization.swift
 //  ZIPFoundation
 //
-//  Copyright © 2017-2025 Thomas Zoechling, https://www.peakstep.com and the ZIP Foundation project authors.
+//  Copyright © 2017-2024 Thomas Zoechling, https://www.peakstep.com and the ZIP Foundation project authors.
 //  Released under the MIT License.
 //
 //  See https://github.com/weichsel/ZIPFoundation/blob/master/LICENSE for license information.
@@ -29,9 +29,12 @@ extension Data {
     }
 
     func scanValue<T>(start: Int) -> T {
-        return self.withUnsafeBytes {
-            $0.loadUnaligned(fromByteOffset: start, as: T.self)
-        }
+        let subdata = self.subdata(in: start..<start+MemoryLayout<T>.size)
+        #if swift(>=5.0)
+        return subdata.withUnsafeBytes { $0.load(as: T.self) }
+        #else
+        return subdata.withUnsafeBytes { $0.pointee }
+        #endif
     }
 
     static func readStruct<T>(from file: FILEPointer, at offset: UInt64)
@@ -81,7 +84,6 @@ extension Data {
         let bytesRead = fread(bytes, 1, size, file)
         let error = ferror(file)
         if error > 0 {
-            bytes.deallocate()
             throw DataError.unreadableFile
         }
         #if swift(>=4.1)
