@@ -24,6 +24,8 @@
 
 #import "MKAFGeneralSettingsModel.h"
 
+#import "MKAFConnectModel.h"
+
 #import "MKAFBleSettingsController.h"
 #import "MKAFTHSettingsController.h"
 #import "MKAFOnOffSettingsController.h"
@@ -83,9 +85,25 @@ mk_textSwitchCellDelegate>
     [self saveDataToDevice];
 }
 
+#pragma mark - section mapping
+- (NSInteger)actualSectionForDisplaySection:(NSInteger)section {
+    if ([MKAFConnectModel shared].isV103Later) {
+        return section;
+    }
+    // V1.0.3: 0→Bluetooth(1), 1→T&H(2), 2→Heartbeat(4), 3→Transfer(5)
+    switch (section) {
+        case 0: return 1;
+        case 1: return 2;
+        case 2: return 4;
+        case 3: return 5;
+        default: return -1;
+    }
+}
+
 #pragma mark - UITableViewDelegate
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 5) {
+    NSInteger actualSection = [self actualSectionForDisplaySection:indexPath.section];
+    if (actualSection == 5) {
         MKTextSwitchCellModel *cellModel = self.section5List[indexPath.row];
         return [cellModel cellHeightWithContentWidth:kViewWidth];
     }
@@ -103,25 +121,26 @@ mk_textSwitchCellDelegate>
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 0 && indexPath.row == 0) {
+    NSInteger actualSection = [self actualSectionForDisplaySection:indexPath.section];
+    if (actualSection == 0 && indexPath.row == 0) {
         //GPS Fix Function Settings
         MKAFGpsFixSettingsController *vc = [[MKAFGpsFixSettingsController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    if (indexPath.section == 1 && indexPath.row == 0) {
+    if (actualSection == 1 && indexPath.row == 0) {
         //Bluetooth Broadcast Settings
         MKAFBleSettingsController *vc = [[MKAFBleSettingsController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    if (indexPath.section == 2 && indexPath.row == 0) {
+    if (actualSection == 2 && indexPath.row == 0) {
         //T&H Settings
         MKAFTHSettingsController *vc = [[MKAFTHSettingsController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    if (indexPath.section == 3 && indexPath.row == 0) {
+    if (actualSection == 3 && indexPath.row == 0) {
         //3-Axis Setting
         MKAFAxisSettingController *vc = [[MKAFAxisSettingController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
@@ -131,53 +150,55 @@ mk_textSwitchCellDelegate>
 
 #pragma mark - UITableViewDataSource
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return self.headerList.count;
+    return [MKAFConnectModel shared].isV103Later ? 6 : 4;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section == 0) {
+    NSInteger actualSection = [self actualSectionForDisplaySection:section];
+    if (actualSection == 0) {
         return self.section0List.count;
     }
-    if (section == 1) {
+    if (actualSection == 1) {
         return self.section1List.count;
     }
-    if (section == 2) {
+    if (actualSection == 2) {
         return self.section2List.count;
     }
-    if (section == 3) {
+    if (actualSection == 3) {
         return self.section3List.count;
     }
-    if (section == 4) {
+    if (actualSection == 4) {
         return self.section4List.count;
     }
-    if (section == 5) {
+    if (actualSection == 5) {
         return self.section5List.count;
     }
     return 0;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 0) {
+    NSInteger actualSection = [self actualSectionForDisplaySection:indexPath.section];
+    if (actualSection == 0) {
         MKSettingTextCell *cell = [MKSettingTextCell initCellWithTableView:tableView];
         cell.dataModel = self.section0List[indexPath.row];
         return cell;
     }
-    if (indexPath.section == 1) {
+    if (actualSection == 1) {
         MKSettingTextCell *cell = [MKSettingTextCell initCellWithTableView:tableView];
         cell.dataModel = self.section1List[indexPath.row];
         return cell;
     }
-    if (indexPath.section == 2) {
+    if (actualSection == 2) {
         MKSettingTextCell *cell = [MKSettingTextCell initCellWithTableView:tableView];
         cell.dataModel = self.section2List[indexPath.row];
         return cell;
     }
-    if (indexPath.section == 3) {
+    if (actualSection == 3) {
         MKSettingTextCell *cell = [MKSettingTextCell initCellWithTableView:tableView];
         cell.dataModel = self.section3List[indexPath.row];
         return cell;
     }
-    if (indexPath.section == 4) {
+    if (actualSection == 4) {
         MKTextFieldCell *cell = [MKTextFieldCell initCellWithTableView:tableView];
         cell.dataModel = self.section4List[indexPath.row];
         cell.delegate = self;
@@ -258,18 +279,23 @@ mk_textSwitchCellDelegate>
 
 #pragma mark - loadSections
 - (void)loadSectionDatas {
-    [self loadSection0Datas];
+    if ([MKAFConnectModel shared].isV103Later) {
+        [self loadSection0Datas];
+    }
     [self loadSection1Datas];
     [self loadSection2Datas];
-    [self loadSection3Datas];
+    if ([MKAFConnectModel shared].isV103Later) {
+        [self loadSection3Datas];
+    }
     [self loadSection4Datas];
     [self loadSection5Datas];
-    
-    for (NSInteger i = 0; i < 6; i ++) {
+
+    NSInteger sectionCount = [MKAFConnectModel shared].isV103Later ? 6 : 4;
+    for (NSInteger i = 0; i < sectionCount; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
-    
+
     [self.tableView reloadData];
 }
 

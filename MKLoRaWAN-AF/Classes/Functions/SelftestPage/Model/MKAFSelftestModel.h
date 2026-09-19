@@ -16,27 +16,14 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy)NSString *flash;
 
-@property (nonatomic, copy)NSString *axis;
-
-@property (nonatomic, copy)NSString *gps;
-
 @property (nonatomic, copy)NSString *pcbaStatus;
 
-//LoRa
 /// 0-2.2v  20-3.2v
-@property (nonatomic, assign)NSInteger voltageThreshold1;
+@property (nonatomic, assign)NSInteger voltageThreshold;
 
-@property (nonatomic, copy)NSString *sampleInterval1;
+@property (nonatomic, copy)NSString *sampleInterval;
 
-@property (nonatomic, copy)NSString *sampleTimes1;
-
-//GPS
-/// 0-2.2v  20-3.2v
-@property (nonatomic, assign)NSInteger voltageThreshold2;
-
-@property (nonatomic, copy)NSString *sampleInterval2;
-
-@property (nonatomic, copy)NSString *sampleTimes2;
+@property (nonatomic, copy)NSString *sampleTimes;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 

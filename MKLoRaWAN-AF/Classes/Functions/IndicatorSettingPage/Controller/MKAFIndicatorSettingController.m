@@ -17,7 +17,6 @@
 
 #import "MKHudManager.h"
 #import "MKTextSwitchCell.h"
-#import "MKTableSectionLineHeader.h"
 
 #import "MKAFIndicatorSettingModel.h"
 
@@ -27,13 +26,7 @@ mk_textSwitchCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
-@property (nonatomic, strong)NSMutableArray *section0List;
-
-@property (nonatomic, strong)NSMutableArray *section1List;
-
-@property (nonatomic, strong)NSMutableArray *section2List;
-
-@property (nonatomic, strong)NSMutableArray *headerList;
+@property (nonatomic, strong)NSMutableArray *dataList;
 
 @property (nonatomic, strong)MKAFIndicatorSettingModel *dataModel;
 
@@ -61,50 +54,18 @@ mk_textSwitchCellDelegate>
     return 44.f;
 }
 
-- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    return 10.f;
-}
-
-- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    MKTableSectionLineHeader *header = [MKTableSectionLineHeader initHeaderViewWithTableView:tableView];
-    header.headerModel = self.headerList[section];
-    return header;
-}
-
 #pragma mark - UITableViewDataSource
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return self.headerList.count;
+    return 1;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section == 0) {
-        return self.section0List.count;
-    }
-    if (section == 1) {
-        return self.section1List.count;
-    }
-    if (section == 2) {
-        return self.section2List.count;
-    }
-    
-    return 0;
+    return self.dataList.count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 0) {
-        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
-        cell.dataModel = self.section0List[indexPath.row];
-        cell.delegate = self;
-        return cell;
-    }
-    if (indexPath.section == 1) {
-        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
-        cell.dataModel = self.section1List[indexPath.row];
-        cell.delegate = self;
-        return cell;
-    }
     MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
-    cell.dataModel = self.section2List[indexPath.row];
+    cell.dataModel = self.dataList[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -117,46 +78,24 @@ mk_textSwitchCellDelegate>
     if (index == 0) {
         //Low-power
         self.dataModel.lowPower = isOn;
-        MKTextSwitchCellModel *cellModel = self.section0List[0];
+        MKTextSwitchCellModel *cellModel = self.dataList[0];
         cellModel.isOn = isOn;
         return;
     }
     if (index == 1) {
-        //Charging/Fully charged
+        //Charging / Fully charged
         self.dataModel.charging = isOn;
-        MKTextSwitchCellModel *cellModel = self.section0List[1];
+        MKTextSwitchCellModel *cellModel = self.dataList[1];
         cellModel.isOn = isOn;
         return;
     }
     if (index == 2) {
         //Bluetooth Broadcast
         self.dataModel.broadcast = isOn;
-        MKTextSwitchCellModel *cellModel = self.section1List[0];
+        MKTextSwitchCellModel *cellModel = self.dataList[2];
         cellModel.isOn = isOn;
         return;
     }
-    if (index == 3) {
-        //In Fix
-        self.dataModel.inFix = isOn;
-        MKTextSwitchCellModel *cellModel = self.section2List[0];
-        cellModel.isOn = isOn;
-        return;
-    }
-    if (index == 4) {
-        //Fix Successful
-        self.dataModel.fixSuccess = isOn;
-        MKTextSwitchCellModel *cellModel = self.section2List[1];
-        cellModel.isOn = isOn;
-        return;
-    }
-    if (index == 5) {
-        //Fail to Fix
-        self.dataModel.fixFailed = isOn;
-        MKTextSwitchCellModel *cellModel = self.section2List[2];
-        cellModel.isOn = isOn;
-        return;
-    }
-    
 }
 
 #pragma mark - interface
@@ -190,58 +129,25 @@ mk_textSwitchCellDelegate>
 
 #pragma mark - loadSectionDatas
 - (void)loadSectionDatas {
-    [self loadSection0Datas];
-    [self loadSection1Datas];
-    [self loadSection2Datas];
-    
-    for (NSInteger i = 0; i < 3; i ++) {
-        MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
-        [self.headerList addObject:headerModel];
-    }
-    
-    [self.tableView reloadData];
-}
-
-- (void)loadSection0Datas {
     MKTextSwitchCellModel *cellModel1 = [[MKTextSwitchCellModel alloc] init];
     cellModel1.index = 0;
     cellModel1.msg = @"Low-power";
     cellModel1.isOn = self.dataModel.lowPower;
-    [self.section0List addObject:cellModel1];
+    [self.dataList addObject:cellModel1];
     
     MKTextSwitchCellModel *cellModel2 = [[MKTextSwitchCellModel alloc] init];
     cellModel2.index = 1;
-    cellModel2.msg = @"Charging/Fully charged";
+    cellModel2.msg = @"Charging / Fully charged";
     cellModel2.isOn = self.dataModel.charging;
-    [self.section0List addObject:cellModel2];
-}
-
-- (void)loadSection1Datas {
-    MKTextSwitchCellModel *cellModel1 = [[MKTextSwitchCellModel alloc] init];
-    cellModel1.index = 2;
-    cellModel1.msg = @"Bluetooth Broadcast";
-    cellModel1.isOn = self.dataModel.broadcast;
-    [self.section1List addObject:cellModel1];
-}
-
-- (void)loadSection2Datas {
-    MKTextSwitchCellModel *cellModel1 = [[MKTextSwitchCellModel alloc] init];
-    cellModel1.index = 3;
-    cellModel1.msg = @"In Fix";
-    cellModel1.isOn = self.dataModel.inFix;
-    [self.section2List addObject:cellModel1];
-    
-    MKTextSwitchCellModel *cellModel2 = [[MKTextSwitchCellModel alloc] init];
-    cellModel2.index = 4;
-    cellModel2.msg = @"Fix Successful";
-    cellModel2.isOn = self.dataModel.fixSuccess;
-    [self.section2List addObject:cellModel2];
+    [self.dataList addObject:cellModel2];
     
     MKTextSwitchCellModel *cellModel3 = [[MKTextSwitchCellModel alloc] init];
-    cellModel3.index = 5;
-    cellModel3.msg = @"Fail to Fix";
-    cellModel3.isOn = self.dataModel.fixFailed;
-    [self.section2List addObject:cellModel3];
+    cellModel3.index = 2;
+    cellModel3.msg = @"Bluetooth Broadcast";
+    cellModel3.isOn = self.dataModel.broadcast;
+    [self.dataList addObject:cellModel3];
+    
+    [self.tableView reloadData];
 }
 
 #pragma mark - UI
@@ -267,32 +173,11 @@ mk_textSwitchCellDelegate>
     return _tableView;
 }
 
-- (NSMutableArray *)section0List {
-    if (!_section0List) {
-        _section0List = [NSMutableArray array];
+- (NSMutableArray *)dataList {
+    if (!_dataList) {
+        _dataList = [NSMutableArray array];
     }
-    return _section0List;
-}
-
-- (NSMutableArray *)section1List {
-    if (!_section1List) {
-        _section1List = [NSMutableArray array];
-    }
-    return _section1List;
-}
-
-- (NSMutableArray *)section2List {
-    if (!_section2List) {
-        _section2List = [NSMutableArray array];
-    }
-    return _section2List;
-}
-
-- (NSMutableArray *)headerList {
-    if (!_headerList) {
-        _headerList = [NSMutableArray array];
-    }
-    return _headerList;
+    return _dataList;
 }
 
 - (MKAFIndicatorSettingModel *)dataModel {

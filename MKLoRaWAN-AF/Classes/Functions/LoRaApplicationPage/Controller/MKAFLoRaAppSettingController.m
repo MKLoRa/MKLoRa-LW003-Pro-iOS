@@ -25,6 +25,9 @@
 
 #import "MKAFMulticaseGroupController.h"
 #import "MKAFMessageTypeController.h"
+#import "MKAFMessageTypeControllerV103.h"
+
+#import "MKAFConnectModel.h"
 
 @interface MKAFLoRaAppSettingController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -93,7 +96,12 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Message Type Settings
-        MKAFMessageTypeController *vc = [[MKAFMessageTypeController alloc] init];
+        UIViewController *vc = nil;
+        if ([MKAFConnectModel shared].isV103Later) {
+            vc = [[MKAFMessageTypeControllerV103 alloc] init];
+        } else {
+            vc = [[MKAFMessageTypeController alloc] init];
+        }
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

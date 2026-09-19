@@ -9,7 +9,6 @@
 #import "MKAFIndicatorSettingModel.h"
 
 #import "MKMacroDefines.h"
-#import "NSObject+MKModel.h"
 
 #import "MKAFInterface.h"
 #import "MKAFInterface+MKAFConfig.h"
@@ -23,6 +22,13 @@
 @end
 
 @implementation MKAFIndicatorSettingModel
+
+- (instancetype)init {
+    if (self = [super init]) {
+        _supportGps = NO;
+    }
+    return self;
+}
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -57,7 +63,9 @@
     __block BOOL success = NO;
     [MKAFInterface af_readIndicatorSettingsWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        [self mk_modelSetWithJSON:returnData[@"result"]];
+        self.lowPower = [returnData[@"result"][@"lowPower"] boolValue];
+        self.charging = [returnData[@"result"][@"charging"] boolValue];
+        self.broadcast = [returnData[@"result"][@"broadcast"] boolValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

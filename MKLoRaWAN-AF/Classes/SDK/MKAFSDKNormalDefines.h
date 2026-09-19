@@ -516,16 +516,22 @@ typedef NS_ENUM(NSInteger, mk_af_dcPortPowerType) {
 
 @protocol mk_af_indicatorSettingsProtocol <NSObject>
 
+// V1.0.3 or later
+@property (nonatomic, assign)BOOL supportGps;
+
 @property (nonatomic, assign)BOOL lowPower;
 
 @property (nonatomic, assign)BOOL charging;
 
 @property (nonatomic, assign)BOOL broadcast;
 
+// V1.0.3 or later supports this.
 @property (nonatomic, assign)BOOL inFix;
 
+// V1.0.3 or later supports this.
 @property (nonatomic, assign)BOOL fixSuccess;
 
+// V1.0.3 or later supports this.
 @property (nonatomic, assign)BOOL fixFailed;
 
 @end

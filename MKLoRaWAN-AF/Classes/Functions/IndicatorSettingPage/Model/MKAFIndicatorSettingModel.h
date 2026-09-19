@@ -14,6 +14,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKAFIndicatorSettingModel : NSObject<mk_af_indicatorSettingsProtocol>
 
+// V1.0.3 or later
+@property (nonatomic, assign)BOOL supportGps;
+
 @property (nonatomic, assign)BOOL lowPower;
 
 @property (nonatomic, assign)BOOL charging;
@@ -29,7 +32,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 - (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
-
 
 @end
 

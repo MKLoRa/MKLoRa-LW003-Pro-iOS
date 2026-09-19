@@ -49,14 +49,6 @@
             [self operationFailedBlockWithMsg:@"Read Alarm Message Type Settings Error" block:failedBlock];
             return;
         }
-        if (![self readPositionMessageTypeSettings]) {
-            [self operationFailedBlockWithMsg:@"Read Position Message Type Settings Error" block:failedBlock];
-            return;
-        }
-        if (![self readGPSLimitMessageTypeSettings]) {
-            [self operationFailedBlockWithMsg:@"Read GPS Limit Message Type Settings Error" block:failedBlock];
-            return;
-        }
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -89,14 +81,6 @@
         }
         if (![self configAlarmMessageTypeSettings]) {
             [self operationFailedBlockWithMsg:@"Config Alarm Message Type Settings Error" block:failedBlock];
-            return;
-        }
-        if (![self configPositionMessageTypeSettings]) {
-            [self operationFailedBlockWithMsg:@"Config Position Message Type Settings Error" block:failedBlock];
-            return;
-        }
-        if (![self configGPSLimitMessageTypeSettings]) {
-            [self operationFailedBlockWithMsg:@"Config GPS Limit Message Type Settings Error" block:failedBlock];
             return;
         }
         moko_dispatch_main_safe(^{
@@ -151,58 +135,6 @@
 - (BOOL)configEventMessageTypeSettings {
     __block BOOL success = NO;
     [MKAFInterface af_configEventPayloadType:self.eventPayload maxRetransmissionTimes:(self.eventMaxRetransmission + 1) sucBlock:^{
-        success = YES;
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)readPositionMessageTypeSettings {
-    __block BOOL success = NO;
-    [MKAFInterface af_readPositioningPayloadDataWithSucBlock:^(id  _Nonnull returnData) {
-        success = YES;
-        self.positionType = [returnData[@"result"][@"payloadType"] integerValue];
-        self.positionMaxTimes = [returnData[@"result"][@"number"] integerValue] - 1;
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)configPositionMessageTypeSettings {
-    __block BOOL success = NO;
-    [MKAFInterface af_configPositioningPayloadType:self.positionType maxRetransmissionTimes:(self.positionMaxTimes + 1) sucBlock:^{
-        success = YES;
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)readGPSLimitMessageTypeSettings {
-    __block BOOL success = NO;
-    [MKAFInterface af_readGPSLimitPayloadDataWithSucBlock:^(id  _Nonnull returnData) {
-        success = YES;
-        self.gpsLimitType = [returnData[@"result"][@"payloadType"] integerValue];
-        self.gpsLimitMaxTimes = [returnData[@"result"][@"number"] integerValue] - 1;
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)configGPSLimitMessageTypeSettings {
-    __block BOOL success = NO;
-    [MKAFInterface af_configGPSLimitPayloadType:self.gpsLimitType maxRetransmissionTimes:(self.gpsLimitMaxTimes + 1) sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

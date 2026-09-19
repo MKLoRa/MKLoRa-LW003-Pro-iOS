@@ -8,8 +8,6 @@
 
 #import "MKAFSelftestController.h"
 
-#import "MLInputDodger.h"
-
 #import "Masonry.h"
 
 #import "MKMacroDefines.h"
@@ -40,10 +38,6 @@ MKAFSelftestVoltageThresholdCellDelegate>
 
 @property (nonatomic, strong)NSMutableArray *section3List;
 
-@property (nonatomic, strong)NSMutableArray *section4List;
-
-@property (nonatomic, strong)NSMutableArray *section5List;
-
 @property (nonatomic, strong)NSMutableArray *headerList;
 
 @property (nonatomic, strong)MKAFSelftestModel *dataModel;
@@ -54,12 +48,6 @@ MKAFSelftestVoltageThresholdCellDelegate>
 
 - (void)dealloc {
     NSLog(@"MKAFSelftestController销毁");
-}
-
-- (void)viewDidAppear:(BOOL)animated{
-    [super viewDidAppear:animated];
-    self.view.shiftHeightAsDodgeViewForMLInputDodger = 50.0f;
-    [self.view registerAsDodgeViewForMLInputDodgerWithOriginalY:self.view.frame.origin.y];
 }
 
 - (void)viewDidLoad {
@@ -103,12 +91,6 @@ MKAFSelftestVoltageThresholdCellDelegate>
     if (section == 3) {
         return self.section3List.count;
     }
-    if (section == 4) {
-        return self.section4List.count;
-    }
-    if (section == 5) {
-        return self.section5List.count;
-    }
     
     return 0;
 }
@@ -130,20 +112,8 @@ MKAFSelftestVoltageThresholdCellDelegate>
         cell.delegate = self;
         return cell;
     }
-    if (indexPath.section == 3) {
-        MKTextFieldCell *cell = [MKTextFieldCell initCellWithTableView:tableView];
-        cell.dataModel = self.section3List[indexPath.row];
-        cell.delegate = self;
-        return cell;
-    }
-    if (indexPath.section == 4) {
-        MKAFSelftestVoltageThresholdCell *cell = [MKAFSelftestVoltageThresholdCell initCellWithTableView:tableView];
-        cell.dataModel = self.section4List[indexPath.row];
-        cell.delegate = self;
-        return cell;
-    }
     MKTextFieldCell *cell = [MKTextFieldCell initCellWithTableView:tableView];
-    cell.dataModel = self.section5List[indexPath.row];
+    cell.dataModel = self.section3List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -154,34 +124,16 @@ MKAFSelftestVoltageThresholdCellDelegate>
 /// @param value 当前textField的值
 - (void)mk_deviceTextCellValueChanged:(NSInteger)index textValue:(NSString *)value {
     if (index == 0) {
-        //Condition 1 Voltage Threshold
         //Low-Power Min. Sample Interval
-        self.dataModel.sampleInterval1 = value;
+        self.dataModel.sampleInterval = value;
         MKTextFieldCellModel *cellModel = self.section3List[0];
         cellModel.textFieldValue = value;
         return;
     }
     if (index == 1) {
-        //Condition 1 Voltage Threshold
         //Low-Power Sample Times
-        self.dataModel.sampleTimes1 = value;
+        self.dataModel.sampleTimes = value;
         MKTextFieldCellModel *cellModel = self.section3List[1];
-        cellModel.textFieldValue = value;
-        return;
-    }
-    if (index == 2) {
-        //Condition 2 Voltage Threshold
-        //Low-Power Min. Sample Interval
-        self.dataModel.sampleInterval2 = value;
-        MKTextFieldCellModel *cellModel = self.section5List[0];
-        cellModel.textFieldValue = value;
-        return;
-    }
-    if (index == 3) {
-        //Condition 2 Voltage Threshold
-        //Low-Power Sample Times
-        self.dataModel.sampleTimes2 = value;
-        MKTextFieldCellModel *cellModel = self.section5List[1];
         cellModel.textFieldValue = value;
         return;
     }
@@ -190,18 +142,9 @@ MKAFSelftestVoltageThresholdCellDelegate>
 #pragma mark - MKADSelftestVoltageThresholdCellDelegate
 - (void)af_selftestVoltageThresholdCell_thresholdChanged:(NSInteger)index threshold:(NSInteger)threshold {
     if (index == 0) {
-        //Condition 1 Voltage Threshold
         //Low-Power Voltage Threshold
-        self.dataModel.voltageThreshold1 = threshold;
+        self.dataModel.voltageThreshold = threshold;
         MKAFSelftestVoltageThresholdCellModel *cellModel = self.section2List[0];
-        cellModel.threshold = threshold;
-        return;
-    }
-    if (index == 1) {
-        //Condition 2 Voltage Threshold
-        //Low-Power Voltage Threshold
-        self.dataModel.voltageThreshold2 = threshold;
-        MKAFSelftestVoltageThresholdCellModel *cellModel = self.section4List[0];
         cellModel.threshold = threshold;
         return;
     }
@@ -242,10 +185,8 @@ MKAFSelftestVoltageThresholdCellDelegate>
     [self loadSection1Datas];
     [self loadSection2Datas];
     [self loadSection3Datas];
-    [self loadSection4Datas];
-    [self loadSection5Datas];
     
-    for (NSInteger i = 0; i < 6; i ++) {
+    for (NSInteger i = 0; i < 4; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -255,13 +196,11 @@ MKAFSelftestVoltageThresholdCellDelegate>
 
 - (void)loadSection0Datas {
     MKAFSelftestCellModel *cellModel = [[MKAFSelftestCellModel alloc] init];
-    if ([self.dataModel.thData integerValue] == 0 && [self.dataModel.flash integerValue] == 0 && [self.dataModel.axis integerValue] == 0 && [self.dataModel.gps integerValue] == 0) {
+    if ([self.dataModel.thData integerValue] == 0 && [self.dataModel.flash integerValue] == 0) {
         cellModel.value0 = @"0";
     }
     cellModel.value1 = ([self.dataModel.flash integerValue] == 1 ? @"1" : @"");
     cellModel.value2 = ([self.dataModel.thData integerValue] == 1 ? @"2" : @"");
-    cellModel.value3 = ([self.dataModel.axis integerValue] == 1 ? @"3" : @"");
-    cellModel.value4 = ([self.dataModel.gps integerValue] == 1 ? @"4" : @"");
     
     [self.section0List addObject:cellModel];
 }
@@ -277,8 +216,8 @@ MKAFSelftestVoltageThresholdCellDelegate>
 - (void)loadSection2Datas {
     MKAFSelftestVoltageThresholdCellModel *cellModel = [[MKAFSelftestVoltageThresholdCellModel alloc] init];
     cellModel.index = 0;
-    cellModel.msg = @"Condition 1 Voltage Threshold";
-    cellModel.threshold = self.dataModel.voltageThreshold1;
+    cellModel.msg = @"Low-Power Voltage Threshold";
+    cellModel.threshold = self.dataModel.voltageThreshold;
     [self.section2List addObject:cellModel];
 }
 
@@ -290,7 +229,7 @@ MKAFSelftestVoltageThresholdCellDelegate>
     cellModel1.textFieldType = mk_realNumberOnly;
     cellModel1.maxLength = 4;
     cellModel1.unit = @"Mins";
-    cellModel1.textFieldValue = self.dataModel.sampleInterval1;
+    cellModel1.textFieldValue = self.dataModel.sampleInterval;
     [self.section3List addObject:cellModel1];
     
     MKTextFieldCellModel *cellModel2 = [[MKTextFieldCellModel alloc] init];
@@ -300,38 +239,8 @@ MKAFSelftestVoltageThresholdCellDelegate>
     cellModel2.textFieldType = mk_realNumberOnly;
     cellModel2.maxLength = 3;
     cellModel2.unit = @"Times";
-    cellModel2.textFieldValue = self.dataModel.sampleTimes1;
+    cellModel2.textFieldValue = self.dataModel.sampleTimes;
     [self.section3List addObject:cellModel2];
-}
-
-- (void)loadSection4Datas {
-    MKAFSelftestVoltageThresholdCellModel *cellModel = [[MKAFSelftestVoltageThresholdCellModel alloc] init];
-    cellModel.index = 1;
-    cellModel.msg = @"Condition 2 Voltage Threshold";
-    cellModel.threshold = self.dataModel.voltageThreshold2;
-    [self.section4List addObject:cellModel];
-}
-
-- (void)loadSection5Datas {
-    MKTextFieldCellModel *cellModel1 = [[MKTextFieldCellModel alloc] init];
-    cellModel1.index = 2;
-    cellModel1.msg = @"Min. Sample Interval";
-    cellModel1.textPlaceholder = @"1~1440";
-    cellModel1.textFieldType = mk_realNumberOnly;
-    cellModel1.maxLength = 4;
-    cellModel1.unit = @"Mins";
-    cellModel1.textFieldValue = self.dataModel.sampleInterval2;
-    [self.section5List addObject:cellModel1];
-    
-    MKTextFieldCellModel *cellModel2 = [[MKTextFieldCellModel alloc] init];
-    cellModel2.index = 3;
-    cellModel2.msg = @"Sample Times";
-    cellModel2.textPlaceholder = @"1~100";
-    cellModel2.textFieldType = mk_realNumberOnly;
-    cellModel2.maxLength = 3;
-    cellModel2.unit = @"Times";
-    cellModel2.textFieldValue = self.dataModel.sampleTimes2;
-    [self.section5List addObject:cellModel2];
 }
 
 #pragma mark - UI
@@ -383,20 +292,6 @@ MKAFSelftestVoltageThresholdCellDelegate>
         _section3List = [NSMutableArray array];
     }
     return _section3List;
-}
-
-- (NSMutableArray *)section4List {
-    if (!_section4List) {
-        _section4List = [NSMutableArray array];
-    }
-    return _section4List;
-}
-
-- (NSMutableArray *)section5List {
-    if (!_section5List) {
-        _section5List = [NSMutableArray array];
-    }
-    return _section5List;
 }
 
 - (NSMutableArray *)headerList {

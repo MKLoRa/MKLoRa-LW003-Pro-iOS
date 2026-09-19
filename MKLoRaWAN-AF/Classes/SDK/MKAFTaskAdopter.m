@@ -174,9 +174,15 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
         BOOL lowPower = [[content substringWithRange:NSMakeRange(0, 2)] isEqualToString:@"01"];
         BOOL charging = [[content substringWithRange:NSMakeRange(2, 2)] isEqualToString:@"01"];
         BOOL broadcast = [[content substringWithRange:NSMakeRange(4, 2)] isEqualToString:@"01"];
-        BOOL inFix = [[content substringWithRange:NSMakeRange(6, 2)] isEqualToString:@"01"];
-        BOOL fixSuccess = [[content substringWithRange:NSMakeRange(8, 2)] isEqualToString:@"01"];
-        BOOL fixFailed = [[content substringWithRange:NSMakeRange(10, 2)] isEqualToString:@"01"];
+        BOOL inFix = NO;
+        BOOL fixSuccess = NO;
+        BOOL fixFailed = NO;
+        if (content.length == 12) {
+            inFix = [[content substringWithRange:NSMakeRange(6, 2)] isEqualToString:@"01"];
+            fixSuccess = [[content substringWithRange:NSMakeRange(8, 2)] isEqualToString:@"01"];
+            fixFailed = [[content substringWithRange:NSMakeRange(10, 2)] isEqualToString:@"01"];
+        }
+        
         resultDic = @{
             @"lowPower":@(lowPower),
             @"charging":@(charging),

@@ -28,14 +28,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)NSInteger eventMaxRetransmission;
 
-@property (nonatomic, assign)NSInteger positionType;
-
-@property (nonatomic, assign)NSInteger positionMaxTimes;
-
-@property (nonatomic, assign)NSInteger gpsLimitType;
-
-@property (nonatomic, assign)NSInteger gpsLimitMaxTimes;
-
 @property (nonatomic, assign)NSInteger beaconPayload;
 
 @property (nonatomic, assign)NSInteger beaconMaxRetransmission;

@@ -97,6 +97,9 @@ static NSInteger const maxDataLen = 100;
                           sucBlock:(void (^)(void))sucBlock
                        failedBlock:(void (^)(NSError *error))failedBlock {
     NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@%@%@%@",@"ed01002306",(protocol.lowPower ? @"01" : @"00"),(protocol.charging ? @"01" : @"00"),(protocol.broadcast ? @"01" : @"00"),(protocol.inFix ? @"01" : @"00"),(protocol.fixSuccess ? @"01" : @"00"),(protocol.fixFailed ? @"01" : @"00")];
+    if (!protocol.supportGps) {
+        commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ed01002303",(protocol.lowPower ? @"01" : @"00"),(protocol.charging ? @"01" : @"00"),(protocol.broadcast ? @"01" : @"00")];
+    }
     [self configDataWithTaskID:mk_af_taskConfigIndicatorSettingsOperation
                           data:commandString
                       sucBlock:sucBlock

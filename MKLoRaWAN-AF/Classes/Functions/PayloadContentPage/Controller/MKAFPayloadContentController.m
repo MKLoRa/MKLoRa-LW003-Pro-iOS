@@ -33,6 +33,8 @@
 #import "MKAFPirContentController.h"
 #import "MKAFNanoBeaconContentController.h"
 
+#import "MKAFConnectModel.h"
+
 @interface MKAFPayloadContentController ()<UITableViewDelegate,
 UITableViewDataSource>
 
@@ -145,12 +147,18 @@ UITableViewDataSource>
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 12) {
-        //NanoBeacon
-        MKAFNanoBeaconContentController *vc = [[MKAFNanoBeaconContentController alloc] init];
-        [self.navigationController pushViewController:vc animated:YES];
+        if ([MKAFConnectModel shared].isV103Later) {
+            //NanoBeacon
+            MKAFNanoBeaconContentController *vc = [[MKAFNanoBeaconContentController alloc] init];
+            [self.navigationController pushViewController:vc animated:YES];
+        } else {
+            //Other Type Content
+            MKAFOtherTypeContentController *vc = [[MKAFOtherTypeContentController alloc] init];
+            [self.navigationController pushViewController:vc animated:YES];
+        }
         return;
     }
-    if (indexPath.section == 0 && indexPath.row == 13) {
+    if ([MKAFConnectModel shared].isV103Later && indexPath.section == 0 && indexPath.row == 13) {
         //Other Type Content
         MKAFOtherTypeContentController *vc = [[MKAFOtherTypeContentController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
@@ -223,11 +231,13 @@ UITableViewDataSource>
     MKSettingTextCellModel *cellModel12 = [[MKSettingTextCellModel alloc] init];
     cellModel12.leftMsg = @"BXP-PIR Content";
     [self.dataList addObject:cellModel12];
-    
-    MKSettingTextCellModel *cellModel13 = [[MKSettingTextCellModel alloc] init];
-    cellModel13.leftMsg = @"NanoBeacon Info";
-    [self.dataList addObject:cellModel13];
-    
+
+    if ([MKAFConnectModel shared].isV103Later) {
+        MKSettingTextCellModel *cellModel13 = [[MKSettingTextCellModel alloc] init];
+        cellModel13.leftMsg = @"NanoBeacon Info";
+        [self.dataList addObject:cellModel13];
+    }
+
     MKSettingTextCellModel *cellModel14 = [[MKSettingTextCellModel alloc] init];
     cellModel14.leftMsg = @"Other Type Content";
     [self.dataList addObject:cellModel14];
@@ -243,6 +253,7 @@ UITableViewDataSource>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Payload Content Selection";
+    [self setNavTitleFont:MKFont(14.f)];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);

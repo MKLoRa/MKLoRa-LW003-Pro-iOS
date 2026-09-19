@@ -29,6 +29,7 @@
 
 #import "MKAFUpdateController.h"
 #import "MKAFSelftestController.h"
+#import "MKAFSelftestControllerV103.h"
 #import "MKAFDebuggerController.h"
 #import "MKAFBatteryConsumptionController.h"
 
@@ -242,7 +243,12 @@ MKAFTextButtonCellDelegate>
 
 #pragma mark - event method
 - (void)pushSelftestInterface {
-    MKAFSelftestController *vc = [[MKAFSelftestController alloc] init];
+    UIViewController *vc = nil;
+    if ([MKAFConnectModel shared].isV103Later) {
+        vc = [[MKAFSelftestControllerV103 alloc] init];
+    } else {
+        vc = [[MKAFSelftestController alloc] init];
+    }
     [self.navigationController pushViewController:vc animated:YES];
 }
 

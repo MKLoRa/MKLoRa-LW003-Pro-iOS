@@ -343,7 +343,7 @@ MKAFReportTimePointCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Scan Always On & Timing Report";
-    [self setNavTitleFont:MKFont(15.f)];
+    [self setNavTitleFont:MKFont(12.f)];
     [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AF", @"MKAFScanTimingController", @"af_slotSaveIcon.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {

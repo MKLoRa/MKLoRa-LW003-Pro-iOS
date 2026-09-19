@@ -34,8 +34,10 @@
 
 #import "MKAFSynDataController.h"
 #import "MKAFIndicatorSettingController.h"
+#import "MKAFIndicatorSettingControllerV103.h"
 #import "MKAFDeviceInfoController.h"
 #import "MKAFOnOffSettingsController.h"
+#import "MKAFOnOffSettingsControllerV103.h"
 
 @interface MKAFDeviceSettingController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -139,12 +141,22 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Indicator Settings
-        MKAFIndicatorSettingController *vc = [[MKAFIndicatorSettingController alloc] init];
+        UIViewController *vc = nil;
+        if ([MKAFConnectModel shared].isV103Later) {
+            vc = [[MKAFIndicatorSettingControllerV103 alloc] init];
+        } else {
+            vc = [[MKAFIndicatorSettingController alloc] init];
+        }
         [self.navigationController pushViewController:vc animated:YES];return;
     }
     if (indexPath.section == 7 && indexPath.row == 0) {
         //ON/OFF Settings
-        MKAFOnOffSettingsController *vc = [[MKAFOnOffSettingsController alloc] init];
+        UIViewController *vc = nil;
+        if ([MKAFConnectModel shared].isV103Later) {
+            vc = [[MKAFOnOffSettingsControllerV103 alloc] init];
+        } else {
+            vc = [[MKAFOnOffSettingsController alloc] init];
+        }
         [self.navigationController pushViewController:vc animated:YES];return;
     }
     if (indexPath.section == 8 && indexPath.row == 0) {
@@ -184,7 +196,6 @@ MKTextFieldCellDelegate>
     }
     if (section == 6) {
         return 0;
-//        return ([[MKAFConnectModel shared].deviceType isEqualToString:@"20"] ? self.section6List.count : 0);
     }
     if (section == 7) {
         return self.section7List.count;

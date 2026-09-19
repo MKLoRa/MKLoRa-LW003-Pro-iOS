@@ -34,6 +34,8 @@
 
 #import "MKAFFilterByRawDataModel.h"
 
+#import "MKAFConnectModel.h"
+
 #import "MKAFFilterByBeaconModel.h"
 #import "MKAFFilterByBXPButtonModel.h"
 #import "MKAFFilterByBXPTagModel.h"
@@ -150,24 +152,42 @@ mk_textSwitchCellDelegate>
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 2) {
-        //MK-TOF
-        MKFilterByTofController *vc = [[MKFilterByTofController alloc] init];
-        MKAFFilterByTofModel *model = [[MKAFFilterByTofModel alloc] init];
-        model.pageTitle = @"MK-TOF Filter";
-        vc.protocol = model;
-        [self.navigationController pushViewController:vc animated:YES];
+        if ([MKAFConnectModel shared].isV103Later) {
+            //MK-TOF
+            MKFilterByTofController *vc = [[MKFilterByTofController alloc] init];
+            MKAFFilterByTofModel *model = [[MKAFFilterByTofModel alloc] init];
+            model.pageTitle = @"MK-TOF Filter";
+            vc.protocol = model;
+            [self.navigationController pushViewController:vc animated:YES];
+        } else {
+            //MK-PIR
+            MKFilterByPirController *vc = [[MKFilterByPirController alloc] init];
+            MKAFFilterByPirModel *model = [[MKAFFilterByPirModel alloc] init];
+            model.pageTitle = @"MK-PIR Filter";
+            vc.protocol = model;
+            [self.navigationController pushViewController:vc animated:YES];
+        }
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 3) {
-        //MK-PIR
-        MKFilterByPirController *vc = [[MKFilterByPirController alloc] init];
-        MKAFFilterByPirModel *model = [[MKAFFilterByPirModel alloc] init];
-        model.pageTitle = @"MK-PIR Filter";
-        vc.protocol = model;
-        [self.navigationController pushViewController:vc animated:YES];
+        if ([MKAFConnectModel shared].isV103Later) {
+            //MK-PIR
+            MKFilterByPirController *vc = [[MKFilterByPirController alloc] init];
+            MKAFFilterByPirModel *model = [[MKAFFilterByPirModel alloc] init];
+            model.pageTitle = @"MK-PIR Filter";
+            vc.protocol = model;
+            [self.navigationController pushViewController:vc animated:YES];
+        } else {
+            //MK-TOF
+            MKFilterByTofController *vc = [[MKFilterByTofController alloc] init];
+            MKAFFilterByTofModel *model = [[MKAFFilterByTofModel alloc] init];
+            model.pageTitle = @"MK-TOF Filter";
+            vc.protocol = model;
+            [self.navigationController pushViewController:vc animated:YES];
+        }
         return;
     }
-    if (indexPath.section == 2 && indexPath.row == 4) {
+    if ([MKAFConnectModel shared].isV103Later && indexPath.section == 2 && indexPath.row == 4) {
         //NanoBeacon Info
         MKFilterByNanoController *vc = [[MKFilterByNanoController alloc] init];
         MKAFFilterByNanoBeaconModel *model = [[MKAFFilterByNanoBeaconModel alloc] init];
@@ -176,7 +196,7 @@ mk_textSwitchCellDelegate>
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    if (indexPath.section == 2 && indexPath.row == 5) {
+    if (indexPath.section == 2 && indexPath.row == ([MKAFConnectModel shared].isV103Later ? 5 : 4)) {
         //Other
         MKFilterByOtherController *vc = [[MKFilterByOtherController alloc] init];
         MKAFFilterByOtherModel *model = [[MKAFFilterByOtherModel alloc] init];
@@ -329,22 +349,33 @@ mk_textSwitchCellDelegate>
     
     MKNormalTextCellModel *cellModel9 = self.section2List[0];
     cellModel9.rightMsg = (self.dataModel.bxpButton ? @"ON" : @"OFF");
-    
+
     MKNormalTextCellModel *cellModel10 = self.section2List[1];
     cellModel10.rightMsg = (self.dataModel.bxpTag ? @"ON" : @"OFF");
-    
-    MKNormalTextCellModel *cellModel11 = self.section2List[2];
-    cellModel11.rightMsg = (self.dataModel.tof ? @"ON" : @"OFF");
-    
-    MKNormalTextCellModel *cellModel12 = self.section2List[3];
-    cellModel12.rightMsg = (self.dataModel.pir ? @"ON" : @"OFF");
-    
-    MKNormalTextCellModel *cellModel13 = self.section2List[4];
-    cellModel13.rightMsg = (self.dataModel.nanoBeacon ? @"ON" : @"OFF");
-    
-    MKNormalTextCellModel *cellModel14 = self.section2List[5];
-    cellModel14.rightMsg = (self.dataModel.other ? @"ON" : @"OFF");
-    
+
+    if ([MKAFConnectModel shared].isV103Later) {
+        MKNormalTextCellModel *cellModel11 = self.section2List[2];
+        cellModel11.rightMsg = (self.dataModel.tof ? @"ON" : @"OFF");
+
+        MKNormalTextCellModel *cellModel12 = self.section2List[3];
+        cellModel12.rightMsg = (self.dataModel.pir ? @"ON" : @"OFF");
+
+        MKNormalTextCellModel *cellModel13 = self.section2List[4];
+        cellModel13.rightMsg = (self.dataModel.nanoBeacon ? @"ON" : @"OFF");
+
+        MKNormalTextCellModel *cellModel14 = self.section2List[5];
+        cellModel14.rightMsg = (self.dataModel.other ? @"ON" : @"OFF");
+    } else {
+        MKNormalTextCellModel *cellModel11 = self.section2List[2];
+        cellModel11.rightMsg = (self.dataModel.pir ? @"ON" : @"OFF");
+
+        MKNormalTextCellModel *cellModel12 = self.section2List[3];
+        cellModel12.rightMsg = (self.dataModel.tof ? @"ON" : @"OFF");
+
+        MKNormalTextCellModel *cellModel13 = self.section2List[4];
+        cellModel13.rightMsg = (self.dataModel.other ? @"ON" : @"OFF");
+    }
+
     [self.tableView reloadData];
 }
 
@@ -405,27 +436,39 @@ mk_textSwitchCellDelegate>
     cellModel1.showRightIcon = YES;
     cellModel1.leftMsg = @"BXP - Button";
     [self.section2List addObject:cellModel1];
-    
+
     MKNormalTextCellModel *cellModel2 = [[MKNormalTextCellModel alloc] init];
     cellModel2.showRightIcon = YES;
     cellModel2.leftMsg = @"BXP - T&S";
     [self.section2List addObject:cellModel2];
-    
-    MKNormalTextCellModel *cellModel3 = [[MKNormalTextCellModel alloc] init];
-    cellModel3.showRightIcon = YES;
-    cellModel3.leftMsg = @"BXP-TOF";
-    [self.section2List addObject:cellModel3];
-    
-    MKNormalTextCellModel *cellModel4 = [[MKNormalTextCellModel alloc] init];
-    cellModel4.showRightIcon = YES;
-    cellModel4.leftMsg = @"MK - PIR";
-    [self.section2List addObject:cellModel4];
-    
-    MKNormalTextCellModel *cellModel5 = [[MKNormalTextCellModel alloc] init];
-    cellModel5.showRightIcon = YES;
-    cellModel5.leftMsg = @"NanoBeacon Info";
-    [self.section2List addObject:cellModel5];
-    
+
+    if ([MKAFConnectModel shared].isV103Later) {
+        MKNormalTextCellModel *cellModel3 = [[MKNormalTextCellModel alloc] init];
+        cellModel3.showRightIcon = YES;
+        cellModel3.leftMsg = @"BXP-TOF";
+        [self.section2List addObject:cellModel3];
+
+        MKNormalTextCellModel *cellModel4 = [[MKNormalTextCellModel alloc] init];
+        cellModel4.showRightIcon = YES;
+        cellModel4.leftMsg = @"MK - PIR";
+        [self.section2List addObject:cellModel4];
+
+        MKNormalTextCellModel *cellModel5 = [[MKNormalTextCellModel alloc] init];
+        cellModel5.showRightIcon = YES;
+        cellModel5.leftMsg = @"NanoBeacon Info";
+        [self.section2List addObject:cellModel5];
+    } else {
+        MKNormalTextCellModel *cellModel3 = [[MKNormalTextCellModel alloc] init];
+        cellModel3.showRightIcon = YES;
+        cellModel3.leftMsg = @"MK - PIR";
+        [self.section2List addObject:cellModel3];
+
+        MKNormalTextCellModel *cellModel4 = [[MKNormalTextCellModel alloc] init];
+        cellModel4.showRightIcon = YES;
+        cellModel4.leftMsg = @"BXP-TOF";
+        [self.section2List addObject:cellModel4];
+    }
+
     MKNormalTextCellModel *cellModel6 = [[MKNormalTextCellModel alloc] init];
     cellModel6.showRightIcon = YES;
     cellModel6.leftMsg = @"Other";

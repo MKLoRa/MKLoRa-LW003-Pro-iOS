@@ -33,28 +33,16 @@
             [self operationFailedBlockWithMsg:@"Read Self Test Status Error" block:failedBlock];
             return;
         }
-        if (![self readLowPowerLoRaVoltageThreshold]) {
-            [self operationFailedBlockWithMsg:@"Read LoRa Voltage Threshold Error" block:failedBlock];
+        if (![self readNonChargeVoltageThreshold]) {
+            [self operationFailedBlockWithMsg:@"Read Non-Charge Voltage Threshold Error" block:failedBlock];
             return;
         }
-        if (![self readLowPowerLoRaMinSampleInterval]) {
-            [self operationFailedBlockWithMsg:@"Read LoRa Sample Interval Error" block:failedBlock];
+        if (![self readNonChargeSampleInterval]) {
+            [self operationFailedBlockWithMsg:@"Read Non-Charge Sample Interval Error" block:failedBlock];
             return;
         }
-        if (![self readLowPowerLoRaSampleTimes]) {
-            [self operationFailedBlockWithMsg:@"Read LoRa Sample Times Error" block:failedBlock];
-            return;
-        }
-        if (![self readLowPowerGPSVoltageThreshold]) {
-            [self operationFailedBlockWithMsg:@"Read GPS Voltage Threshold Error" block:failedBlock];
-            return;
-        }
-        if (![self readLowPowerGPSMinSampleInterval]) {
-            [self operationFailedBlockWithMsg:@"Read GPS Sample Interval Error" block:failedBlock];
-            return;
-        }
-        if (![self readLowPowerGPSSampleTimes]) {
-            [self operationFailedBlockWithMsg:@"Read GPS Sample Times Error" block:failedBlock];
+        if (![self readNonChargeSampleTimes]) {
+            [self operationFailedBlockWithMsg:@"Read Non-Charge Sample Times Error" block:failedBlock];
             return;
         }
         
@@ -71,29 +59,16 @@
             return;
         }
         
-        if (![self configLowPowerLoRaVoltageThreshold]) {
-            [self operationFailedBlockWithMsg:@"Config LoRa Voltage Threshold Error" block:failedBlock];
+        if (![self configNonChargeVoltageThreshold]) {
+            [self operationFailedBlockWithMsg:@"Config Non-Charge Voltage Threshold Error" block:failedBlock];
             return;
         }
-        if (![self configLowPowerLoRaMinSampleInterval]) {
-            [self operationFailedBlockWithMsg:@"Config LoRa Sample Interval Error" block:failedBlock];
+        if (![self configNonChargeSampleInterval]) {
+            [self operationFailedBlockWithMsg:@"Config Non-Charge Sample Interval Error" block:failedBlock];
             return;
         }
-        if (![self configLowPowerLoRaSampleTimes]) {
-            [self operationFailedBlockWithMsg:@"Config LoRa Sample Times Error" block:failedBlock];
-            return;
-        }
-        
-        if (![self configLowPowerGPSVoltageThreshold]) {
-            [self operationFailedBlockWithMsg:@"Config GPS Voltage Threshold Error" block:failedBlock];
-            return;
-        }
-        if (![self configLowPowerGPSMinSampleInterval]) {
-            [self operationFailedBlockWithMsg:@"Config GPS Sample Interval Error" block:failedBlock];
-            return;
-        }
-        if (![self configLowPowerGPSSampleTimes]) {
-            [self operationFailedBlockWithMsg:@"Config GPS Sample Times Error" block:failedBlock];
+        if (![self configNonChargeSampleTimes]) {
+            [self operationFailedBlockWithMsg:@"Config Non-Charge Sample Times Error" block:failedBlock];
             return;
         }
         
@@ -106,23 +81,13 @@
 }
 
 - (BOOL)validParams {
-    if (self.voltageThreshold1 < 0 || self.voltageThreshold1 > 20) {
+    if (self.voltageThreshold < 0 || self.voltageThreshold > 20) {
         return NO;
     }
-    if (!ValidStr(self.sampleInterval1) || [self.sampleInterval1 integerValue] < 1 || [self.sampleInterval1 integerValue] > 1440) {
+    if (!ValidStr(self.sampleInterval) || [self.sampleInterval integerValue] < 1 || [self.sampleInterval integerValue] > 1440) {
         return NO;
     }
-    if (!ValidStr(self.sampleTimes1) || [self.sampleTimes1 integerValue] < 1 || [self.sampleTimes1 integerValue] > 100) {
-        return NO;
-    }
-    
-    if (self.voltageThreshold2 < 0 || self.voltageThreshold2 > 20) {
-        return NO;
-    }
-    if (!ValidStr(self.sampleInterval2) || [self.sampleInterval2 integerValue] < 1 || [self.sampleInterval2 integerValue] > 1440) {
-        return NO;
-    }
-    if (!ValidStr(self.sampleTimes2) || [self.sampleTimes2 integerValue] < 1 || [self.sampleTimes2 integerValue] > 100) {
+    if (!ValidStr(self.sampleTimes) || [self.sampleTimes integerValue] < 1 || [self.sampleTimes integerValue] > 100) {
         return NO;
     }
     
@@ -150,8 +115,6 @@
         NSString *binary = [self binaryByhex:returnData[@"result"][@"status"]];
         self.flash = [binary substringWithRange:NSMakeRange(7, 1)];
         self.thData = [binary substringWithRange:NSMakeRange(6, 1)];
-        self.axis = [binary substringWithRange:NSMakeRange(5, 1)];
-        self.gps = [binary substringWithRange:NSMakeRange(4, 1)];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -160,11 +123,11 @@
     return success;
 }
 
-- (BOOL)readLowPowerLoRaVoltageThreshold {
+- (BOOL)readNonChargeVoltageThreshold {
     __block BOOL success = NO;
     [MKAFInterface af_readLowPowerLoRaVoltageThresholdWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.voltageThreshold1 = [returnData[@"result"][@"threshold"] integerValue] - 44;
+        self.voltageThreshold = [returnData[@"result"][@"threshold"] integerValue] - 44;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -173,9 +136,9 @@
     return success;
 }
 
-- (BOOL)configLowPowerLoRaVoltageThreshold {
+- (BOOL)configNonChargeVoltageThreshold {
     __block BOOL success = NO;
-    [MKAFInterface af_configLowPowerLoRaVoltageThreshold:(self.voltageThreshold1 + 44) sucBlock:^{
+    [MKAFInterface af_configLowPowerLoRaVoltageThreshold:(self.voltageThreshold + 44) sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -185,11 +148,11 @@
     return success;
 }
 
-- (BOOL)readLowPowerLoRaMinSampleInterval {
+- (BOOL)readNonChargeSampleInterval {
     __block BOOL success = NO;
     [MKAFInterface af_readLowPowerLoRaMinSampleIntervalWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.sampleInterval1 = returnData[@"result"][@"interval"];
+        self.sampleInterval = returnData[@"result"][@"interval"];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -198,9 +161,9 @@
     return success;
 }
 
-- (BOOL)configLowPowerLoRaMinSampleInterval {
+- (BOOL)configNonChargeSampleInterval {
     __block BOOL success = NO;
-    [MKAFInterface af_configLowPowerLoRaMinSampleInterval:[self.sampleInterval1 integerValue] sucBlock:^{
+    [MKAFInterface af_configLowPowerLoRaMinSampleInterval:[self.sampleInterval integerValue] sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -210,11 +173,11 @@
     return success;
 }
 
-- (BOOL)readLowPowerLoRaSampleTimes {
+- (BOOL)readNonChargeSampleTimes {
     __block BOOL success = NO;
     [MKAFInterface af_readLowPowerLoRaSampleTimesWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.sampleTimes1 = returnData[@"result"][@"times"];
+        self.sampleTimes = returnData[@"result"][@"times"];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -223,84 +186,9 @@
     return success;
 }
 
-- (BOOL)configLowPowerLoRaSampleTimes {
+- (BOOL)configNonChargeSampleTimes {
     __block BOOL success = NO;
-    [MKAFInterface af_configLowPowerLoRaSampleTimes:[self.sampleTimes1 integerValue] sucBlock:^{
-        success = YES;
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)readLowPowerGPSVoltageThreshold {
-    __block BOOL success = NO;
-    [MKAFInterface af_readLowPowerGPSVoltageThresholdWithSucBlock:^(id  _Nonnull returnData) {
-        success = YES;
-        self.voltageThreshold2 = [returnData[@"result"][@"threshold"] integerValue] - 44;
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)configLowPowerGPSVoltageThreshold {
-    __block BOOL success = NO;
-    [MKAFInterface af_configLowPowerGPSVoltageThreshold:(self.voltageThreshold2 + 44) sucBlock:^{
-        success = YES;
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)readLowPowerGPSMinSampleInterval {
-    __block BOOL success = NO;
-    [MKAFInterface af_readLowPowerGPSMinSampleIntervalWithSucBlock:^(id  _Nonnull returnData) {
-        success = YES;
-        self.sampleInterval2 = returnData[@"result"][@"interval"];
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)configLowPowerGPSMinSampleInterval {
-    __block BOOL success = NO;
-    [MKAFInterface af_configLowPowerGPSMinSampleInterval:[self.sampleInterval2 integerValue] sucBlock:^{
-        success = YES;
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)readLowPowerGPSSampleTimes {
-    __block BOOL success = NO;
-    [MKAFInterface af_readLowPowerGPSSampleTimesWithSucBlock:^(id  _Nonnull returnData) {
-        success = YES;
-        self.sampleTimes2 = returnData[@"result"][@"times"];
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (BOOL)configLowPowerGPSSampleTimes {
-    __block BOOL success = NO;
-    [MKAFInterface af_configLowPowerGPSSampleTimes:[self.sampleTimes2 integerValue] sucBlock:^{
+    [MKAFInterface af_configLowPowerLoRaSampleTimes:[self.sampleTimes integerValue] sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
