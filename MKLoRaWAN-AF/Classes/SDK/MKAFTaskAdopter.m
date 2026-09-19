@@ -71,6 +71,9 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
 
 #pragma mark - 数据解析
 + (NSDictionary *)parseCustomData:(NSData *)readData {
+    if (!MKValidData(readData) || readData.length < 2) {
+        return @{};
+    }
     NSString *readString = [MKBLEBaseSDKAdopter hexStringFromData:readData];
     NSString *headerString = [readString substringWithRange:NSMakeRange(0, 2)];
     if ([headerString isEqualToString:@"ee"]) {
