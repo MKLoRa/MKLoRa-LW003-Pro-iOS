@@ -25,6 +25,8 @@
 
 @property (nonatomic, copy)NSString *deviceType;
 
+@property (nonatomic, assign)BOOL isV103Later;
+
 @end
 
 @implementation MKAFConnectModel
@@ -65,6 +67,10 @@
         }
         if (![self configDate]) {
             [self operationFailedMsg:@"Config Date Error" completeBlock:failedBlock];
+            return;
+        }
+        if (![self readFirmware]) {
+            [self operationFailedMsg:@"Read Firmware Error" completeBlock:failedBlock];
             return;
         }
         self.deviceType = deviceType;
@@ -126,6 +132,20 @@
     return success;
 }
 
+- (BOOL)readFirmware {
+    __block BOOL success = NO;
+    [MKAFInterface af_readFirmwareWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        NSString *firmware = returnData[@"result"][@"firmware"];
+        self.isV103Later = [self isFirmwareVersion:firmware newerThan:@"1.0.3"];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
 #pragma mark - private method
 - (void)operationFailedMsg:(NSString *)msg completeBlock:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{
@@ -137,6 +157,26 @@
             block(error);
         }
     });
+}
+
+- (BOOL)isFirmwareVersion:(NSString *)firmware newerThan:(NSString *)targetVersion {
+    // 1. 去掉前缀 "V" 和空格，只保留数字和点
+    NSString *versionStr = [firmware stringByReplacingOccurrencesOfString:@"V" withString:@""];
+    versionStr = [versionStr stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+    
+    NSArray<NSString *> *currentParts = [versionStr componentsSeparatedByString:@"."];
+    NSArray<NSString *> *targetParts  = [targetVersion componentsSeparatedByString:@"."];
+    
+    NSUInteger maxCount = MAX(currentParts.count, targetParts.count);
+    
+    for (NSUInteger i = 0; i < maxCount; i++) {
+        NSInteger current = (i < currentParts.count) ? [currentParts[i] integerValue] : 0;
+        NSInteger target  = (i < targetParts.count)  ? [targetParts[i]  integerValue] : 0;
+        
+        if (current > target) return YES;
+        if (current < target) return NO;
+    }
+    return NO; // 相等，不算“之后”
 }
 
 #pragma mark - getter

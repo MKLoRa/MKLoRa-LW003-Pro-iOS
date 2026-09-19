@@ -18,6 +18,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// 设备连接的时候是否需要密码
 @property (nonatomic, assign, readonly)BOOL hasPassword;
 
+/// 固件V1.0.3之后新增了部分功能
+@property (nonatomic, assign, readonly)BOOL isV103Later;
+
 /// 设备类型 @"00":LW003-B PRO-A    @"10":LW003-B PRO-B @"20":LW003-B PRO-C
 @property (nonatomic, copy, readonly)NSString *deviceType;
 
