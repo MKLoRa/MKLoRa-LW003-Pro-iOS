@@ -10,7 +10,7 @@ PODS:
   - libxlsxwriter (1.1.9)
   - Masonry (1.1.0)
   - MJRefresh (3.7.9)
-  - MKBaseBleModule (1.1.4)
+  - MKBaseBleModule (1.1.5)
   - MKBaseModuleLibrary (2.2.8):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Base (= 2.2.8)
@@ -670,27 +670,27 @@ PODS:
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKLoRaWAN-AF (0.1.0):
-    - MKLoRaWAN-AF/ConnectModule (= 0.1.0)
-    - MKLoRaWAN-AF/CTMediator (= 0.1.0)
-    - MKLoRaWAN-AF/DatabaseManager (= 0.1.0)
-    - MKLoRaWAN-AF/Expand (= 0.1.0)
-    - MKLoRaWAN-AF/Functions (= 0.1.0)
-    - MKLoRaWAN-AF/SDK (= 0.1.0)
-    - MKLoRaWAN-AF/Target (= 0.1.0)
-  - MKLoRaWAN-AF/ConnectModule (0.1.0):
+  - MKLoRaWAN-AF (0.1.1):
+    - MKLoRaWAN-AF/ConnectModule (= 0.1.1)
+    - MKLoRaWAN-AF/CTMediator (= 0.1.1)
+    - MKLoRaWAN-AF/DatabaseManager (= 0.1.1)
+    - MKLoRaWAN-AF/Expand (= 0.1.1)
+    - MKLoRaWAN-AF/Functions (= 0.1.1)
+    - MKLoRaWAN-AF/SDK (= 0.1.1)
+    - MKLoRaWAN-AF/Target (= 0.1.1)
+  - MKLoRaWAN-AF/ConnectModule (0.1.1):
     - MKBaseModuleLibrary
     - MKLoRaWAN-AF/SDK
-  - MKLoRaWAN-AF/CTMediator (0.1.0):
+  - MKLoRaWAN-AF/CTMediator (0.1.1):
     - CTMediator
     - MKBaseModuleLibrary
-  - MKLoRaWAN-AF/DatabaseManager (0.1.0):
+  - MKLoRaWAN-AF/DatabaseManager (0.1.1):
     - FMDB
     - MKBaseModuleLibrary
-  - MKLoRaWAN-AF/Expand (0.1.0):
+  - MKLoRaWAN-AF/Expand (0.1.1):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-  - MKLoRaWAN-AF/Functions (0.1.0):
+  - MKLoRaWAN-AF/Functions (0.1.1):
     - HHTransition
     - MKBaseModuleLibrary
     - MKCustomUIModule
@@ -702,9 +702,9 @@ PODS:
     - MKLoRaWAN-AF/SDK
     - MLInputDodger
     - NordicDFU (= 4.16.0)
-  - MKLoRaWAN-AF/SDK (0.1.0):
+  - MKLoRaWAN-AF/SDK (0.1.1):
     - MKBaseBleModule
-  - MKLoRaWAN-AF/Target (0.1.0):
+  - MKLoRaWAN-AF/Target (0.1.1):
     - MKLoRaWAN-AF/Functions
   - MLInputDodger (1.5.2)
   - NordicDFU (4.16.0):
@@ -747,11 +747,11 @@ SPEC CHECKSUMS:
   libxlsxwriter: b013eaa467bbf24336b71b6cac15a6fbaf4e613b
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
-  MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
+  MKBaseBleModule: 68d556f6256df48d3764bc67f8c68193d9f88cca
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
   MKFilterPagesModule: ae233db0335512b5bd95aeed8fae1a1469d55347
-  MKLoRaWAN-AF: 251597f853f27629877d8fd8077543f14ed2a9d1
+  MKLoRaWAN-AF: 7e01a46e80aaf5b236b6276dcb63ae614afedd0d
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
