@@ -1,0 +1,1 @@
+../Functions/BleGatewaySettingsPage/Model/MKAFBleGatewaySettingsModel.h

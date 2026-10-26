@@ -1,0 +1,1 @@
+../Functions/BatteryConsumptionPage/View/MKAFBatteryInfoCell.h

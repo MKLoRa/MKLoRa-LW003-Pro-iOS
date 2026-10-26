@@ -1,0 +1,1 @@
+../Functions/GpsFixSettingsPage/Model/MKAFGpsFixSettingsModel.h

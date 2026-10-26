@@ -1,0 +1,1 @@
+../Functions/DeviceSettingsPage/Model/MKAFDeviceSettingModel.h
