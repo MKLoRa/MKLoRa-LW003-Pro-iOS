@@ -1,1 +1,0 @@
-../CTMediator/MKLoRaWANAFModuleKey.h
