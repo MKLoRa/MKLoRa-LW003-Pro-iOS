@@ -1,1 +1,0 @@
-../Functions/IndicatorSettingPage/Model/MKAFIndicatorSettingModel.h

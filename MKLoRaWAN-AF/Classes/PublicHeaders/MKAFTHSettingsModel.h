@@ -1,1 +1,0 @@
-../Functions/THSettingsPage/Model/MKAFTHSettingsModel.h
