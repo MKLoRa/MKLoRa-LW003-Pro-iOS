@@ -111,7 +111,7 @@
 
 - (BOOL)configScanTimePoint:(NSArray <MKAFScanTimePointModel *>*)pointList {
     __block BOOL success = NO;
-    [MKAFInterface af_configTimingScanImmediatelyReportTimePoint:pointList sucBlock:^{
+    [MKAFInterface af_configTimingScanImmediatelyReportTimePoint:(NSArray <mk_af_scanTimePointProtocol> *)pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

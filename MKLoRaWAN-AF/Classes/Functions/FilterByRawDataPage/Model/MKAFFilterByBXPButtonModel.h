@@ -12,7 +12,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFFilterByBXPButtonModel : NSObject
+@interface MKAFFilterByBXPButtonModel : NSObject <MKFilterByBXPButtonProtocol>
 
 @property (nonatomic, copy)NSString *pageTitle;
 

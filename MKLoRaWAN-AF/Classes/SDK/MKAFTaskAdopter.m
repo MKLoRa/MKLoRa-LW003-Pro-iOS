@@ -702,7 +702,10 @@ NSString *const mk_af_contentKey = @"mk_af_contentKey";
         BOOL bxp_pir = ([[content substringWithRange:NSMakeRange(20, 2)] isEqualToString:@"01"]);
         BOOL bxp_tof = ([[content substringWithRange:NSMakeRange(22, 2)] isEqualToString:@"01"]);
         BOOL bxp_beacon = ([[content substringWithRange:NSMakeRange(24, 2)] isEqualToString:@"01"]);
-        BOOL nano_beacon = ([[content substringWithRange:NSMakeRange(26, 2)] isEqualToString:@"01"]);
+        BOOL nano_beacon = NO;
+        if (content.length > 26) {
+            nano_beacon = ([[content substringWithRange:NSMakeRange(26, 2)] isEqualToString:@"01"]);
+        }
         
         resultDic = @{
             @"other":@(other),

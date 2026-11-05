@@ -593,7 +593,7 @@
     if (![protocol conformsToProtocol:@protocol(mk_af_baseContentProtocol)]) {
         return @"";
     }
-    NSString *string = [NSString stringWithFormat:@"%@%@%@%@%@%@%",@"000",(protocol.response ? @"1" : @"0"),(protocol.advertising ? @"1" : @"0"),(protocol.timestamp ? @"1" : @"0"),(protocol.rssi ? @"1" : @"0"),(protocol.macAddress ? @"1" : @"0")];
+    NSString *string = [NSString stringWithFormat:@"%@%@%@%@%@%@",@"000",(protocol.response ? @"1" : @"0"),(protocol.advertising ? @"1" : @"0"),(protocol.timestamp ? @"1" : @"0"),(protocol.rssi ? @"1" : @"0"),(protocol.macAddress ? @"1" : @"0")];
     return [MKBLEBaseSDKAdopter getHexByBinary:string];
 }
 

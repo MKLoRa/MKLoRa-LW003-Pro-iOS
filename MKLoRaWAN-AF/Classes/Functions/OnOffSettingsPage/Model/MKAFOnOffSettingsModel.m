@@ -46,6 +46,29 @@
 }
 
 #pragma mark - interfae
+
+- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
+    dispatch_async(self.readQueue, ^{
+        if (![self configOffByButton]) {
+            [self operationFailedBlockWithMsg:@"Config OFF By Button Error" block:failedBlock];
+            return;
+        }
+        if (![self configShutDownPayload]) {
+            [self operationFailedBlockWithMsg:@"Config Shut-Down Payload Error" block:failedBlock];
+            return;
+        }
+        if (![self configAutoPowerOn]) {
+            [self operationFailedBlockWithMsg:@"Config Auto Power-on Error" block:failedBlock];
+            return;
+        }
+        moko_dispatch_main_safe(^{
+            if (sucBlock) {
+                sucBlock();
+            }
+        });
+    });
+}
+
 - (BOOL)readOFFByButton {
     __block BOOL success = NO;
     [MKAFInterface af_readTurnOffDeviceByButtonStatusWithSucBlock:^(id  _Nonnull returnData) {

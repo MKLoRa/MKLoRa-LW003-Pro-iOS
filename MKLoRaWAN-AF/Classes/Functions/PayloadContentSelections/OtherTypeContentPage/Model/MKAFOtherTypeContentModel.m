@@ -140,7 +140,7 @@
 
 - (BOOL)configOtherBlockOptions:(NSArray <MKAFOtherBlockOptionModel *>*)optionsList {
     __block BOOL success = NO;
-    [MKAFInterface af_configOtherBlockOptions:optionsList sucBlock:^{
+    [MKAFInterface af_configOtherBlockOptions:(NSArray <mk_af_otherTypeBlockDataProtocol> *)optionsList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

@@ -28,6 +28,7 @@
 
 @interface MKAFSelftestControllerV103 ()<UITableViewDelegate,
 UITableViewDataSource,
+MKTextFieldCellDelegate,
 MKAFSelftestVoltageThresholdCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;

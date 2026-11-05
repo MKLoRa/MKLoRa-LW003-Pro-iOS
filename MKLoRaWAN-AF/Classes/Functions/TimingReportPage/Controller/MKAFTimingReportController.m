@@ -401,7 +401,7 @@ MKAFReportTimePointCellDelegate>
         }
         self.cmdCount ++;
         long long recordTime = [[NSDate date] timeIntervalSince1970];
-        [MKAFInterface af_configDeviceTime:recordTime sucBlock:nil failedBlock:nil];
+        [MKAFInterface af_configDeviceTime:recordTime sucBlock:^{} failedBlock:^(NSError * _Nonnull error){}];
     });
     dispatch_resume(self.connectTimer);
 }

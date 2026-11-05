@@ -449,7 +449,7 @@ mk_af_storageDataDelegate>
     dispatch_source_set_event_handler(self.dataTimer, ^{
         @strongify(self);
         moko_dispatch_main_safe(^{
-            [MKAFInterface af_readIndicatorSettingsWithSucBlock:nil failedBlock:nil];
+            [MKAFInterface af_readIndicatorSettingsWithSucBlock:^(id _Nonnull returnData){} failedBlock:^(NSError * _Nonnull error){}];
         });
     });
     dispatch_resume(self.dataTimer);

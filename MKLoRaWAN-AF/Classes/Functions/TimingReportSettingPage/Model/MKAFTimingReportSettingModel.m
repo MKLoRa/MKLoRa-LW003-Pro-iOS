@@ -82,7 +82,7 @@
 
 - (BOOL)configTimingReportSettings:(NSArray <MKAFTimingReportSettingTimePointModel *>*)pointList {
     __block BOOL success = NO;
-    [MKAFInterface af_configTimingModeReportingTimePoint:pointList sucBlock:^{
+    [MKAFInterface af_configTimingModeReportingTimePoint:(NSArray <mk_af_timingModeReportingTimePointProtocol> *)pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

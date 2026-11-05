@@ -6,7 +6,7 @@
 //  Copyright © 2022 aadyx2007@163.com. All rights reserved.
 //
 
-#import "Target_LoRaWANaf_Module.h"
+#import "Target_LoRaWANAF_Module.h"
 
 #import "MKAFScanController.h"
 //
