@@ -8,9 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKAFFilterByRawDataProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFFilterByRawDataModel : NSObject
+@interface MKAFFilterByRawDataModel : NSObject<MKAFFilterByRawDataProtocol>
+
+@property (nonatomic, copy)NSString *pageTitle;
 
 @property (nonatomic, assign)BOOL iBeacon;
 

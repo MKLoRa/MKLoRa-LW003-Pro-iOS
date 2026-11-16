@@ -8,9 +8,36 @@
 
 #import "MKAFFilterByRawDataModel.h"
 
+#import <UIKit/UIKit.h>
+
 #import "MKMacroDefines.h"
 
+#import "MKFilterByBeaconController.h"
+#import "MKFilterByUIDController.h"
+#import "MKFilterByURLController.h"
+#import "MKFilterByTLMController.h"
+#import "MKFilterByBXPButtonController.h"
+#import "MKFilterByBXPTagController.h"
+#import "MKFilterByPirController.h"
+#import "MKFilterByTofController.h"
+#import "MKFilterByNanoController.h"
+#import "MKFilterByOtherController.h"
+
 #import "MKAFInterface.h"
+#import "MKAFInterface+MKAFConfig.h"
+
+#import "MKAFConnectModel.h"
+
+#import "MKAFFilterByBeaconModel.h"
+#import "MKAFFilterByUIDModel.h"
+#import "MKAFFilterByURLModel.h"
+#import "MKAFFilterByTLMModel.h"
+#import "MKAFFilterByBXPButtonModel.h"
+#import "MKAFFilterByBXPTagModel.h"
+#import "MKAFFilterByPirModel.h"
+#import "MKAFFilterByTofModel.h"
+#import "MKAFFilterByNanoBeaconModel.h"
+#import "MKAFFilterByOtherModel.h"
 
 @interface MKAFFilterByRawDataModel ()
 
@@ -21,6 +48,157 @@
 @end
 
 @implementation MKAFFilterByRawDataModel
+
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        _pageTitle = @"Filter by Raw Data";
+    }
+    return self;
+}
+
+#pragma mark - MKAFFilterByRawDataProtocol
+
+- (NSArray<NSNumber *> *)supportedRawDataTypesForSection2 {
+    if ([MKAFConnectModel shared].isV103Later) {
+        return @[@(mk_filterByRawDataType_BXPButton),
+                 @(mk_filterByRawDataType_BXPTag),
+                 @(mk_filterByRawDataType_TOF),
+                 @(mk_filterByRawDataType_PIR),
+                 @(mk_filterByRawDataType_NanoBeacon),
+                 @(mk_filterByRawDataType_Other)];
+    }
+    return @[@(mk_filterByRawDataType_BXPButton),
+             @(mk_filterByRawDataType_BXPTag),
+             @(mk_filterByRawDataType_PIR),
+             @(mk_filterByRawDataType_TOF),
+             @(mk_filterByRawDataType_Other)];
+}
+
+- (void)pushFilterControllerForRawType:(mk_filterByRawDataType)rawType
+                         navController:(UINavigationController *)navController {
+    switch (rawType) {
+        case mk_filterByRawDataType_iBeacon: {
+            MKFilterByBeaconController *vc = [[MKFilterByBeaconController alloc] init];
+            MKAFFilterByBeaconModel *model = [[MKAFFilterByBeaconModel alloc] init];
+            model.pageType = mk_filterByBeaconPageType_beacon;
+            model.pageTitle = @"iBeacon Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_EddystoneUID: {
+            MKFilterByUIDController *vc = [[MKFilterByUIDController alloc] init];
+            MKAFFilterByUIDModel *model = [[MKAFFilterByUIDModel alloc] init];
+            model.pageTitle = @"Eddystone-UID Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_EddystoneURL: {
+            MKFilterByURLController *vc = [[MKFilterByURLController alloc] init];
+            MKAFFilterByURLModel *model = [[MKAFFilterByURLModel alloc] init];
+            model.pageTitle = @"Eddystone-URL Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_EddystoneTLM: {
+            MKFilterByTLMController *vc = [[MKFilterByTLMController alloc] init];
+            MKAFFilterByTLMModel *model = [[MKAFFilterByTLMModel alloc] init];
+            model.pageTitle = @"Eddystone-TLM Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_BXPBeacon: {
+            MKFilterByBeaconController *vc = [[MKFilterByBeaconController alloc] init];
+            MKAFFilterByBeaconModel *model = [[MKAFFilterByBeaconModel alloc] init];
+            model.pageType = mk_filterByBeaconPageType_bxpBeacon;
+            model.pageTitle = @"BXP-iBeacon Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_BXPButton: {
+            MKFilterByBXPButtonController *vc = [[MKFilterByBXPButtonController alloc] init];
+            MKAFFilterByBXPButtonModel *model = [[MKAFFilterByBXPButtonModel alloc] init];
+            model.pageTitle = @"BXP-Button Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_BXPTag: {
+            MKFilterByBXPTagController *vc = [[MKFilterByBXPTagController alloc] init];
+            MKAFFilterByBXPTagModel *model = [[MKAFFilterByBXPTagModel alloc] init];
+            model.pageTitle = @"BXP-T&S";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_PIR: {
+            MKFilterByPirController *vc = [[MKFilterByPirController alloc] init];
+            MKAFFilterByPirModel *model = [[MKAFFilterByPirModel alloc] init];
+            model.pageTitle = @"MK-PIR Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_TOF: {
+            MKFilterByTofController *vc = [[MKFilterByTofController alloc] init];
+            MKAFFilterByTofModel *model = [[MKAFFilterByTofModel alloc] init];
+            model.pageTitle = @"MK-TOF Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_NanoBeacon: {
+            MKFilterByNanoController *vc = [[MKFilterByNanoController alloc] init];
+            MKAFFilterByNanoBeaconModel *model = [[MKAFFilterByNanoBeaconModel alloc] init];
+            model.pageTitle = @"NanoBeacon Info Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        case mk_filterByRawDataType_Other: {
+            MKFilterByOtherController *vc = [[MKFilterByOtherController alloc] init];
+            MKAFFilterByOtherModel *model = [[MKAFFilterByOtherModel alloc] init];
+            model.pageTitle = @"Other Type Filter";
+            vc.protocol = model;
+            [navController pushViewController:vc animated:YES];
+            return;
+        }
+        default:
+            break;
+    }
+}
+
+- (void)configBXPDeviceInfoStatus:(BOOL)isOn
+                         sucBlock:(void (^)(void))sucBlock
+                      failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKAFInterface af_configFilterByBXPDeviceInfoStatus:isOn sucBlock:^{
+        self.bxpDeviceInfo = isOn;
+        if (sucBlock) sucBlock();
+    } failedBlock:failedBlock];
+}
+
+- (void)configBXPAccStatus:(BOOL)isOn
+                  sucBlock:(void (^)(void))sucBlock
+               failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKAFInterface af_configBXPAccFilterStatus:isOn sucBlock:^{
+        self.bxpAcc = isOn;
+        if (sucBlock) sucBlock();
+    } failedBlock:failedBlock];
+}
+
+- (void)configBXPTHStatus:(BOOL)isOn
+                 sucBlock:(void (^)(void))sucBlock
+              failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKAFInterface af_configBXPTHFilterStatus:isOn sucBlock:^{
+        self.bxpTH = isOn;
+        if (sucBlock) sucBlock();
+    } failedBlock:failedBlock];
+}
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{

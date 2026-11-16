@@ -15,7 +15,7 @@ let package = Package(
         .package(url: "https://github.com/ccgus/fmdb.git", from: "2.7.0"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKBaseBleModule.git", from: "1.1.6"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
-        .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.12"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.19"),
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
     ],
     targets: [
@@ -73,6 +73,7 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/DeviceSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/FilterByRawDataPage/Controller"),
                 .headerSearchPath("Classes/Functions/FilterByRawDataPage/Model"),
+                .headerSearchPath("Classes/Functions/FilterByRawDataPage/Protocol"),
                 .headerSearchPath("Classes/Functions/FilterSettingPage/Controller"),
                 .headerSearchPath("Classes/Functions/FilterSettingPage/Model"),
                 .headerSearchPath("Classes/Functions/FilterSettingPage/View"),
