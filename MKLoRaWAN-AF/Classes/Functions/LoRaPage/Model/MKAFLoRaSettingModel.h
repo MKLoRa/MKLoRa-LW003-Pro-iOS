@@ -8,9 +8,24 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaFullSettingPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFLoRaSettingModel : NSObject
+@interface MKAFLoRaSettingConfigModel : NSObject
+
+@property (nonatomic, assign)BOOL supportClassType;
+@property (nonatomic, assign)BOOL supportMessageType;
+@property (nonatomic, assign)BOOL supportServerPlatform;
+@property (nonatomic, assign)BOOL supportMaxRetransmissionTimes;
+@property (nonatomic, assign)BOOL supportADRACK;
+@property (nonatomic, assign)BOOL supportTransmissions;
+
+@end
+
+@interface MKAFLoRaSettingModel : NSObject <MKLoRaFullSettingPageProtocol>
+
+@property (nonatomic, strong, readonly)MKAFLoRaSettingConfigModel *configModel;
 
 //1:ABP,2:OTAA
 @property (nonatomic, assign)NSInteger modem;
@@ -50,6 +65,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 0:Class A，1:Class C
 @property (nonatomic, assign)NSInteger classType;
+
+/// 0:非确认帧，1:确认帧，当前设备不显示该配置
+@property (nonatomic, assign)NSInteger messageType;
 
 /// 底部是否需要高级选项
 @property (nonatomic, assign)BOOL needAdvanceSetting;
@@ -95,6 +113,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// 用户主动选择了region，底部高级设置需要按照需求设置为默认值
 - (void)configAdvanceSettingDefaultParams;
 
+- (NSInteger)currentRegion;
+
+- (NSArray <NSString *>*)RegionList;
 - (NSArray <NSString *>*)CHLValueList;
 - (NSArray <NSString *>*)CHHValueList;
 - (NSArray <NSString *>*)DRValueList;

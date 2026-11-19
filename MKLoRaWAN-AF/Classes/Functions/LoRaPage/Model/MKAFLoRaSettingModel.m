@@ -13,11 +13,29 @@
 #import "MKAFInterface.h"
 #import "MKAFInterface+MKAFConfig.h"
 
+@implementation MKAFLoRaSettingConfigModel
+
+- (instancetype)init {
+    if (self = [super init]) {
+        _supportClassType = YES;
+        _supportMessageType = NO;
+        _supportServerPlatform = NO;
+        _supportMaxRetransmissionTimes = NO;
+        _supportADRACK = YES;
+        _supportTransmissions = NO;
+    }
+    return self;
+}
+
+@end
+
 @interface MKAFLoRaSettingModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
+
+@property (nonatomic, strong)MKAFLoRaSettingConfigModel *configModel;
 
 @end
 
@@ -228,6 +246,15 @@
 }
 
 #pragma mark - public method
+- (NSInteger)currentRegion {
+    NSInteger region = self.region;
+    return (region >= 2 ? region + 3 : region);
+}
+
+- (NSArray <NSString *>*)RegionList {
+    return @[@"AS923",@"AU915",@"EU868",@"KR920",@"IN865",@"US915",@"RU864",@"AS923-1",@"AS923-2",@"AS923-3",@"AS923-4"];
+}
+
 - (void)configAdvanceSettingDefaultParams {
     self.CHL = 0;
     if (self.region == 1 || self.region == 5) {
@@ -811,6 +838,50 @@
         _readQueue = dispatch_queue_create("loraParamsQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+- (MKAFLoRaSettingConfigModel *)configModel {
+    if (!_configModel) {
+        _configModel = [[MKAFLoRaSettingConfigModel alloc] init];
+    }
+    return _configModel;
+}
+
+#pragma mark - MKLoRaFullSettingPageProtocol
+- (BOOL)supportClassType {
+    return self.configModel.supportClassType;
+}
+
+- (BOOL)supportMessageType {
+    return self.configModel.supportMessageType;
+}
+
+- (BOOL)supportServerPlatform {
+    return self.configModel.supportServerPlatform;
+}
+
+- (BOOL)supportMaxRetransmissionTimes {
+    return self.configModel.supportMaxRetransmissionTimes;
+}
+
+- (BOOL)supportADRACK {
+    return self.configModel.supportADRACK;
+}
+
+- (BOOL)supportTransmissions {
+    return self.configModel.supportTransmissions;
+}
+
+- (NSString *)CHNoteMsg {
+    return @"*It is only used for US915,AU915";
+}
+
+- (NSString *)dutyCycleNoteMsg {
+    return @"*It is only used for EU868 and RU864. Off: The uplink report interval will not be limit by region freqency. On:The uplink report interval will be limit by region freqency.";
+}
+
+- (NSString *)DRForJoinNoteMsg {
+    return @"*It is only used for EU868,KR920, IN865, RU864.";
 }
 
 @end
