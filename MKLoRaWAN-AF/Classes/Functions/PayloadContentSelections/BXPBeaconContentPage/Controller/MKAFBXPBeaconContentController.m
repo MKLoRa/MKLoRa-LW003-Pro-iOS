@@ -309,7 +309,7 @@ mk_textSwitchCellDelegate>
 
 #pragma mark - UI
 - (void)loadSubViews {
-    self.defaultTitle = @"BXP-iBeaocn Content";
+    self.defaultTitle = @"BXP-iBeacon Content";
     [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AF", @"MKAFBXPBeaconContentController", @"af_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {

@@ -75,7 +75,7 @@ UITableViewDataSource>
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
-        //iBeaocn Content
+        //iBeacon Content
         MKAFBeaconContentController *vc = [[MKAFBeaconContentController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
@@ -99,7 +99,7 @@ UITableViewDataSource>
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 4) {
-        //BXP-iBeaocn Content
+        //BXP-iBeacon Content
         MKAFBXPBeaconContentController *vc = [[MKAFBXPBeaconContentController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
