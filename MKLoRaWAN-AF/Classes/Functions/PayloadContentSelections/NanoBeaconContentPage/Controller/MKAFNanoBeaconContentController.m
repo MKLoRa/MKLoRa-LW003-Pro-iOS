@@ -297,7 +297,7 @@ mk_textSwitchCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"NanoBeacon Content";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AF", @"MKAFNanoBeaconContentController", @"af_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-AF", @"MKAFNanoBeaconContentController", @"af_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
