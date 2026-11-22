@@ -6,11 +6,11 @@
 //  Copyright © 2026 lovexiaoxia. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
+#import "MKLoRaMotionModePageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFMotionReportSettingModel : NSObject
+@interface MKAFMotionReportSettingModel : NSObject <MKLoRaMotionModePageProtocol>
 
 @property (nonatomic, assign)BOOL fixOnStart;
 

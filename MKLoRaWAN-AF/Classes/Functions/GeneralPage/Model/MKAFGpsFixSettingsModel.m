@@ -15,7 +15,8 @@
 
 #import "MKAFPeriodicReportSettingModel.h"
 #import "MKAFTimingReportSettingModel.h"
-#import "MKAFMotionReportSettingController.h"
+#import "MKAFMotionReportSettingModel.h"
+#import "MKLoRaMotionModeController.h"
 
 #import "MKLoRaPeriodicReportSettingController.h"
 #import "MKLoRaTimingReportSettingController.h"
@@ -198,7 +199,8 @@
     MKLoRaTimingReportSettingController *timingVC = [[MKLoRaTimingReportSettingController alloc] init];
     timingVC.protocol = [[MKAFTimingReportSettingModel alloc] init];
 
-    MKAFMotionReportSettingController *motionVC = [[MKAFMotionReportSettingController alloc] init];
+    MKLoRaMotionModeController *motionVC = [[MKLoRaMotionModeController alloc] init];
+    motionVC.protocol = [[MKAFMotionReportSettingModel alloc] init];
 
     return @[periodicVC, timingVC, motionVC];
 }

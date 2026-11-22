@@ -478,6 +478,23 @@
     return success;
 }
 
+#pragma mark - MKLoRaMotionModePageProtocol
+- (NSString *)pageTitle {
+    return @"Motion Report Settings";
+}
+
+- (BOOL)hideStrategy {
+    return YES;
+}
+
+- (UIImage *)motionModePageSaveIcon {
+    return LOADICON(@"MKLoRaWAN-AF", @"MKAFMotionReportSettingModel", @"af_slotSaveIcon@2x.png");
+}
+
+- (UIFont *)motionModePageNavTitleFont {
+    return MKFont(15.f);
+}
+
 #pragma mark - private method
 - (void)operationFailedBlockWithMsg:(NSString *)msg block:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{
