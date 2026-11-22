@@ -166,6 +166,16 @@
     })
 }
 
+#pragma mark - MKLoRaAlarmPayloadSettingsPageProtocol
+
+- (UIImage *)alarmPayloadSettingsPageSaveIcon {
+    return LOADICON(@"MKLoRaWAN-AF", @"MKAFAlarmPayloadSettingsModel", @"af_slotSaveIcon@2x.png");
+}
+
+- (UIFont *)alarmPayloadSettingsPageNavTitleFont {
+    return MKFont(15.f);
+}
+
 #pragma mark - getter
 - (dispatch_semaphore_t)semaphore {
     if (!_semaphore) {

@@ -30,7 +30,8 @@
 #import "MKAFFilterSettingController.h"
 #import "MKLoRaPayloadContentController.h"
 #import "MKAFPayloadContentModel.h"
-#import "MKAFAlarmPayloadSettingsController.h"
+#import "MKLoRaAlarmPayloadSettingsController.h"
+#import "MKAFAlarmPayloadSettingsModel.h"
 
 @interface MKAFBleGatewayController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -143,7 +144,8 @@ MKTextButtonCellDelegate>
     }
     if (indexPath.section == 3 && indexPath.row == 0) {
         //Alarm Payload Settings
-        MKAFAlarmPayloadSettingsController *vc = [[MKAFAlarmPayloadSettingsController alloc] init];
+        MKLoRaAlarmPayloadSettingsController *vc = [[MKLoRaAlarmPayloadSettingsController alloc] init];
+        vc.protocol = [[MKAFAlarmPayloadSettingsModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
