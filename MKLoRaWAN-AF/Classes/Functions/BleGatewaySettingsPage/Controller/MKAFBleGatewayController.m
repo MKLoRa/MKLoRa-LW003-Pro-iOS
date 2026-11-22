@@ -28,7 +28,8 @@
 
 #import "MKAFScanReportModel.h"
 #import "MKAFFilterSettingController.h"
-#import "MKAFPayloadContentController.h"
+#import "MKLoRaPayloadContentController.h"
+#import "MKAFPayloadContentModel.h"
 #import "MKAFAlarmPayloadSettingsController.h"
 
 @interface MKAFBleGatewayController ()<UITableViewDelegate,
@@ -135,7 +136,8 @@ MKTextButtonCellDelegate>
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
         //Payload Content Selection
-        MKAFPayloadContentController *vc = [[MKAFPayloadContentController alloc] init];
+        MKLoRaPayloadContentController *vc = [[MKLoRaPayloadContentController alloc] init];
+        vc.protocol = [[MKAFPayloadContentModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
