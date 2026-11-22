@@ -29,7 +29,8 @@
 #import "MKAFBleSettingsController.h"
 #import "MKAFTHSettingsController.h"
 #import "MKAFOnOffSettingsController.h"
-#import "MKAFGpsFixSettingsController.h"
+#import "MKLoRaGpsFixSettingsController.h"
+#import "MKAFGpsFixSettingsModel.h"
 
 #import "MKLoRaAxisSettingController.h"
 
@@ -127,7 +128,8 @@ mk_textSwitchCellDelegate>
     NSInteger actualSection = [self actualSectionForDisplaySection:indexPath.section];
     if (actualSection == 0 && indexPath.row == 0) {
         //GPS Fix Function Settings
-        MKAFGpsFixSettingsController *vc = [[MKAFGpsFixSettingsController alloc] init];
+        MKLoRaGpsFixSettingsController *vc = [[MKLoRaGpsFixSettingsController alloc] init];
+        vc.protocol = [[MKAFGpsFixSettingsModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

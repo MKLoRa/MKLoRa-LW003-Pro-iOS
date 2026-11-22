@@ -13,6 +13,13 @@
 #import "MKAFInterface.h"
 #import "MKAFInterface+MKAFConfig.h"
 
+#import "MKAFPeriodicReportSettingModel.h"
+#import "MKAFTimingReportSettingModel.h"
+#import "MKAFMotionReportSettingController.h"
+
+#import "MKLoRaPeriodicReportSettingController.h"
+#import "MKLoRaTimingReportSettingController.h"
+
 @interface MKAFGpsFixSettingsModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -180,6 +187,28 @@
     }];
     dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
     return success;
+}
+
+#pragma mark - MKLoRaGpsFixSettingsPageProtocol
+
+- (NSArray <UIViewController *> *)gpsFixSettingsPageReportViewControllers {
+    MKLoRaPeriodicReportSettingController *periodicVC = [[MKLoRaPeriodicReportSettingController alloc] init];
+    periodicVC.protocol = [[MKAFPeriodicReportSettingModel alloc] init];
+
+    MKLoRaTimingReportSettingController *timingVC = [[MKLoRaTimingReportSettingController alloc] init];
+    timingVC.protocol = [[MKAFTimingReportSettingModel alloc] init];
+
+    MKAFMotionReportSettingController *motionVC = [[MKAFMotionReportSettingController alloc] init];
+
+    return @[periodicVC, timingVC, motionVC];
+}
+
+- (UIImage *)gpsFixSettingsPageSaveIcon {
+    return LOADICON(@"MKLoRaWAN-AF", @"MKAFGpsFixSettingsModel", @"af_slotSaveIcon@2x.png");
+}
+
+- (UIFont *)gpsFixSettingsPageNavTitleFont {
+    return MKFont(13.f);
 }
 
 #pragma mark - private method
