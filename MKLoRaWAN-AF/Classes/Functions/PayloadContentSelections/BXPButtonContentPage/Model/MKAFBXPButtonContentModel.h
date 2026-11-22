@@ -9,10 +9,11 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAFSDKNormalDefines.h"
+#import "MKLoRaBXPButtonContentPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFBXPButtonContentModel : NSObject<mk_af_bxpButtonContentProtocol>
+@interface MKAFBXPButtonContentModel : NSObject<mk_af_bxpButtonContentProtocol, MKLoRaBXPButtonContentPageProtocol>
 
 @property (nonatomic, assign)BOOL macAddress;
 

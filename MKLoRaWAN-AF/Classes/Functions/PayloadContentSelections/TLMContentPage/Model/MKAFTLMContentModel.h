@@ -9,10 +9,11 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAFSDKNormalDefines.h"
+#import "MKLoRaTLMContentPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFTLMContentModel : NSObject<mk_af_tlmContentProtocol>
+@interface MKAFTLMContentModel : NSObject<mk_af_tlmContentProtocol, MKLoRaTLMContentPageProtocol>
 
 @property (nonatomic, assign)BOOL macAddress;
 

@@ -9,10 +9,11 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAFSDKNormalDefines.h"
+#import "MKLoRaBXPInfoContentPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFBXPInfoContentModel : NSObject<mk_af_bxpDeviceInfoContentProtocol>
+@interface MKAFBXPInfoContentModel : NSObject<mk_af_bxpDeviceInfoContentProtocol, MKLoRaBXPInfoContentPageProtocol>
 
 @property (nonatomic, assign)BOOL macAddress;
 

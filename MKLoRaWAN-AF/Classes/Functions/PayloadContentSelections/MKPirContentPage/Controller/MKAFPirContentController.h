@@ -6,11 +6,11 @@
 //  Copyright © 2025 lovexiaoxia. All rights reserved.
 //
 
-#import "MKBaseViewController.h"
+#import "MKLoRaPirContentController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFPirContentController : MKBaseViewController
+@interface MKAFPirContentController : MKLoRaPirContentController
 
 @end
 

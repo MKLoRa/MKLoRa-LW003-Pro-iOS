@@ -40,6 +40,8 @@
 
 @interface MKAFOtherTypeContentModel ()
 
+@property (nonatomic, strong)NSMutableArray <MKAFOtherBlockOptionModel *>*optionModelList;
+
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
@@ -47,6 +49,10 @@
 @end
 
 @implementation MKAFOtherTypeContentModel
+
+- (BOOL)contentPageShowExtendedFields {
+    return YES;
+}
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -66,15 +72,31 @@
     });
 }
 
-- (void)configBlockOptionList:(NSArray <MKAFOtherBlockOptionModel *>*)list
+- (void)configBlockOptionList:(NSArray *)list
                      sucBlock:(void (^)(void))sucBlock
                   failedBlock:(void (^)(NSError *error))failedBlock {
+    NSMutableArray *optionList = [NSMutableArray array];
+    for (NSInteger i = 0; i < list.count; i ++) {
+        NSDictionary *item = list[i];
+        if (![item isKindOfClass:[NSDictionary class]]) {
+            continue;
+        }
+        MKAFOtherBlockOptionModel *model = [[MKAFOtherBlockOptionModel alloc] init];
+        model.dataType = SafeStr(item[@"dataType"]);
+        model.minIndex = [item[@"minIndex"] integerValue];
+        model.maxIndex = [item[@"maxIndex"] integerValue];
+        if (![model validParams]) {
+            [self operationFailedBlockWithMsg:[NSString stringWithFormat:@"Data block %@ Params Error",@(i + 1)] block:failedBlock];
+            return;
+        }
+        [optionList addObject:model];
+    }
     dispatch_async(self.readQueue, ^{
         if (![self configOtherContent]) {
             [self operationFailedBlockWithMsg:@"Config Other Content Error" block:failedBlock];
             return;
         }
-        if (![self configOtherBlockOptions:list]) {
+        if (![self configOtherBlockOptions:optionList]) {
             [self operationFailedBlockWithMsg:@"Config Other Block Options Error" block:failedBlock];
             return;
         }
@@ -128,7 +150,7 @@
             model.dataType = ([dic[@"type"] isEqualToString:@"00"] ? @"" : dic[@"type"]);
             model.minIndex = [dic[@"start"] integerValue];
             model.maxIndex = [dic[@"end"] integerValue];
-            [self.blockList addObject:model];
+            [self.optionModelList addObject:model];
         }
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -175,11 +197,21 @@
     return _readQueue;
 }
 
-- (NSMutableArray<MKAFOtherBlockOptionModel *> *)blockList {
-    if (!_blockList) {
-        _blockList = [NSMutableArray array];
+- (NSMutableArray *)blockList {
+    NSMutableArray *list = [NSMutableArray array];
+    for (MKAFOtherBlockOptionModel *model in self.optionModelList) {
+        [list addObject:@{@"dataType":SafeStr(model.dataType),
+                          @"minIndex":@(model.minIndex),
+                          @"maxIndex":@(model.maxIndex)}];
     }
-    return _blockList;
+    return list;
+}
+
+- (NSMutableArray<MKAFOtherBlockOptionModel *> *)optionModelList {
+    if (!_optionModelList) {
+        _optionModelList = [NSMutableArray array];
+    }
+    return _optionModelList;
 }
 
 @end

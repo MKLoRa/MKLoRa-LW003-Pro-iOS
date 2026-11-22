@@ -6,11 +6,11 @@
 //  Copyright © 2022 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKBaseViewController.h"
+#import "MKLoRaBXPBeaconContentController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFBXPBeaconContentController : MKBaseViewController
+@interface MKAFBXPBeaconContentController : MKLoRaBXPBeaconContentController
 
 @end
 

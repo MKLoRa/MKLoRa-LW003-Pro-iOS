@@ -6,11 +6,11 @@
 //  Copyright © 2026 lovexiaoxia. All rights reserved.
 //
 
-#import "MKBaseViewController.h"
+#import "MKLoRaNanoBeaconContentController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFNanoBeaconContentController : MKBaseViewController
+@interface MKAFNanoBeaconContentController : MKLoRaNanoBeaconContentController
 
 @end
 

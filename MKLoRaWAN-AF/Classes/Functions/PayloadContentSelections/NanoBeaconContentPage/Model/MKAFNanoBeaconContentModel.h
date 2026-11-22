@@ -9,10 +9,11 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAFSDKNormalDefines.h"
+#import "MKLoRaNanoBeaconContentPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFNanoBeaconContentModel : NSObject<mk_af_nanoBeaconProtocol>
+@interface MKAFNanoBeaconContentModel : NSObject<mk_af_nanoBeaconProtocol, MKLoRaNanoBeaconContentPageProtocol>
 
 /// YES:Report.     NO:Not Reported.
 @property (nonatomic, assign)BOOL macAddress;

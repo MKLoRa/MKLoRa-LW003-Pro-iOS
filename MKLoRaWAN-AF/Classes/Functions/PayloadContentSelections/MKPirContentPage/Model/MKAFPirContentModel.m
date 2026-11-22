@@ -24,6 +24,10 @@
 
 @implementation MKAFPirContentModel
 
+- (BOOL)contentPageShowExtendedFields {
+    return YES;
+}
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readBXPPirContent]) {

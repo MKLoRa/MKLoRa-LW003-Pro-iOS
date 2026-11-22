@@ -6,11 +6,11 @@
 //  Copyright © 2025 lovexiaoxia. All rights reserved.
 //
 
-#import "MKBaseViewController.h"
+#import "MKLoRaTofContentController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFTofContentController : MKBaseViewController
+@interface MKAFTofContentController : MKLoRaTofContentController
 
 @end
 

@@ -9,10 +9,11 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAFSDKNormalDefines.h"
+#import "MKLoRaURLContentPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFURLContentModel : NSObject<mk_af_urlContentProtocol>
+@interface MKAFURLContentModel : NSObject<mk_af_urlContentProtocol, MKLoRaURLContentPageProtocol>
 
 @property (nonatomic, assign)BOOL macAddress;
 

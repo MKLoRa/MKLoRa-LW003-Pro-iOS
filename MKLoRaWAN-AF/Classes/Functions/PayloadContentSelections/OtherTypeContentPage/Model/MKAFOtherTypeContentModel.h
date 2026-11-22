@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAFSDKNormalDefines.h"
+#import "MKLoRaOtherTypeContentPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -27,7 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-@interface MKAFOtherTypeContentModel : NSObject<mk_af_baseContentProtocol>
+@interface MKAFOtherTypeContentModel : NSObject<mk_af_baseContentProtocol, MKLoRaOtherTypeContentPageProtocol>
 
 @property (nonatomic, assign)BOOL macAddress;
 
@@ -39,11 +40,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)BOOL response;
 
-@property (nonatomic, strong)NSMutableArray <MKAFOtherBlockOptionModel *>*blockList;
+@property (nonatomic, strong)NSMutableArray *blockList;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
-- (void)configBlockOptionList:(NSArray <MKAFOtherBlockOptionModel *>*)list
+- (void)configBlockOptionList:(NSArray *)list
                      sucBlock:(void (^)(void))sucBlock
                   failedBlock:(void (^)(NSError *error))failedBlock;
 

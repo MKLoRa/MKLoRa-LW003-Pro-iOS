@@ -9,10 +9,11 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAFSDKNormalDefines.h"
+#import "MKLoRaUIDContentPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFUIDContentModel : NSObject<mk_af_uidContentProtocol>
+@interface MKAFUIDContentModel : NSObject<mk_af_uidContentProtocol, MKLoRaUIDContentPageProtocol>
 
 @property (nonatomic, assign)BOOL macAddress;
 

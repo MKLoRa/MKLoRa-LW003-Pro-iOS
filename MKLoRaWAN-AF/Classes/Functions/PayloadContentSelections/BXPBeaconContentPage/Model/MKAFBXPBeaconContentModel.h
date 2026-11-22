@@ -9,10 +9,11 @@
 #import <Foundation/Foundation.h>
 
 #import "MKAFSDKNormalDefines.h"
+#import "MKLoRaBXPBeaconContentPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFBXPBeaconContentModel : NSObject<mk_af_bxpBeaconContentProtocol>
+@interface MKAFBXPBeaconContentModel : NSObject<mk_af_bxpBeaconContentProtocol, MKLoRaBXPBeaconContentPageProtocol>
 
 @property (nonatomic, assign)BOOL macAddress;
 

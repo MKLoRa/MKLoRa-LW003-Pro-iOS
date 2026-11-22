@@ -23,6 +23,10 @@
 
 @implementation MKAFBXPTHContentModel
 
+- (BOOL)contentPageShowExtendedFields {
+    return YES;
+}
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readBXPTHContent]) {
