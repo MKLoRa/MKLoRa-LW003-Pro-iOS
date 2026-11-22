@@ -6,11 +6,11 @@
 //  Copyright © 2026 lovexiaoxia. All rights reserved.
 //
 
-#import "MKBaseViewController.h"
+#import "Pages/GpsFixSettingsPage/Controller/MKLoRaGpsFixSettingsController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFGpsFixSettingsController : MKBaseViewController
+@interface MKAFGpsFixSettingsController : MKLoRaGpsFixSettingsController
 
 @end
 

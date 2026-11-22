@@ -23,6 +23,29 @@
 
 @implementation MKAFBleSettingsModel
 
+#pragma mark - MKLoRaBleSettingsPageProtocol
+
+- (NSString *)interval {
+    return self.advInterval;
+}
+
+- (void)setInterval:(NSString *)interval {
+    self.advInterval = interval;
+}
+
+- (NSArray <NSString *>*)bleSettingsPageTxPowerValues {
+    return @[@"-40dBm", @"-20dBm", @"-16dBm", @"-12dBm", @"-8dBm", @"-4dBm", @"0dBm",
+             @"2dBm", @"3dBm", @"4dBm", @"5dBm", @"6dBm", @"7dBm", @"8dBm"];
+}
+
+- (NSInteger)bleSettingsPageAdvNameMaxLength {
+    return 20;
+}
+
+- (BOOL)bleSettingsPageAlwaysShowBroadcastTimeout {
+    return YES;
+}
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readAdvName]) {

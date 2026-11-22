@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "Pages/GpsFixSettingsPage/Protocol/MKLoRaGpsFixSettingsPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFGpsFixSettingsModel : NSObject
+@interface MKAFGpsFixSettingsModel : NSObject<MKLoRaGpsFixSettingsPageProtocol>
 
 /*
  0：No Report
