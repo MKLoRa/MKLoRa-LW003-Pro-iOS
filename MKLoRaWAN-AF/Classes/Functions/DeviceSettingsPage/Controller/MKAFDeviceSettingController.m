@@ -32,7 +32,9 @@
 
 #import "MKAFDeviceSettingModel.h"
 
-#import "MKAFSynDataController.h"
+#import "MKLoRaSynDataController.h"
+
+#import "MKAFSynDataModel.h"
 #import "MKAFIndicatorSettingController.h"
 #import "MKAFIndicatorSettingControllerV103.h"
 #import "MKAFDeviceInfoController.h"
@@ -136,7 +138,8 @@ MKTextFieldCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //Local Data Sync
-        MKAFSynDataController *vc = [[MKAFSynDataController alloc] init];
+        MKLoRaSynDataController *vc = [[MKLoRaSynDataController alloc] init];
+        vc.protocol = [[MKAFSynDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];return;
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
