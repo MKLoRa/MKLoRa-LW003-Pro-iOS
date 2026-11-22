@@ -14,6 +14,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKAFBleSettingsModel : NSObject<MKLoRaBleSettingsPageProtocol>
 
+@property (nonatomic, weak)UIViewController *settingsController;
+
 @property (nonatomic, copy)NSString *advName;
 
 @property (nonatomic, copy)NSString *advInterval;

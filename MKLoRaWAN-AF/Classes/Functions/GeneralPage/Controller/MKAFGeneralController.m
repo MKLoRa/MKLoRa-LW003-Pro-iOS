@@ -26,7 +26,8 @@
 
 #import "MKAFConnectModel.h"
 
-#import "MKAFBleSettingsController.h"
+#import "MKLoRaBleSettingsController.h"
+#import "MKAFBleSettingsModel.h"
 #import "MKAFTHSettingsController.h"
 #import "MKAFOnOffSettingsController.h"
 #import "MKLoRaGpsFixSettingsController.h"
@@ -135,7 +136,10 @@ mk_textSwitchCellDelegate>
     }
     if (actualSection == 1 && indexPath.row == 0) {
         //Bluetooth Broadcast Settings
-        MKAFBleSettingsController *vc = [[MKAFBleSettingsController alloc] init];
+        MKLoRaBleSettingsController *vc = [[MKLoRaBleSettingsController alloc] init];
+        MKAFBleSettingsModel *model = [[MKAFBleSettingsModel alloc] init];
+        model.settingsController = vc;
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
