@@ -13,6 +13,12 @@
 #import "MKAFInterface.h"
 #import "MKAFInterface+MKAFConfig.h"
 
+#import "MKLoRaMulticaseGroupController.h"
+#import "MKAFMulticaseGroupModel.h"
+#import "MKAFMessageTypeController.h"
+#import "MKAFMessageTypeControllerV103.h"
+#import "MKAFConnectModel.h"
+
 @interface MKAFLoRaAppSettingModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -147,6 +153,31 @@
         _readQueue = dispatch_queue_create("LoRaAppSettingQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+#pragma mark - MKLoRaApplicationPageProtocol optional
+- (NSString *)checkIntervalTitle {
+    return @"Network Check Interval";
+}
+
+- (BOOL)showMulticaseGroup {
+    return YES;
+}
+
+- (void)pushToMulticaseGroupPageFromController:(UIViewController *)controller {
+    MKLoRaMulticaseGroupController *vc = [[MKLoRaMulticaseGroupController alloc] init];
+    vc.protocol = [[MKAFMulticaseGroupModel alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)pushToMessageTypePageFromController:(UIViewController *)controller {
+    UIViewController *vc = nil;
+    if ([MKAFConnectModel shared].isV103Later) {
+        vc = [[MKAFMessageTypeControllerV103 alloc] init];
+    } else {
+        vc = [[MKAFMessageTypeController alloc] init];
+    }
+    [controller.navigationController pushViewController:vc animated:YES];
 }
 
 @end

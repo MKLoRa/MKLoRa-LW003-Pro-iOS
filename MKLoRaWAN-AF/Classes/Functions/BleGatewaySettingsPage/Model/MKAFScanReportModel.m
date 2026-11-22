@@ -13,6 +13,14 @@
 #import "MKAFInterface.h"
 #import "MKAFInterface+MKAFConfig.h"
 
+#import "MKAFTimingImmediatelyModel.h"
+#import "MKAFPeriodicImmediatelyModel.h"
+#import "MKAFScanAlwaysModel.h"
+#import "MKAFPeriodicScanModel.h"
+#import "MKAFScanTimingModel.h"
+#import "MKAFTimingReportModel.h"
+#import "MKAFPeriodicTimingModel.h"
+
 @interface MKAFScanReportModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -75,6 +83,32 @@
     }];
     dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
     return success;
+}
+
+#pragma mark - MKLoRaScanReportPageProtocol
+- (id)scanReportPageChildProtocolWithRow:(NSInteger)row {
+    if (row == 0) {
+        return [[MKAFTimingImmediatelyModel alloc] init];
+    }
+    if (row == 1) {
+        return [[MKAFPeriodicImmediatelyModel alloc] init];
+    }
+    if (row == 2) {
+        return [[MKAFScanAlwaysModel alloc] init];
+    }
+    if (row == 3) {
+        return [[MKAFPeriodicScanModel alloc] init];
+    }
+    if (row == 4) {
+        return [[MKAFScanTimingModel alloc] init];
+    }
+    if (row == 5) {
+        return [[MKAFTimingReportModel alloc] init];
+    }
+    if (row == 6) {
+        return [[MKAFPeriodicTimingModel alloc] init];
+    }
+    return nil;
 }
 
 #pragma mark - private method

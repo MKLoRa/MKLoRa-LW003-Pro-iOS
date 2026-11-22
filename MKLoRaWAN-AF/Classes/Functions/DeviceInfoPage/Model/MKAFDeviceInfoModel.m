@@ -123,6 +123,34 @@
     });
 }
 
+#pragma mark - MKLoRaDeviceInfoPageProtocol
+- (NSString *)voltage {
+    return self.battery;
+}
+
+- (void)setVoltage:(NSString *)voltage {
+    self.battery = voltage;
+}
+
+- (NSString *)deviceInfoPageVoltageDisplayText {
+    if (self.battery.length == 0) {
+        return @"";
+    }
+    return [self.battery stringByAppendingString:@"V"];
+}
+
+- (BOOL)deviceInfoPageShouldObserveDFUNotification {
+    return YES;
+}
+
+- (NSString *)deviceInfoPageStartDfuNotificationName {
+    return @"mk_af_startDfuProcessNotification";
+}
+
+- (BOOL)supportDecoderExport {
+    return YES;
+}
+
 #pragma mark - interface
 - (BOOL)readBatteryPower {
     __block BOOL success = NO;
