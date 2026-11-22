@@ -28,6 +28,9 @@ NS_ASSUME_NONNULL_BEGIN
                    sucBlock:(void (^)(void))sucBlock
                 failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// 扫描/上报时间点分钟档位仅支持00/10/20/30/40/50
+- (NSArray <NSString *> *)timePointMinuteGearList;
+
 @end
 
 NS_ASSUME_NONNULL_END

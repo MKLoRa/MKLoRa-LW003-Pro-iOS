@@ -133,6 +133,11 @@
     return success;
 }
 
+#pragma mark - MKLoRaPeriodicTimingPageProtocol
+- (NSArray <NSString *> *)timePointMinuteGearList {
+    return @[@"00",@"10",@"20",@"30",@"40",@"50"];
+}
+
 #pragma mark - private method
 - (void)operationFailedBlockWithMsg:(NSString *)msg block:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{

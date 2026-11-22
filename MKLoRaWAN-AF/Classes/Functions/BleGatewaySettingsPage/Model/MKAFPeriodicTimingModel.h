@@ -26,6 +26,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)configData:(NSArray <MKAFScanTimePointModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// 扫描时间点分钟档位仅支持00/10/20/30/40/50
+- (NSArray <NSString *> *)timePointMinuteGearList;
 @end
 
 NS_ASSUME_NONNULL_END

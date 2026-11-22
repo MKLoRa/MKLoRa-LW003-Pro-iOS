@@ -177,6 +177,11 @@
     return success;
 }
 
+#pragma mark - MKLoRaTimingReportPageProtocol
+- (NSArray <NSString *> *)timePointMinuteGearList {
+    return @[@"00",@"10",@"20",@"30",@"40",@"50"];
+}
+
 #pragma mark - private method
 - (BOOL)validParams {
     if (!ValidStr(self.duration) || [self.duration integerValue] < 3 || [self.duration integerValue] > 65535) {
