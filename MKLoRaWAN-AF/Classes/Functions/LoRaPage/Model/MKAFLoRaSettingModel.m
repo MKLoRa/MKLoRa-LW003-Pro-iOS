@@ -904,4 +904,11 @@
 - (void)setGatewayEUI:(NSString *)gatewayEUI {
 }
 
+- (NSInteger)platform {
+    return 0;
+}
+
+- (void)setPlatform:(NSInteger)platform {
+}
+
 @end
