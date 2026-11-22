@@ -23,9 +23,11 @@
 
 #import "MKAFLoRaAppSettingModel.h"
 
-#import "MKAFMulticaseGroupController.h"
+#import "MKAFMulticaseGroupModel.h"
 #import "MKAFMessageTypeController.h"
 #import "MKAFMessageTypeControllerV103.h"
+
+#import "MKLoRaMulticaseGroupController.h"
 
 #import "MKAFConnectModel.h"
 
@@ -90,7 +92,8 @@ MKTextFieldCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //Multicase Group
-        MKAFMulticaseGroupController *vc = [[MKAFMulticaseGroupController alloc] init];
+        MKLoRaMulticaseGroupController *vc = [[MKLoRaMulticaseGroupController alloc] init];
+        vc.protocol = [[MKAFMulticaseGroupModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

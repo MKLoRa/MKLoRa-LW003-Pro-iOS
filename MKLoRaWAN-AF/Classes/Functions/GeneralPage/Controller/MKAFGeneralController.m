@@ -29,8 +29,11 @@
 #import "MKAFBleSettingsController.h"
 #import "MKAFTHSettingsController.h"
 #import "MKAFOnOffSettingsController.h"
-#import "MKAFAxisSettingController.h"
 #import "MKAFGpsFixSettingsController.h"
+
+#import "MKLoRaAxisSettingController.h"
+
+#import "MKAFAxisSettingModel.h"
 
 @interface MKAFGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -142,7 +145,8 @@ mk_textSwitchCellDelegate>
     }
     if (actualSection == 3 && indexPath.row == 0) {
         //3-Axis Setting
-        MKAFAxisSettingController *vc = [[MKAFAxisSettingController alloc] init];
+        MKLoRaAxisSettingController *vc = [[MKLoRaAxisSettingController alloc] init];
+        vc.protocol = [[MKAFAxisSettingModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

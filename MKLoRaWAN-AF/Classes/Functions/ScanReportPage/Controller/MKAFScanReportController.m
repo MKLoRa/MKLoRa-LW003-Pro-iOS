@@ -21,13 +21,21 @@
 
 #import "MKAFScanReportModel.h"
 
-#import "MKAFTimingImmediatelyController.h"
-#import "MKAFPeriodicImmediatelyController.h"
-#import "MKAFScanAlwaysController.h"
-#import "MKAFPeriodicScanController.h"
-#import "MKAFScanTimingController.h"
-#import "MKAFTimingReportController.h"
-#import "MKAFPeriodicTimingController.h"
+#import "MKAFTimingImmediatelyModel.h"
+#import "MKAFPeriodicImmediatelyModel.h"
+#import "MKAFScanAlwaysModel.h"
+#import "MKAFPeriodicScanModel.h"
+#import "MKAFScanTimingModel.h"
+#import "MKAFTimingReportModel.h"
+#import "MKAFPeriodicTimingModel.h"
+
+#import "MKLoRaTimingImmediatelyController.h"
+#import "MKLoRaPeriodicImmediatelyController.h"
+#import "MKLoRaScanAlwaysController.h"
+#import "MKLoRaPeriodicScanController.h"
+#import "MKLoRaScanTimingController.h"
+#import "MKLoRaTimingReportController.h"
+#import "MKLoRaPeriodicTimingController.h"
 
 @interface MKAFScanReportController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -78,43 +86,50 @@ MKTextButtonCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Timing Scan & Immediately Report
-        MKAFTimingImmediatelyController *vc = [[MKAFTimingImmediatelyController alloc] init];
+        MKLoRaTimingImmediatelyController *vc = [[MKLoRaTimingImmediatelyController alloc] init];
+        vc.protocol = [[MKAFTimingImmediatelyModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 1) {
         //Periodic Scan & Immediately Report
-        MKAFPeriodicImmediatelyController *vc = [[MKAFPeriodicImmediatelyController alloc] init];
+        MKLoRaPeriodicImmediatelyController *vc = [[MKLoRaPeriodicImmediatelyController alloc] init];
+        vc.protocol = [[MKAFPeriodicImmediatelyModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 2) {
         //Scan Always On & Periodic Report
-        MKAFScanAlwaysController *vc = [[MKAFScanAlwaysController alloc] init];
+        MKLoRaScanAlwaysController *vc = [[MKLoRaScanAlwaysController alloc] init];
+        vc.protocol = [[MKAFScanAlwaysModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 3) {
         //Periodic Scan & Periodic Report
-        MKAFPeriodicScanController *vc = [[MKAFPeriodicScanController alloc] init];
+        MKLoRaPeriodicScanController *vc = [[MKLoRaPeriodicScanController alloc] init];
+        vc.protocol = [[MKAFPeriodicScanModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 4) {
         //Scan Always On & Timing Report
-        MKAFScanTimingController *vc = [[MKAFScanTimingController alloc] init];
+        MKLoRaScanTimingController *vc = [[MKLoRaScanTimingController alloc] init];
+        vc.protocol = [[MKAFScanTimingModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 5) {
         //Timing Scan & Timing Report
-        MKAFTimingReportController *vc = [[MKAFTimingReportController alloc] init];
+        MKLoRaTimingReportController *vc = [[MKLoRaTimingReportController alloc] init];
+        vc.protocol = [[MKAFTimingReportModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 6) {
         //Periodic Scan & Timing Report
-        MKAFPeriodicTimingController *vc = [[MKAFPeriodicTimingController alloc] init];
+        MKLoRaPeriodicTimingController *vc = [[MKLoRaPeriodicTimingController alloc] init];
+        vc.protocol = [[MKAFPeriodicTimingModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

@@ -25,9 +25,12 @@
 
 #import "MKAFGpsFixSettingsModel.h"
 
-#import "MKAFPeriodicReportSettingController.h"
-#import "MKAFTimingReportSettingController.h"
+#import "MKAFPeriodicReportSettingModel.h"
+#import "MKAFTimingReportSettingModel.h"
 #import "MKAFMotionReportSettingController.h"
+
+#import "MKLoRaPeriodicReportSettingController.h"
+#import "MKLoRaTimingReportSettingController.h"
 
 @interface MKAFGpsFixSettingsController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -96,13 +99,15 @@ mk_textSwitchCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 2 && indexPath.row == 0) {
         //Periodic Report Settings
-        MKAFPeriodicReportSettingController *vc = [[MKAFPeriodicReportSettingController alloc] init];
+        MKLoRaPeriodicReportSettingController *vc = [[MKLoRaPeriodicReportSettingController alloc] init];
+        vc.protocol = [[MKAFPeriodicReportSettingModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 1) {
         //Timing Report Settings
-        MKAFTimingReportSettingController *vc = [[MKAFTimingReportSettingController alloc] init];
+        MKLoRaTimingReportSettingController *vc = [[MKLoRaTimingReportSettingController alloc] init];
+        vc.protocol = [[MKAFTimingReportSettingModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
