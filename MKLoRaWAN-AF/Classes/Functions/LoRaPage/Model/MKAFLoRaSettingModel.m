@@ -888,4 +888,20 @@
     return @"*It is only used for EU868,KR920, IN865, RU864.";
 }
 
+/// MOKO IoT DM 专用，AF 不支持 ServerPlatform，公共页面加载时会读取这些可选属性
+- (NSString *)mokoDevEUI {
+    return @"";
+}
+
+- (NSString *)account {
+    return @"";
+}
+
+- (NSString *)gatewayEUI {
+    return @"";
+}
+
+- (void)setGatewayEUI:(NSString *)gatewayEUI {
+}
+
 @end
