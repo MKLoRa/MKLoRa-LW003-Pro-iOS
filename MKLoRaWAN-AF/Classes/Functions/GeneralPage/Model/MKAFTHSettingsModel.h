@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaTHSettingsPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFTHSettingsModel : NSObject
+@interface MKAFTHSettingsModel : NSObject <MKLoRaTHSettingsPageProtocol>
 
 @property (nonatomic, assign)BOOL functionSwitch;
 
