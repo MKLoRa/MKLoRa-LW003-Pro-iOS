@@ -105,6 +105,7 @@
 
 #pragma mark - export decoder
 - (void)exportDecoder {
+    [[MKHudManager share] showHUDWithTitle:@"Loading..." inView:self.view isPenetration:NO];
     MKAFDeviceInfoModel *dataModel = (MKAFDeviceInfoModel *)self.protocol;
     NSDictionary *parameters = @{
         @"iBeaconFlag": dataModel.beaconContent,
@@ -124,6 +125,7 @@
     // 2. 生成纯参数TXT内容
     NSString *configContent = [self generateFullJSTXTWithParameters:parameters];
     NSString *txtFilePath = [self saveConfigTXT:configContent];
+    [[MKHudManager share] hide];
     [self sendConfigFileByEmail:txtFilePath];
 }
 
@@ -131,11 +133,19 @@
 - (NSString *)generateFullJSTXTWithParameters:(NSDictionary *)parameters {
     // 1. 读取原始JS文件全部内容
     NSString *jsPath = [self loadJsPath];
+    if (!ValidStr(jsPath)) {
+        NSLog(@"[MKAFDeviceInfoController] loadJsPath returned nil, bundle not found");
+        return @"";
+    }
 
     // 2. 读取原始JS内容
     NSMutableString *jsContent = [NSMutableString stringWithContentsOfFile:jsPath
                                                                 encoding:NSUTF8StringEncoding
                                                                    error:nil];
+    if (!jsContent) {
+        NSLog(@"[MKAFDeviceInfoController] Failed to read JS file at: %@", jsPath);
+        return @"";
+    }
 
     // 3. 定义参数替换字典（包含所有可能的参数格式）
     NSDictionary *paramReplacements = @{
@@ -215,10 +225,35 @@
 }
 
 - (NSString *)loadJsPath {
-    NSBundle *bundle = [NSBundle bundleForClass:NSClassFromString(@"MKAFDeviceInfoController")];
-    NSString *bundlePath = [bundle pathForResource:@"MKLoRaWAN-AF" ofType:@"bundle"];
-    NSBundle *resourceBundle = [NSBundle bundleWithPath:bundlePath];
-    return [resourceBundle pathForResource:@"LW003_B_PRO" ofType:@"js"];
+    NSString *jsName = @"LW003_B_PRO";
+    NSString *jsExt = @"js";
+
+    // SPM 自动生成资源 bundle 的命名格式为 <Target>_<Module>.bundle，
+    // 例如 MKLoRaWAN-AF_MKLoRaWAN-AF.bundle；旧工程可能是 MKLoRaWAN-AF.bundle。
+    NSArray<NSString *> *bundleNames = @[
+        @"MKLoRaWAN-AF_MKLoRaWAN-AF",
+        @"MKLoRaWAN-AF",
+    ];
+    NSArray<NSBundle *> *candidates = @[
+        [NSBundle mainBundle],
+        [NSBundle bundleForClass:[self class]],
+        [NSBundle bundleForClass:NSClassFromString(@"MKAFDeviceInfoController")],
+    ];
+    for (NSBundle *bundle in candidates) {
+        if (!bundle) continue;
+        // 1. 尝试直接在该 bundle 里找 JS
+        NSString *direct = [bundle pathForResource:jsName ofType:jsExt];
+        if (ValidStr(direct)) return direct;
+        // 2. 尝试在该 bundle 里找各命名的 .bundle 再取 JS
+        for (NSString *bn in bundleNames) {
+            NSString *bundlePath = [bundle pathForResource:bn ofType:@"bundle"];
+            if (!ValidStr(bundlePath)) continue;
+            NSString *jsPath = [[NSBundle bundleWithPath:bundlePath] pathForResource:jsName ofType:jsExt];
+            if (ValidStr(jsPath)) return jsPath;
+        }
+    }
+    NSLog(@"[MKAFDeviceInfoController] %@.%@ not found in any candidate bundle", jsName, jsExt);
+    return nil;
 }
 
 @end
