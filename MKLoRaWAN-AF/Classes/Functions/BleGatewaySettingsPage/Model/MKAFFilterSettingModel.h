@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaFilterSettingPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFFilterSettingModel : NSObject
+@interface MKAFFilterSettingModel : NSObject <MKLoRaFilterSettingPageProtocol>
 
 /// -127~0
 @property (nonatomic, assign)NSInteger rssi;

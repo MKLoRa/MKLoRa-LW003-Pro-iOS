@@ -27,7 +27,8 @@
 #import "MKLoRaScanReportController.h"
 
 #import "MKAFScanReportModel.h"
-#import "MKAFFilterSettingController.h"
+#import "MKLoRaFilterSettingController.h"
+#import "MKAFFilterSettingModel.h"
 #import "MKLoRaPayloadContentController.h"
 #import "MKAFPayloadContentModel.h"
 #import "MKLoRaAlarmPayloadSettingsController.h"
@@ -131,7 +132,8 @@ MKTextButtonCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Bluetooth Filter Settings
-        MKAFFilterSettingController *vc = [[MKAFFilterSettingController alloc] init];
+        MKLoRaFilterSettingController *vc = [[MKLoRaFilterSettingController alloc] init];
+        vc.protocol = [[MKAFFilterSettingModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
