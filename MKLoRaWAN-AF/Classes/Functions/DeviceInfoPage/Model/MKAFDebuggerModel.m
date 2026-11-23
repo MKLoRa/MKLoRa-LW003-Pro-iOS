@@ -9,7 +9,7 @@
 #import "MKAFDebuggerModel.h"
 
 #import "MKAFCentralManager.h"
-#import "MKAFLogDatabaseManager.h"
+#import "MKLoRaLogDatabaseManager.h"
 
 @interface MKAFDebuggerModel ()<mk_af_centralManagerLogDelegate>
 
@@ -22,26 +22,32 @@
 #pragma mark - MKLoRaDebuggerPageProtocol
 - (void)fetchLogDataWithSucBlock:(void (^)(NSArray<NSDictionary *> * _Nonnull))sucBlock
                      failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
-    [MKAFLogDatabaseManager readLocalLogsWithMacAddress:self.macAddress
-                                               sucBlock:sucBlock
-                                            failedBlock:failedBlock];
+    [MKLoRaLogDatabaseManager readLocalLogsWithMacAddress:self.macAddress
+                                             databaseName:@"MKAFLogDB"
+                                                tableName:@"MKAFLogDataTable"
+                                                 sucBlock:sucBlock
+                                              failedBlock:failedBlock];
 }
 
 - (void)deleteAllLogsWithSucBlock:(void (^)(void))sucBlock
                       failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
-    [MKAFLogDatabaseManager deleteDatasWithMacAddress:self.macAddress
-                                             sucBlock:sucBlock
-                                          failedBlock:failedBlock];
+    [MKLoRaLogDatabaseManager deleteDatasWithMacAddress:self.macAddress
+                                           databaseName:@"MKAFLogDB"
+                                              tableName:@"MKAFLogDataTable"
+                                               sucBlock:sucBlock
+                                            failedBlock:failedBlock];
 }
 
 - (void)insertLogDatas:(NSArray<NSDictionary *> *)logList
             macAddress:(NSString *)macAddress
              sucBlock:(void (^)(void))sucBlock
           failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
-    [MKAFLogDatabaseManager insertLogDatas:logList
-                                macAddress:macAddress
-                                  sucBlock:sucBlock
-                               failedBlock:failedBlock];
+    [MKLoRaLogDatabaseManager insertLogDatas:logList
+                                  macAddress:macAddress
+                                databaseName:@"MKAFLogDB"
+                                   tableName:@"MKAFLogDataTable"
+                                    sucBlock:sucBlock
+                                 failedBlock:failedBlock];
 }
 
 - (void)startDebuggerModeWithLogBlock:(void (^)(NSString * _Nonnull))logBlock {
