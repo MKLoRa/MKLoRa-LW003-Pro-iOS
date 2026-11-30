@@ -57,7 +57,7 @@
     return self;
 }
 
-#pragma mark - MKAFFilterByRawDataProtocol
+#pragma mark - MKFilterByRawDataProtocol
 
 - (NSArray<NSNumber *> *)supportedRawDataTypesForSection2 {
     if ([MKAFConnectModel shared].isV103Later) {

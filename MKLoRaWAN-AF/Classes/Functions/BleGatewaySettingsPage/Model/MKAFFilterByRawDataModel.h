@@ -8,11 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKAFFilterByRawDataProtocol.h"
+#import "MKFilterByRawDataProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKAFFilterByRawDataModel : NSObject<MKAFFilterByRawDataProtocol>
+@interface MKAFFilterByRawDataModel : NSObject<MKFilterByRawDataProtocol>
 
 @property (nonatomic, copy)NSString *pageTitle;
 
