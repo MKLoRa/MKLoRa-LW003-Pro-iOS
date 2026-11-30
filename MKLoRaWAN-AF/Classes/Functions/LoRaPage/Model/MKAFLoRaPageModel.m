@@ -8,9 +8,16 @@
 
 #import "MKAFLoRaPageModel.h"
 
+#import <UIKit/UIKit.h>
+
 #import "MKMacroDefines.h"
 
 #import "MKAFInterface.h"
+
+#import "MKLoRaFullSettingController.h"
+#import "MKAFLoRaSettingModel.h"
+#import "MKLoRaApplicationController.h"
+#import "MKAFLoRaAppSettingModel.h"
 
 @interface MKAFLoRaPageModel ()
 
@@ -153,6 +160,24 @@
         _readQueue = dispatch_queue_create("LoRaQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+#pragma mark - MKLoRaPageProtocol
+
+- (BOOL)loraPageHandleLeftButtonTapFromController:(UIViewController *)controller {
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_af_popToRootViewControllerNotification" object:nil];
+    return YES;
+}
+
+- (void)pushToLoRaSettingPageFromController:(UIViewController *)controller {
+    MKLoRaFullSettingController *vc = [[MKLoRaFullSettingController alloc] initWithProtocol:[[MKAFLoRaSettingModel alloc] init]];
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)pushToLoRaApplicationPageFromController:(UIViewController *)controller {
+    MKLoRaApplicationController *vc = [[MKLoRaApplicationController alloc] init];
+    vc.protocol = [[MKAFLoRaAppSettingModel alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
 }
 
 @end
